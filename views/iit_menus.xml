@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="menu_iit_stages_root"
+            name="IIT Stages"
+            sequence="100"
+        />
+
+        <menuitem
+            id="menu_iit_configuration"
+            name="Configuration"
+            parent="menu_iit_stages_root"
+            sequence="90"
+        />
+
+        <menuitem
+            id="menu_iit_universite"
+            name="Paramètres IIT"
+            parent="menu_iit_configuration"
+            sequence="10"
+            action="action_iit_universite"
+        />
+    </data>
+</odoo>
