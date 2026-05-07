@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_soutenance_form" model="ir.ui.view">
+            <field name="name">iit.soutenance.form</field>
+            <field name="model">iit.soutenance</field>
+            <field name="arch" type="xml">
+                <form string="Soutenance">
+                    <header>
+                        <button name="demarrer"
+                            string="Démarrer"
+                            type="object"
+                            class="btn-primary"
+                            invisible="statut != 'planifiee'"
+                        />
+                        <button name="terminer"
+                            string="Terminer"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut != 'en_cours'"
+                        />
+                        <button name="annuler"
+                            string="Annuler"
+                            type="object"
+                            class="btn-danger"
+                            invisible="statut in ['terminee', 'annulee']"
+                        />
+                        <button name="reporter"
+                            string="Reporter"
+                            type="object"
+                            invisible="statut in ['terminee', 'annulee', 'reportee']"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="planifiee,en_cours,terminee"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="stage_id"/>
+                                <field name="etudiant_id"/>
+                                <field name="jury_id"/>
+                            </group>
+                            <group string="Planification">
+                                <field name="date_soutenance"/>
+                                <field name="salle"/>
+                                <field name="duree_minutes"/>
+                                <field name="note_soutenance"/>
+                            </group>
+                        </group>
+                        <field name="observations"
+                            placeholder="Observations..."/>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_soutenance_tree" model="ir.ui.view">
+            <field name="name">iit.soutenance.tree</field>
+            <field name="model">iit.soutenance</field>
+            <field name="arch" type="xml">
+                <tree string="Soutenances"
+                    decoration-success="statut == 'terminee'"
+                    decoration-info="statut == 'planifiee'"
+                    decoration-warning="statut == 'reportee'"
+                    decoration-danger="statut == 'annulee'"
+                >
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="date_soutenance"/>
+                    <field name="salle"/>
+                    <field name="jury_id"/>
+                    <field name="note_soutenance"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_soutenance" model="ir.actions.act_window">
+            <field name="name">Soutenances</field>
+            <field name="res_model">iit.soutenance</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Planifier une nouvelle soutenance
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

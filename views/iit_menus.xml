@@ -1,25 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- Menu racine -->
         <menuitem
             id="menu_iit_stages_root"
             name="IIT Stages"
             sequence="100"
         />
 
+        <!-- Menu Stages -->
+        <menuitem
+            id="menu_iit_stages"
+            name="Stages"
+            parent="menu_iit_stages_root"
+            sequence="10"
+        />
+        <menuitem
+            id="menu_iit_stage_list"
+            name="Tous les stages"
+            parent="menu_iit_stages"
+            sequence="10"
+            action="action_iit_stage"
+        />
+        <menuitem
+            id="menu_iit_demande_stage_list"
+            name="Demandes de stage"
+            parent="menu_iit_stages"
+            sequence="20"
+            action="action_iit_demande_stage"
+        />
+        <menuitem
+            id="menu_iit_rapport_list"
+            name="Rapports de stage"
+            parent="menu_iit_stages"
+            sequence="30"
+            action="action_iit_rapport_stage"
+        />
+        <menuitem
+            id="menu_iit_evaluation_list"
+            name="Evaluations"
+            parent="menu_iit_stages"
+            sequence="40"
+            action="action_iit_evaluation"
+        />
+        <menuitem
+            id="menu_iit_soutenance_list"
+            name="Soutenances"
+            parent="menu_iit_stages"
+            sequence="50"
+            action="action_iit_soutenance"
+        />
+        <menuitem
+            id="menu_iit_jury_list"
+            name="Jurys"
+            parent="menu_iit_stages"
+            sequence="60"
+            action="action_iit_jury"
+        />
+
+        <!-- Menu Offres -->
+        <menuitem
+            id="menu_iit_offres"
+            name="Offres de stage"
+            parent="menu_iit_stages_root"
+            sequence="15"
+        />
+        <menuitem
+            id="menu_iit_offre_list"
+            name="Toutes les offres"
+            parent="menu_iit_offres"
+            sequence="10"
+            action="action_iit_offre_stage"
+        />
+        <menuitem
+            id="menu_iit_candidature_list"
+            name="Candidatures"
+            parent="menu_iit_offres"
+            sequence="20"
+            action="action_iit_candidature"
+        />
+
+        <!-- Menu Etudiants -->
+        <menuitem
+            id="menu_iit_etudiants"
+            name="Etudiants"
+            parent="menu_iit_stages_root"
+            sequence="20"
+        />
+        <menuitem
+            id="menu_iit_etudiant_list"
+            name="Liste des étudiants"
+            parent="menu_iit_etudiants"
+            sequence="10"
+            action="action_iit_etudiant"
+        />
+
+        <!-- Menu Enseignants -->
+        <menuitem
+            id="menu_iit_enseignants"
+            name="Enseignants"
+            parent="menu_iit_stages_root"
+            sequence="30"
+        />
+        <menuitem
+            id="menu_iit_enseignant_list"
+            name="Liste des enseignants"
+            parent="menu_iit_enseignants"
+            sequence="10"
+            action="action_iit_enseignant"
+        />
+
+        <!-- Menu Entreprises -->
+        <menuitem
+            id="menu_iit_entreprises"
+            name="Entreprises"
+            parent="menu_iit_stages_root"
+            sequence="40"
+        />
+        <menuitem
+            id="menu_iit_entreprise_list"
+            name="Liste des entreprises"
+            parent="menu_iit_entreprises"
+            sequence="10"
+            action="action_iit_entreprise"
+        />
+
+        <!-- Menu Configuration -->
         <menuitem
             id="menu_iit_configuration"
             name="Configuration"
             parent="menu_iit_stages_root"
             sequence="90"
         />
-
         <menuitem
             id="menu_iit_universite"
             name="Paramètres IIT"
             parent="menu_iit_configuration"
             sequence="10"
             action="action_iit_universite"
+        />
+        <menuitem
+            id="menu_iit_filiere_list"
+            name="Filières"
+            parent="menu_iit_configuration"
+            sequence="20"
+            action="action_iit_filiere"
+        />
+        <menuitem
+            id="menu_iit_annee_academique_list"
+            name="Années académiques"
+            parent="menu_iit_configuration"
+            sequence="30"
+            action="action_iit_annee_academique"
         />
     </data>
 </odoo>

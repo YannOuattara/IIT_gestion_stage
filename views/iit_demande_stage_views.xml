@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_demande_stage_form" model="ir.ui.view">
+            <field name="name">iit.demande.stage.form</field>
+            <field name="model">iit.demande.stage</field>
+            <field name="arch" type="xml">
+                <form string="Demande de stage">
+                    <header>
+                        <button name="soumettre"
+                            string="Soumettre"
+                            type="object"
+                            class="btn-primary"
+                            invisible="statut != 'brouillon'"
+                        />
+                        <button name="valider"
+                            string="Valider"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut != 'soumise'"
+                        />
+                        <button name="rejeter"
+                            string="Rejeter"
+                            type="object"
+                            class="btn-danger"
+                            invisible="statut != 'soumise'"
+                        />
+                        <button name="annuler"
+                            string="Annuler"
+                            type="object"
+                            invisible="statut in ['validee', 'annulee']"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="brouillon,soumise,validee"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations principales">
+                                <field name="etudiant_id"/>
+                                <field name="entreprise_id"/>
+                                <field name="sujet_stage"/>
+                                <field name="annee_academique_id"/>
+                            </group>
+                            <group string="Période prévue">
+                                <field name="date_debut_prevue"/>
+                                <field name="date_fin_prevue"/>
+                                <field name="encadreur_academique_id"/>
+                                <field name="validateur_id"/>
+                            </group>
+                        </group>
+                        <field name="observations"
+                            placeholder="Observations..."/>
+                        <field name="motif_rejet"
+                            invisible="statut != 'rejetee'"
+                            placeholder="Motif de rejet..."
+                        />
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_demande_stage_tree" model="ir.ui.view">
+            <field name="name">iit.demande.stage.tree</field>
+            <field name="model">iit.demande.stage</field>
+            <field name="arch" type="xml">
+                <tree string="Demandes de stage"
+                    decoration-success="statut == 'validee'"
+                    decoration-danger="statut == 'rejetee'"
+                    decoration-info="statut == 'soumise'"
+                >
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="entreprise_id"/>
+                    <field name="sujet_stage"/>
+                    <field name="date_demande"/>
+                    <field name="date_debut_prevue"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_demande_stage" model="ir.actions.act_window">
+            <field name="name">Demandes de stage</field>
+            <field name="res_model">iit.demande.stage</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle demande de stage
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
