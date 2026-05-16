@@ -29,7 +29,7 @@ class IitEtudiant(models.Model):
     )
     matricule = fields.Char(
         string='Matricule',
-        required=True,
+        readonly=True,
         tracking=True,
         copy=False
     )
@@ -69,6 +69,19 @@ class IitEtudiant(models.Model):
         ondelete='cascade',
         copy=False
     )
+    email = fields.Char(
+        string='Email',
+        tracking=True
+    )
+    password = fields.Char(
+        string='Mot de passe',
+        help='Laisser vide pour conserver le mot de passe actuel',
+        copy=False
+    )
+    type_compte = fields.Char(
+        string='Type de compte',
+        compute='_compute_type_compte',
+    )
     actif = fields.Boolean(
         string='Actif',
         default=True,
@@ -90,11 +103,96 @@ class IitEtudiant(models.Model):
         for rec in self:
             rec.name = f"{rec.nom or ''} {rec.prenom or ''}".strip()
 
-    # ==================== MÉTHODES ====================
-    @api.constrains('matricule')
-    def _check_matricule(self):
+    def _compute_type_compte(self):
         for rec in self:
-            if rec.matricule and len(rec.matricule) < 3:
-                raise ValidationError(
-                    'Le matricule doit contenir au moins 3 caractères !'
+            rec.type_compte = 'Étudiant'
+
+    # ==================== GÉNÉRATION MATRICULE ====================
+    def _generate_matricule(self, nom, prenom, annee_academique_id=None):
+        """Génère un matricule unique : IIT-[N][P1][P2]-[AnnéeAcadémique]"""
+        nom_letter = (nom or '').strip().upper()[:1]
+        prenoms = (prenom or '').strip().split()
+        p1 = prenoms[0][:1].upper() if prenoms else ''
+        p2 = prenoms[1][:1].upper() if len(prenoms) > 1 else ''
+
+        annee = ''
+        if annee_academique_id:
+            annee_rec = self.env['iit.annee.academique'].browse(annee_academique_id)
+            annee = annee_rec.libelle or ''
+        if not annee:
+            annee_active = self.env['iit.annee.academique'].search(
+                [('est_active', '=', True)], limit=1
+            )
+            annee = annee_active.libelle if annee_active else ''
+
+        base = f"IIT-{nom_letter}{p1}{p2}-{annee}" if annee else f"IIT-{nom_letter}{p1}{p2}"
+
+        # Garantir l'unicité en ajoutant un compteur si nécessaire
+        matricule = base
+        counter = 0
+        while self.search_count([('matricule', '=', matricule)]):
+            counter += 1
+            matricule = f"{base}-{counter:03d}"
+        return matricule
+
+    # ==================== CRÉATION UTILISATEUR PORTAIL ====================
+    def _create_portal_user(self, email, password=None):
+        """Crée un compte utilisateur portail lié à l'étudiant."""
+        self.ensure_one()
+        portal_group = self.env.ref('base.group_portal')
+        user = self.env['res.users'].sudo().create({
+            'name': self.name,
+            'login': email,
+            'email': email,
+            'groups_id': [(6, 0, [portal_group.id])],
+        })
+        if password:
+            user.sudo().password = password
+        return user
+
+    # ==================== OVERRIDE CREATE ====================
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Extraire les mots de passe avant super() pour les traiter manuellement
+        passwords = [vals.pop('password', None) for vals in vals_list]
+
+        for vals in vals_list:
+            if not vals.get('matricule'):
+                vals['matricule'] = self._generate_matricule(
+                    vals.get('nom', ''),
+                    vals.get('prenom', ''),
+                    vals.get('annee_academique_id'),
                 )
+
+        records = super().create(vals_list)
+
+        for rec, pwd in zip(records, passwords):
+            if rec.email and not rec.user_id:
+                user = rec._create_portal_user(rec.email, pwd)
+                rec.sudo().user_id = user.id
+
+        return records
+
+    # ==================== OVERRIDE WRITE ====================
+    def write(self, vals):
+        password = vals.pop('password', None)
+        result = super().write(vals)
+
+        if password:
+            for rec in self:
+                if rec.user_id:
+                    rec.user_id.sudo().password = password
+
+        if 'email' in vals and vals['email']:
+            for rec in self:
+                if rec.user_id:
+                    rec.user_id.sudo().write({
+                        'login': vals['email'],
+                        'email': vals['email'],
+                    })
+                else:
+                    user = rec._create_portal_user(vals['email'], password)
+                    rec.sudo().user_id = user.id
+
+        return result
+        

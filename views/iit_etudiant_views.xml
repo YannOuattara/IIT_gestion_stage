@@ -29,7 +29,10 @@
                             </group>
                         </group>
                         <group string="Compte utilisateur">
-                            <field name="user_id"/>
+                            <field name="user_id" invisible="1"/>
+                            <field name="type_compte" readonly="1" string="Rôle"/>
+                            <field name="email"/>
+                            <field name="password" password="True"/>
                         </group>
                     </sheet>
                     <div class="oe_chatter">

@@ -57,7 +57,13 @@
             sequence="60"
             action="action_iit_jury"
         />
-
+        <menuitem
+            id="menu_iit_convention_list"
+            name="Conventions"
+            parent="menu_iit_stages"
+            sequence="25"
+            action="action_iit_convention"
+        />
         <!-- Menu Offres -->
         <menuitem
             id="menu_iit_offres"
@@ -124,6 +130,13 @@
             sequence="10"
             action="action_iit_entreprise"
         />
+        <menuitem
+            id="menu_iit_encadreur_entreprise_list"
+            name="Encadreurs entreprise"
+            parent="menu_iit_entreprises"
+            sequence="20"
+            action="action_iit_encadreur_entreprise"
+        />
 
         <!-- Menu Configuration -->
         <menuitem
@@ -152,6 +165,27 @@
             parent="menu_iit_configuration"
             sequence="30"
             action="action_iit_annee_academique"
+        />
+        <menuitem
+            id="menu_iit_departement_list"
+            name="Départements"
+            parent="menu_iit_configuration"
+            sequence="25"
+            action="action_iit_departement"
+        />
+        <menuitem
+            id="menu_iit_administrateur_list"
+            name="Administrateurs"
+            parent="menu_iit_configuration"
+            sequence="40"
+            action="action_iit_administrateur"
+        />
+        <menuitem
+            id="menu_iit_journal_audit"
+            name="Journal d'audit"
+            parent="menu_iit_configuration"
+            sequence="50"
+            action="action_iit_journal_audit"
         />
     </data>
 </odoo>
