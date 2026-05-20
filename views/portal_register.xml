@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="iit_register_page" name="IIT Register Page">
+        <t t-call="web.frontend_layout">
+            <t t-set="head_title">IIT Stages — Inscription</t>
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <div class="iit-register-wrapper">
+
+                <!-- Sidebar gauche -->
+                <div class="iit-register-sidebar">
+                    <div class="iit-sidebar-circle iit-sidebar-circle-top"></div>
+                    <div class="iit-sidebar-circle iit-sidebar-circle-bottom"></div>
+
+                    <div class="iit-sidebar-logo-wrap">
+                        <div class="iit-sidebar-logo-box">
+                            <img
+                                src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                                alt="IIT"
+                                class="iit-sidebar-logo-img"
+                                onerror="this.style.display='none'"
+                            />
+                        </div>
+                        <div class="iit-sidebar-app-name">Gestion des Stages</div>
+                        <div class="iit-sidebar-app-sub">IIT — Grand-Bassam</div>
+                    </div>
+
+                    <div class="iit-sidebar-divider"></div>
+
+                    <div class="iit-steps">
+                        <div class="iit-step">
+                            <div class="iit-step-icon-wrap iit-step-active" id="step-icon-1">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/>
+                                    <path d="M6 12v5c3.33 2 8.67 2 12 0v-5"/>
+                                </svg>
+                            </div>
+                            <div class="iit-step-connector"></div>
+                            <div class="iit-step-label iit-step-label-active" id="step-label-1">Type de profil</div>
+                        </div>
+
+                        <div class="iit-step">
+                            <div class="iit-step-icon-wrap iit-step-inactive" id="step-icon-2">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                    <path d="M8 21h8M12 17v4"/>
+                                    <path d="M7 8h10M7 11h6"/>
+                                </svg>
+                            </div>
+                            <div class="iit-step-connector"></div>
+                            <div class="iit-step-label iit-step-label-inactive" id="step-label-2">Informations</div>
+                        </div>
+
+                        <div class="iit-step">
+                            <div class="iit-step-icon-wrap iit-step-inactive" id="step-icon-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                </svg>
+                            </div>
+                            <div class="iit-step-connector"></div>
+                            <div class="iit-step-label iit-step-label-inactive" id="step-label-3">Mot de passe</div>
+                        </div>
+
+                        <div class="iit-step">
+                            <div class="iit-step-icon-wrap iit-step-inactive" id="step-icon-4">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="iit-step-label iit-step-label-inactive" id="step-label-4">Confirmation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenu droit -->
+                <div class="iit-register-content">
+
+                    <!-- ÉTAPE 1 — Type de profil -->
+                    <div class="iit-step-panel" id="panel-1">
+                        <div class="iit-step-header">
+                            <h2 class="iit-step-title">Type de profil</h2>
+                            <p class="iit-step-subtitle">Sélectionnez votre rôle sur la plateforme</p>
+                        </div>
+
+                        <div class="iit-profile-grid">
+                            <div class="iit-profile-card iit-profile-selected" data-profile="etudiant" onclick="selectProfile(this, 'etudiant')">
+                                <div class="iit-profile-icon">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/>
+                                        <path d="M6 12v5c3.33 2 8.67 2 12 0v-5"/>
+                                    </svg>
+                                </div>
+                                <div class="iit-profile-name">Etudiant</div>
+                                <div class="iit-profile-desc">Je cherche un stage</div>
+                                <div class="iit-profile-check">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <polyline points="2,7 5,10 12,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="iit-profile-card" data-profile="enseignant" onclick="selectProfile(this, 'enseignant')">
+                                <div class="iit-profile-icon">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                        <path d="M8 21h8M12 17v4"/>
+                                        <path d="M7 8h10M7 11h6"/>
+                                    </svg>
+                                </div>
+                                <div class="iit-profile-name">Enseignant</div>
+                                <div class="iit-profile-desc">J'encadre des étudiants</div>
+                                <div class="iit-profile-check" style="display:none">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <polyline points="2,7 5,10 12,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="iit-profile-card" data-profile="entreprise" onclick="selectProfile(this, 'entreprise')">
+                                <div class="iit-profile-icon">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14"/>
+                                        <rect x="9" y="11" width="6" height="10"/>
+                                    </svg>
+                                </div>
+                                <div class="iit-profile-name">Entreprise</div>
+                                <div class="iit-profile-desc">Je publie des offres</div>
+                                <div class="iit-profile-check" style="display:none">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <polyline points="2,7 5,10 12,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="iit-profile-card" data-profile="encadreur" onclick="selectProfile(this, 'encadreur')">
+                                <div class="iit-profile-icon">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                        <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+                                        <path d="M2 13h20"/>
+                                    </svg>
+                                </div>
+                                <div class="iit-profile-name">Encadreur</div>
+                                <div class="iit-profile-desc">J'évalue les stagiaires</div>
+                                <div class="iit-profile-check" style="display:none">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <polyline points="2,7 5,10 12,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="iit-step-actions iit-step-actions-end">
+                            <button class="iit-btn-primary" onclick="goToStep(2)">
+                                Continuer →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 2 — Informations (formulaires dynamiques) -->
+                    <div class="iit-step-panel" id="panel-2" style="display:none">
+                        <div class="iit-step-header">
+                            <h2 class="iit-step-title" id="step2-title">Informations personnelles</h2>
+                            <p class="iit-step-subtitle" id="step2-subtitle">Renseignez vos informations de base</p>
+                        </div>
+
+                        <!-- FORMULAIRE ETUDIANT -->
+                        <div class="iit-form-etudiant" id="form-etudiant">
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Nom *</label>
+                                    <input type="text" id="etu-nom" class="iit-input"
+                                        placeholder="Ex: Ouattara"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Prénom *</label>
+                                    <input type="text" id="etu-prenom" class="iit-input"
+                                        placeholder="Ex: Yann Cédric"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-group">
+                                <label class="iit-label">Adresse email *</label>
+                                <input type="email" id="etu-email" class="iit-input"
+                                    placeholder="exemple@iit.ci"/>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Matricule *</label>
+                                    <input type="text" id="etu-matricule" class="iit-input"
+                                        placeholder="Ex: GL2021-001"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Téléphone</label>
+                                    <input type="tel" id="etu-telephone" class="iit-input"
+                                        placeholder="Ex: +225 07 00 00 00 00"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Filière *</label>
+                                    <div class="iit-select-wrap">
+                                        <select id="etu-filiere" class="iit-select">
+                                            <option value="">Sélectionner...</option>
+                                            <option>Génie Logiciel</option>
+                                            <option>Réseaux et Télécoms</option>
+                                            <option>Gestion des Systèmes</option>
+                                        </select>
+                                        <span class="iit-select-arrow">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="6 9 12 15 18 9"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Niveau *</label>
+                                    <div class="iit-select-wrap">
+                                        <select id="etu-niveau" class="iit-select">
+                                            <option value="">Sélectionner...</option>
+                                            <option>L1</option>
+                                            <option>L2</option>
+                                            <option>L3</option>
+                                            <option>M1</option>
+                                            <option>M2</option>
+                                        </select>
+                                        <span class="iit-select-arrow">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="6 9 12 15 18 9"/>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FORMULAIRE ENSEIGNANT -->
+                        <div class="iit-form-enseignant" id="form-enseignant" style="display:none">
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Nom *</label>
+                                    <input type="text" id="ens-nom" class="iit-input"
+                                        placeholder="Ex: Kouamé"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Prénom *</label>
+                                    <input type="text" id="ens-prenom" class="iit-input"
+                                        placeholder="Ex: Jean"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-group">
+                                <label class="iit-label">Adresse email *</label>
+                                <input type="email" id="ens-email" class="iit-input"
+                                    placeholder="exemple@iit.ci"/>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Matricule enseignant *</label>
+                                    <input type="text" id="ens-matricule" class="iit-input"
+                                        placeholder="Ex: ENS-2021-001"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Téléphone</label>
+                                    <input type="tel" id="ens-telephone" class="iit-input"
+                                        placeholder="Ex: +225 07 00 00 00 00"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Spécialité *</label>
+                                    <input type="text" id="ens-specialite" class="iit-input"
+                                        placeholder="Ex: Génie Logiciel"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FORMULAIRE ENCADREUR ENTREPRISE -->
+                        <div class="iit-form-encadreur" id="form-encadreur" style="display:none">
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Nom *</label>
+                                    <input type="text" id="enc-nom" class="iit-input"
+                                        placeholder="Ex: Koné"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Prénom *</label>
+                                    <input type="text" id="enc-prenom" class="iit-input"
+                                        placeholder="Ex: Mamadou"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-group">
+                                <label class="iit-label">Adresse email *</label>
+                                <input type="email" id="enc-email" class="iit-input"
+                                    placeholder="exemple@entreprise.ci"/>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Poste *</label>
+                                    <input type="text" id="enc-poste" class="iit-input"
+                                        placeholder="Ex: Chef de projet"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">N° employé</label>
+                                    <input type="text" id="enc-numero" class="iit-input"
+                                        placeholder="Ex: EMP-2020-045"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Téléphone</label>
+                                    <input type="tel" id="enc-telephone" class="iit-input"
+                                        placeholder="Ex: +225 07 00 00 00 00"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Entreprise *</label>
+                                    <input type="text" id="enc-entreprise" class="iit-input"
+                                        placeholder="Ex: Orange Côte d'Ivoire"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FORMULAIRE ENTREPRISE -->
+                        <div class="iit-form-entreprise" id="form-entreprise" style="display:none">
+                            <div class="iit-form-group">
+                                <label class="iit-label">Nom de l'entreprise *</label>
+                                <input type="text" id="ent-nom" class="iit-input"
+                                    placeholder="Ex: Orange Côte d'Ivoire"/>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Secteur d'activité</label>
+                                    <input type="text" id="ent-secteur" class="iit-input"
+                                        placeholder="Ex: Télécommunications"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Ville</label>
+                                    <input type="text" id="ent-ville" class="iit-input"
+                                        placeholder="Ex: Abidjan"
+                                        value="Abidjan"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-group">
+                                <label class="iit-label">Adresse</label>
+                                <input type="text" id="ent-adresse" class="iit-input"
+                                    placeholder="Ex: Plateau, Avenue Chardy"/>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Email entreprise *</label>
+                                    <input type="email" id="ent-email" class="iit-input"
+                                        placeholder="contact@entreprise.ci"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Téléphone</label>
+                                    <input type="tel" id="ent-telephone" class="iit-input"
+                                        placeholder="Ex: +225 27 00 00 00 00"/>
+                                </div>
+                            </div>
+                            <div class="iit-form-row">
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Site web</label>
+                                    <input type="url" id="ent-site" class="iit-input"
+                                        placeholder="https://www.entreprise.ci"/>
+                                </div>
+                                <div class="iit-form-group">
+                                    <label class="iit-label">Nom du contact principal</label>
+                                    <input type="text" id="ent-contact" class="iit-input"
+                                        placeholder="Ex: M. Koné Mamadou"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="iit-step-actions">
+                            <button class="iit-btn-secondary" onclick="goToStep(1)">← Retour</button>
+                            <button class="iit-btn-primary" onclick="goToStep(3)">Continuer →</button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 3 — Mot de passe -->
+                    <div class="iit-step-panel" id="panel-3" style="display:none">
+                        <div class="iit-step-header">
+                            <h2 class="iit-step-title">Mot de passe</h2>
+                            <p class="iit-step-subtitle">Choisissez un mot de passe sécurisé</p>
+                        </div>
+
+                        <div class="iit-register-form">
+                            <div class="iit-form-group">
+                                <label class="iit-label">Mot de passe *</label>
+                                <div class="iit-input-wrapper">
+                                    <input type="password" id="reg-password"
+                                        class="iit-input iit-input-pwd"
+                                        placeholder="Minimum 8 caractères"
+                                        oninput="checkPasswordStrength(this.value)"
+                                    />
+                                    <button type="button" class="iit-pwd-toggle"
+                                        onclick="togglePwd('reg-password')" tabindex="-1">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                                            <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                                            <line x1="1" y1="1" x2="23" y2="23"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="iit-pwd-strength">
+                                    <div class="iit-pwd-bar">
+                                        <div class="iit-pwd-bar-fill" id="pwd-bar-fill"></div>
+                                    </div>
+                                    <span class="iit-pwd-label" id="pwd-label">Entrez un mot de passe</span>
+                                </div>
+                            </div>
+
+                            <div class="iit-form-group">
+                                <label class="iit-label">Confirmer le mot de passe *</label>
+                                <div class="iit-input-wrapper">
+                                    <input type="password" id="reg-confirm-password"
+                                        class="iit-input iit-input-pwd"
+                                        placeholder="Répétez votre mot de passe"
+                                    />
+                                    <button type="button" class="iit-pwd-toggle"
+                                        onclick="togglePwd('reg-confirm-password')" tabindex="-1">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                                            <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                                            <line x1="1" y1="1" x2="23" y2="23"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="iit-step-actions">
+                            <button class="iit-btn-secondary" onclick="goToStep(2)">← Retour</button>
+                            <button class="iit-btn-primary" onclick="goToStep(4)">Continuer →</button>
+                        </div>
+                    </div>
+
+                    <!-- ÉTAPE 4 — Confirmation -->
+                    <div class="iit-step-panel" id="panel-4" style="display:none">
+                        <div class="iit-step-header">
+                            <h2 class="iit-step-title">Confirmation</h2>
+                            <p class="iit-step-subtitle">Vérifiez vos informations avant de soumettre</p>
+                        </div>
+
+                        <div class="iit-summary-table" id="summary-table">
+                            <!-- Le contenu sera généré dynamiquement -->
+                        </div>
+
+                        <div class="iit-terms">
+                            En créant votre compte, vous acceptez les
+                            <span class="iit-terms-link">conditions d'utilisation</span>
+                            de la Plateforme IIT Stages.
+                        </div>
+
+                        <div class="iit-step-actions">
+                            <button class="iit-btn-secondary" onclick="goToStep(3)">← Retour</button>
+                            <button class="iit-btn-primary" id="btn-submit" onclick="submitForm()">
+                                Créer mon compte ✓
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SUCCÈS -->
+                    <div class="iit-step-panel" id="panel-success" style="display:none">
+                        <div class="iit-success">
+                            <div class="iit-success-icon">
+                                <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                    <polyline points="7,18 14,25 29,11" stroke="#714B67" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h2 class="iit-success-title">Compte créé avec succès !</h2>
+                            <p class="iit-success-text">
+                                Votre compte a été créé. Vous pouvez maintenant vous connecter.
+                            </p>
+                            <a href="/web/login" class="iit-btn-primary">
+                                Se connecter →
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="iit-register-footer-link" id="register-footer-link">
+                        Déjà un compte ?
+                        <a href="/web/login" class="iit-register-login-link">Se connecter</a>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+//<![CDATA[
+                var currentProfile = 'etudiant';
+                var currentStep = 1;
+
+                var profileLabels = {
+                    'etudiant': 'Etudiant',
+                    'enseignant': 'Enseignant Encadreur',
+                    'entreprise': 'Entreprise',
+                    'encadreur': 'Encadreur Entreprise'
+                };
+
+                function selectProfile(card, profile) {
+                    document.querySelectorAll('.iit-profile-card').forEach(function(c) {
+                        c.classList.remove('iit-profile-selected');
+                        c.querySelector('.iit-profile-check').style.display = 'none';
+                    });
+                    card.classList.add('iit-profile-selected');
+                    card.querySelector('.iit-profile-check').style.display = 'flex';
+                    currentProfile = profile;
+                }
+
+                function goToStep(step) {
+                    document.querySelectorAll('.iit-step-panel').forEach(function(p) {
+                        p.style.display = 'none';
+                    });
+                    document.getElementById('panel-' + step).style.display = 'block';
+                    currentStep = step;
+                    updateSidebar(step);
+
+                    if (step === 2) {
+                        showProfileForm();
+                    }
+                    if (step === 4) {
+                        fillSummary();
+                    }
+
+                    var footer = document.getElementById('register-footer-link');
+                    if (footer) footer.style.display = step >= 4 ? 'none' : 'block';
+                }
+
+                function showProfileForm() {
+                    var forms = ['etudiant', 'enseignant', 'encadreur', 'entreprise'];
+                    forms.forEach(function(f) {
+                        var el = document.getElementById('form-' + f);
+                        if (el) el.style.display = 'none';
+                    });
+                    var activeForm = document.getElementById('form-' + currentProfile);
+                    if (activeForm) activeForm.style.display = 'block';
+
+                    var titles = {
+                        'etudiant': 'Informations personnelles',
+                        'enseignant': 'Informations enseignant',
+                        'encadreur': 'Informations professionnelles',
+                        'entreprise': 'Informations de l\'entreprise'
+                    };
+                    var subtitles = {
+                        'etudiant': 'Renseignez vos informations académiques',
+                        'enseignant': 'Renseignez vos informations enseignant',
+                        'encadreur': 'Renseignez vos informations professionnelles',
+                        'entreprise': 'Renseignez les informations de votre entreprise'
+                    };
+                    document.getElementById('step2-title').textContent =
+                        titles[currentProfile];
+                    document.getElementById('step2-subtitle').textContent =
+                        subtitles[currentProfile];
+                }
+
+                function updateSidebar(activeStep) {
+                    for (var i = 1; i <= 4; i++) {
+                        var icon = document.getElementById('step-icon-' + i);
+                        var label = document.getElementById('step-label-' + i);
+                        if (!icon || !label) continue;
+
+                        icon.className = 'iit-step-icon-wrap';
+                        label.className = 'iit-step-label';
+
+                        if (i < activeStep) {
+                            icon.classList.add('iit-step-done');
+                            label.classList.add('iit-step-label-done');
+                            icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><polyline points="3,8 6,11 13,4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                        } else if (i === activeStep) {
+                            icon.classList.add('iit-step-active');
+                            label.classList.add('iit-step-label-active');
+                        } else {
+                            icon.classList.add('iit-step-inactive');
+                            label.classList.add('iit-step-label-inactive');
+                        }
+                    }
+                }
+
+                function fillSummary() {
+                    var table = document.getElementById('summary-table');
+                    var html = '';
+                    var rows = [];
+
+                    rows.push({label: 'Type de profil', value: profileLabels[currentProfile]});
+
+                    if (currentProfile === 'etudiant') {
+                        rows.push({label: 'Nom complet', value: getVal('etu-nom') + ' ' + getVal('etu-prenom')});
+                        rows.push({label: 'Email', value: getVal('etu-email')});
+                        rows.push({label: 'Matricule', value: getVal('etu-matricule')});
+                        rows.push({label: 'Téléphone', value: getVal('etu-telephone')});
+                        rows.push({label: 'Filière', value: getVal('etu-filiere')});
+                        rows.push({label: 'Niveau', value: getVal('etu-niveau')});
+                    } else if (currentProfile === 'enseignant') {
+                        rows.push({label: 'Nom complet', value: getVal('ens-nom') + ' ' + getVal('ens-prenom')});
+                        rows.push({label: 'Email', value: getVal('ens-email')});
+                        rows.push({label: 'Matricule', value: getVal('ens-matricule')});
+                        rows.push({label: 'Téléphone', value: getVal('ens-telephone')});
+                        rows.push({label: 'Spécialité', value: getVal('ens-specialite')});
+                    } else if (currentProfile === 'encadreur') {
+                        rows.push({label: 'Nom complet', value: getVal('enc-nom') + ' ' + getVal('enc-prenom')});
+                        rows.push({label: 'Email', value: getVal('enc-email')});
+                        rows.push({label: 'Poste', value: getVal('enc-poste')});
+                        rows.push({label: 'N° employé', value: getVal('enc-numero')});
+                        rows.push({label: 'Téléphone', value: getVal('enc-telephone')});
+                        rows.push({label: 'Entreprise', value: getVal('enc-entreprise')});
+                    } else if (currentProfile === 'entreprise') {
+                        rows.push({label: 'Nom entreprise', value: getVal('ent-nom')});
+                        rows.push({label: 'Secteur d\'activité', value: getVal('ent-secteur')});
+                        rows.push({label: 'Ville', value: getVal('ent-ville')});
+                        rows.push({label: 'Adresse', value: getVal('ent-adresse')});
+                        rows.push({label: 'Email', value: getVal('ent-email')});
+                        rows.push({label: 'Téléphone', value: getVal('ent-telephone')});
+                        rows.push({label: 'Site web', value: getVal('ent-site')});
+                        rows.push({label: 'Contact', value: getVal('ent-contact')});
+                    }
+
+                    for (var i = 0; i < rows.length; i++) {
+                        var cls = i % 2 === 1 ? ' iit-summary-row-alt' : '';
+                        html += '<div class="iit-summary-row' + cls + '">';
+                        html += '<span class="iit-summary-label">' + rows[i].label + '</span>';
+                        html += '<span class="iit-summary-value">' + (rows[i].value.trim() || '—') + '</span>';
+                        html += '</div>';
+                    }
+                    table.innerHTML = html;
+                }
+
+                function getVal(id) {
+                    var el = document.getElementById(id);
+                    return el ? el.value : '';
+                }
+
+                function togglePwd(id) {
+                    var input = document.getElementById(id);
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                }
+
+                function checkPasswordStrength(val) {
+                    var fill = document.getElementById('pwd-bar-fill');
+                    var label = document.getElementById('pwd-label');
+                    if (!fill || !label) return;
+
+                    var strength = 0;
+                    if (val.length >= 8) strength++;
+                    if (/[A-Z]/.test(val)) strength++;
+                    if (/[0-9]/.test(val)) strength++;
+                    if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+                    var colors = ['#e05c5c', '#f59e0b', '#3b82f6', '#22c55e'];
+                    var labels = ['Faible', 'Moyen', 'Fort', 'Très fort'];
+                    var widths = ['25%', '50%', '75%', '100%'];
+
+                    if (val.length === 0) {
+                        fill.style.width = '0%';
+                        label.textContent = 'Entrez un mot de passe';
+                        label.style.color = '#9b8fa4';
+                    } else {
+                        var idx = Math.min(strength - 1, 3);
+                        if (idx < 0) idx = 0;
+                        fill.style.width = widths[idx];
+                        fill.style.background = colors[idx];
+                        label.textContent = labels[idx];
+                        label.style.color = colors[idx];
+                    }
+                }
+
+                function submitForm() {
+                    var btn = document.getElementById('btn-submit');
+                    btn.textContent = 'Création...';
+                    btn.disabled = true;
+                    setTimeout(function() {
+                        document.querySelectorAll('.iit-step-panel').forEach(function(p) {
+                            p.style.display = 'none';
+                        });
+                        document.getElementById('panel-success').style.display = 'block';
+                        document.getElementById('register-footer-link').style.display = 'none';
+                        updateSidebar(5);
+                    }, 1000);
+                }
+            //]]>
+            </script>
+        </t>
+    </template>
+</odoo>

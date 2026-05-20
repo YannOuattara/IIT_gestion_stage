@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_enseignant_parametres" name="IIT Stages — Paramètres enseignant">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_depot_rapport.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Paramètres</t>
+
+      <style>
+        html,body{margin:0;padding:0}
+        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;overflow:visible!important;height:auto!important;background:#f4f2f6;font-family:'Inter',sans-serif}
+        .iit-body{display:flex;overflow:visible!important;align-items:flex-start}
+        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:0;align-self:flex-start;min-height:100vh}
+        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
+        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
+        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
+        .iit-parametres-main{flex:1;overflow:visible!important;padding:28px 32px;display:flex;flex-direction:column;gap:24px}
+      </style>
+
+      <div class="iit-wrapper">
+
+        <!-- TOP NAV -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <div class="iit-topnav__logo-inner">iS</div>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/enseignant"           class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/etudiants"  class="iit-topnav__link">Mes étudiants</a></li>
+            <li><a href="/iit/enseignant/rapports"   class="iit-topnav__link">Rapports à valider</a></li>
+            <li><a href="/iit/enseignant/parametres" class="iit-topnav__link iit-topnav__link--active">Paramètres</a></li>
+          </ul>
+
+          <div class="iit-topnav__right">
+            <a href="/iit/enseignant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Enseignant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                       stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- BODY -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/enseignant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/etudiants" class="iit-sidebar__item" title="Mes étudiants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                <path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/rapports" class="iit-sidebar__item" title="Rapports à valider">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/parametres" class="iit-sidebar__item iit-sidebar__item--active" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-main iit-parametres-main">
+
+            <div class="iit-page-header">
+              <h1 class="iit-page-header__title">Paramètres</h1>
+              <p class="iit-page-header__sub">
+                Modifiez vos informations personnelles et vos identifiants de connexion.
+              </p>
+            </div>
+
+            <!-- Succès -->
+            <t t-if="success">
+              <div class="iit-alert iit-alert--success" style="margin-bottom:20px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Vos informations ont été mises à jour avec succès.</span>
+              </div>
+            </t>
+
+            <!-- Erreur -->
+            <t t-if="error">
+              <div class="iit-alert iit-alert--error" style="margin-bottom:20px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span><t t-esc="error"/></span>
+              </div>
+            </t>
+
+            <!-- Formulaire -->
+            <form method="post" action="/iit/enseignant/parametres" class="iit-card" style="padding:32px;">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+              <!-- ─── Section 1 : Informations personnelles ─── -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">1</span>
+                    <h3 class="iit-section-header__title">Informations personnelles</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Nom, prénom, spécialité et téléphone.</p>
+                </div>
+              </div>
+
+              <div class="iit-form-fields" style="margin-bottom:32px;">
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="nom">Nom <span class="iit-required">*</span></label>
+                    <input type="text" id="nom" name="nom" class="iit-form-input"
+                           t-att-value="enseignant.nom or ''" required="required"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="prenom">Prénom <span class="iit-required">*</span></label>
+                    <input type="text" id="prenom" name="prenom" class="iit-form-input"
+                           t-att-value="enseignant.prenom or ''" required="required"/>
+                  </div>
+                </div>
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="specialite">Spécialité <span class="iit-required">*</span></label>
+                  <input type="text" id="specialite" name="specialite" class="iit-form-input"
+                         placeholder="Ex : Génie Logiciel"
+                         t-att-value="enseignant.specialite or ''" required="required"/>
+                </div>
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="telephone">Téléphone</label>
+                  <input type="tel" id="telephone" name="telephone" class="iit-form-input"
+                         placeholder="+225 07 00 00 00 00"
+                         t-att-value="enseignant.telephone or ''"/>
+                </div>
+
+              </div>
+
+              <!-- ─── Section 2 : Informations académiques (lecture seule) ─── -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">2</span>
+                    <h3 class="iit-section-header__title">Informations académiques</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Ces informations sont gérées par l'administration.</p>
+                </div>
+              </div>
+
+              <div class="iit-readonly-fields" style="margin-bottom:32px;">
+
+                <div class="iit-readonly-field">
+                  <div class="iit-readonly-field__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                      <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                  </div>
+                  <div class="iit-readonly-field__info">
+                    <div class="iit-readonly-field__label">Matricule</div>
+                    <div class="iit-readonly-field__value">
+                      <t t-esc="enseignant.matricule or 'Non attribué'"/>
+                    </div>
+                  </div>
+                  <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+
+                <div class="iit-readonly-field">
+                  <div class="iit-readonly-field__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 010 7.75"/>
+                    </svg>
+                  </div>
+                  <div class="iit-readonly-field__info">
+                    <div class="iit-readonly-field__label">Étudiants encadrés</div>
+                    <div class="iit-readonly-field__value">
+                      <t t-esc="enseignant.nombre_etudiants_encadres"/> / <t t-esc="enseignant.nombre_max_etudiants"/>
+                    </div>
+                  </div>
+                  <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+
+              </div>
+
+              <!-- ─── Section 3 : Compte &amp; Connexion ─── -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">3</span>
+                    <h3 class="iit-section-header__title">Compte &amp; Connexion</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Modifiez votre email de connexion ou votre mot de passe.</p>
+                </div>
+              </div>
+
+              <div class="iit-form-fields" style="margin-bottom:32px;">
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="email">Email de connexion</label>
+                  <input type="email" id="email" name="email" class="iit-form-input"
+                         placeholder="votre.email@exemple.com"
+                         t-att-value="enseignant.email or ''"/>
+                </div>
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="password">Nouveau mot de passe</label>
+                    <input type="password" id="password" name="password" class="iit-form-input"
+                           placeholder="Laisser vide pour ne pas changer" autocomplete="new-password"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="password_confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="password_confirm" name="password_confirm" class="iit-form-input"
+                           placeholder="Répétez le nouveau mot de passe" autocomplete="new-password"/>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Boutons -->
+              <div class="iit-depot-actions" style="border-top:1px solid var(--iit-border);padding-top:20px;">
+                <div class="iit-depot-actions__hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  <span>Les champs verrouillés sont modifiables uniquement par l'administration.</span>
+                </div>
+                <div class="iit-depot-actions__btns">
+                  <a href="/iit/enseignant" class="iit-btn iit-btn--ghost">Annuler</a>
+                  <button type="submit" class="iit-btn iit-btn--primary">
+                    Enregistrer les modifications
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </form>
+
+            <div class="iit-footer">
+              IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+</odoo>

@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_dossier" name="IIT Stages — Mon dossier de stage">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_dossier.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Mon dossier de stage</t>
+
+      <style>
+        html,body{margin:0;padding:0}
+        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;overflow:visible!important;height:auto!important;background:#f4f2f6;font-family:'Inter',sans-serif}
+        .iit-body{display:flex;overflow:visible!important;align-items:flex-start}
+        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:0;align-self:flex-start;min-height:100vh}
+        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
+        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
+        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
+        .iit-dossier-main{flex:1;overflow:visible!important;padding:28px 36px;display:flex;flex-direction:column;gap:22px}
+      </style>
+
+      <div class="iit-wrapper">
+
+        <!-- ═══════════════════════════════════════
+             TOP NAV
+        ═══════════════════════════════════════ -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                 alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant"        class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"          class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/dossier"         class="iit-topnav__link iit-topnav__link--active">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
+            <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+            <div class="iit-topnav__user">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown">
+                <a href="/web/user/profile" class="iit-dropdown__item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  Mon profil
+                </a>
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+             BODY : SIDEBAR + MAIN
+        ═══════════════════════════════════════ -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/offres" class="iit-sidebar__item" title="Offres de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/dossier" class="iit-sidebar__item iit-sidebar__item--active" title="Mon dossier">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </a>
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item" title="Mes rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-dossier-main">
+
+          <!-- Breadcrumb -->
+          <div class="iit-breadcrumb">
+            <a href="/iit/etudiant" class="iit-breadcrumb__link">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              Tableau de bord
+            </a>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+            <span class="iit-breadcrumb__current">Mon dossier de stage</span>
+          </div>
+
+          <!-- En-tête page -->
+          <div class="iit-dossier-header">
+            <div>
+              <div class="iit-dossier-header__title-row">
+                <h1 class="iit-dossier-header__title">Mon dossier de stage</h1>
+                <t t-if="stage">
+                  <t t-if="stage.statut == 'en_cours'">
+                    <span class="iit-badge iit-badge--green iit-badge--dot">En cours</span>
+                  </t>
+                  <t t-elif="stage.statut == 'termine'">
+                    <span class="iit-badge iit-badge--blue iit-badge--dot">Terminé</span>
+                  </t>
+                  <t t-elif="stage.statut == 'planifie'">
+                    <span class="iit-badge iit-badge--orange iit-badge--dot">Planifié</span>
+                  </t>
+                  <t t-else="">
+                    <span class="iit-badge iit-badge--gray iit-badge--dot">
+                      <t t-esc="stage.statut"/>
+                    </span>
+                  </t>
+                </t>
+              </div>
+              <p class="iit-dossier-header__sub">
+                Année académique
+                <strong><t t-esc="annee_academique.libelle if annee_academique else '2024–2025'"/></strong>
+                · Stage de fin d'études
+              </p>
+            </div>
+            <a href="/iit/dossier/export" class="iit-btn iit-btn--outline">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Exporter le dossier
+            </a>
+          </div>
+
+          <!-- 3 Info Cards -->
+          <div class="iit-info-grid">
+
+            <!-- Entreprise -->
+            <div class="iit-info-card">
+              <div class="iit-info-card__head">
+                <div class="iit-info-card__icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="21" x2="21" y2="21"/>
+                    <path d="M3 7l9-4 9 4"/>
+                    <line x1="4" y1="7" x2="4" y2="21"/>
+                    <line x1="20" y1="7" x2="20" y2="21"/>
+                    <rect x="9" y="11" width="6" height="10"/>
+                  </svg>
+                </div>
+                <div class="iit-info-card__label">Mon entreprise</div>
+              </div>
+              <div class="iit-info-card__title">
+                <t t-if="stage">
+                  <t t-esc="stage.entreprise_id.nom"/>
+                </t>
+                <t t-else="">Non affectée</t>
+              </div>
+              <div class="iit-info-card__sub">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <t t-if="stage">
+                  <t t-esc="stage.entreprise_id.ville or 'Abidjan'"/>
+                </t>
+              </div>
+              <div class="iit-info-card__footer">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Maître de stage :
+                  <strong>
+                    <t t-if="stage and stage.encadreur_entreprise_id">
+                      <t t-esc="stage.encadreur_entreprise_id.name"/>
+                    </t>
+                    <t t-else="">Non désigné</t>
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            <!-- Encadreur académique -->
+            <div class="iit-info-card">
+              <div class="iit-info-card__head">
+                <div class="iit-info-card__icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div class="iit-info-card__label">Encadreur académique</div>
+              </div>
+              <div class="iit-info-card__title">
+                <t t-if="stage and stage.encadreur_academique_id">
+                  <t t-esc="stage.encadreur_academique_id.name"/>
+                </t>
+                <t t-else="">Non affecté</t>
+              </div>
+              <div class="iit-info-card__sub">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <t t-if="stage and stage.encadreur_academique_id">
+                  Spécialité : <t t-esc="stage.encadreur_academique_id.specialite or 'N/A'"/>
+                </t>
+              </div>
+              <div class="iit-info-card__footer">
+                <span>IIT School of Engineering — Grand-Bassam</span>
+              </div>
+            </div>
+
+            <!-- Période de stage -->
+            <div class="iit-info-card">
+              <div class="iit-info-card__head">
+                <div class="iit-info-card__icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </div>
+                <div class="iit-info-card__label">Période de stage</div>
+              </div>
+              <div class="iit-info-card__title">
+                <t t-if="stage">
+                  <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                </t>
+                <t t-else="">Non définie</t>
+              </div>
+              <div class="iit-info-card__sub">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Durée :
+                <t t-if="stage">
+                  <t t-esc="stage.duree_jours"/> jours
+                </t>
+              </div>
+              <!-- Barre de progression -->
+              <div class="iit-info-card__footer iit-info-card__footer--progress">
+                <div class="iit-progress-bar">
+                  <div class="iit-progress-bar__fill"
+                       t-attf-style="width: #{progression}%;"/>
+                </div>
+                <span class="iit-progress-bar__pct">
+                  <t t-esc="progression"/>%
+                </span>
+              </div>
+            </div>
+
+          </div>
+          <!-- /Info Cards -->
+
+          <!-- Grille principale : Timeline + Documents/Notifs -->
+          <div class="iit-dossier-grid">
+
+            <!-- GAUCHE : Progression timeline -->
+            <div class="iit-card iit-card--timeline">
+              <div class="iit-card__header">
+                <div>
+                  <h3 class="iit-card__title">Progression du dossier</h3>
+                  <p class="iit-card__subtitle">
+                    <t t-esc="etapes_completes"/> étape<t t-if="etapes_completes != 1">s</t>
+                    complétée<t t-if="etapes_completes != 1">s</t>
+                    sur <t t-esc="total_etapes"/>
+                  </p>
+                </div>
+                <div class="iit-progression-badge">
+                  <span class="iit-progression-badge__dot"/>
+                  <span><t t-esc="pct_progression"/>% complété</span>
+                </div>
+              </div>
+
+              <!-- Barre globale -->
+              <div class="iit-global-progress">
+                <div class="iit-global-progress__fill"
+                     t-attf-style="width: #{pct_progression}%;"/>
+              </div>
+
+              <!-- Timeline des étapes -->
+              <div class="iit-timeline">
+
+                <!-- Étape 1 : Demande de stage -->
+                <div t-attf-class="iit-timeline__item #{dossier and dossier.stage_id.statut != 'planifie' and 'iit-timeline__item--done' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Demande de stage</h4>
+                      <t t-if="demande and demande.statut == 'validee'">
+                        <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                      </t>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="demande">
+                        Validée le <t t-esc="demande.date_demande"/>
+                      </t>
+                      <t t-else="">En attente de soumission</t>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Étape 2 : Convention -->
+                <div t-attf-class="iit-timeline__item #{convention and convention.statut == 'signee' and 'iit-timeline__item--done' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Convention de stage</h4>
+                      <t t-if="convention and convention.statut == 'signee'">
+                        <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                      </t>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="convention and convention.statut == 'signee'">
+                        Signée le <t t-esc="convention.date_signature_iit"/>
+                      </t>
+                      <t t-else="">En attente de signature</t>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Étape 3 : Démarrage du stage -->
+                <div t-attf-class="iit-timeline__item #{stage and stage.statut in ['en_cours','termine','valide'] and 'iit-timeline__item--done' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Démarrage du stage</h4>
+                      <t t-if="stage and stage.statut in ['en_cours','termine','valide']">
+                        <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                      </t>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="stage">
+                        Démarré le <t t-esc="stage.date_debut"/>
+                      </t>
+                      <t t-else="">Non démarré</t>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Étape 4 : Rapport intermédiaire -->
+                <div t-attf-class="iit-timeline__item #{rapport_intermediaire and rapport_intermediaire.statut == 'valide' and 'iit-timeline__item--done' or rapport_intermediaire and 'iit-timeline__item--current' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Rapport intermédiaire</h4>
+                      <t t-if="rapport_intermediaire and rapport_intermediaire.statut == 'valide'">
+                        <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                      </t>
+                      <t t-elif="rapport_intermediaire">
+                        <span class="iit-badge iit-badge--orange iit-badge--xs">● En attente</span>
+                      </t>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="rapport_intermediaire">
+                        Déposé le <t t-esc="rapport_intermediaire.date_depot"/>
+                      </t>
+                      <t t-else="">Non déposé</t>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Étape 5 : Rapport final (current si pas encore déposé) -->
+                <div t-attf-class="iit-timeline__item #{rapport_final and rapport_final.statut == 'valide' and 'iit-timeline__item--done' or not rapport_final and stage and stage.statut == 'en_cours' and 'iit-timeline__item--current' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot iit-timeline__dot--pulse">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content iit-timeline__content--highlighted">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Rapport final</h4>
+                      <t t-if="rapport_final and rapport_final.statut == 'valide'">
+                        <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                      </t>
+                      <t t-elif="not rapport_final">
+                        <span class="iit-badge iit-badge--orange iit-badge--xs">● En attente d'action</span>
+                      </t>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="rapport_final">
+                        Déposé le <t t-esc="rapport_final.date_depot"/>
+                      </t>
+                      <t t-else="">
+                        À déposer — Échéance :
+                        <t t-if="stage"><t t-esc="stage.date_fin"/></t>
+                      </t>
+                    </p>
+                    <t t-if="not rapport_final">
+                      <a href="/iit/rapport/deposer" class="iit-btn iit-btn--orange iit-btn--sm" style="margin-top:12px; display:inline-flex;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                          <polyline points="17 8 12 3 7 8"/>
+                          <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Déposer maintenant
+                      </a>
+                    </t>
+                  </div>
+                </div>
+
+                <!-- Étape 6 : Soutenance -->
+                <div t-attf-class="iit-timeline__item #{soutenance and soutenance.statut == 'terminee' and 'iit-timeline__item--done' or soutenance and 'iit-timeline__item--pending' or 'iit-timeline__item--pending'}">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                      </svg>
+                    </div>
+                    <div class="iit-timeline__line"/>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Soutenance</h4>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="soutenance">
+                        Planifiée le <t t-esc="soutenance.date_soutenance"/> — <t t-esc="soutenance.salle"/>
+                      </t>
+                      <t t-else="">Non encore planifiée</t>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Étape 7 : Résultat final -->
+                <div t-attf-class="iit-timeline__item #{stage and stage.statut == 'valide' and 'iit-timeline__item--done' or 'iit-timeline__item--pending'} iit-timeline__item--last">
+                  <div class="iit-timeline__dot-col">
+                    <div class="iit-timeline__dot">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="iit-timeline__content">
+                    <div class="iit-timeline__content-head">
+                      <h4 class="iit-timeline__content-title">Résultat final</h4>
+                    </div>
+                    <p class="iit-timeline__content-detail">
+                      <t t-if="stage and stage.statut == 'valide'">
+                        Stage validé — Note finale : <t t-esc="stage.note_finale"/>/20
+                      </t>
+                      <t t-else="">En attente — Délibération du jury</t>
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+              <!-- /Timeline -->
+            </div>
+            <!-- /Gauche -->
+
+            <!-- DROITE : Documents + Notifications -->
+            <div class="iit-dossier-right">
+
+              <!-- Documents -->
+              <div class="iit-card">
+                <div class="iit-card__header">
+                  <h3 class="iit-card__title">Documents</h3>
+                  <span class="iit-card__subtitle">
+                    <t t-esc="len(documents)"/> fichier<t t-if="len(documents) != 1">s</t>
+                  </span>
+                </div>
+                <div class="iit-doc-list">
+                  <t t-if="documents">
+                    <t t-foreach="documents" t-as="doc">
+                      <div class="iit-doc-row">
+                        <!-- Icône fichier -->
+                        <div t-attf-class="iit-doc-row__icon #{doc.statut == 'valide' and 'iit-doc-row__icon--valid' or 'iit-doc-row__icon--pending'}">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                          </svg>
+                          <div class="iit-doc-row__icon-label">PDF</div>
+                        </div>
+
+                        <!-- Infos doc -->
+                        <div class="iit-doc-row__info">
+                          <div class="iit-doc-row__name"><t t-esc="doc.nom"/></div>
+                          <div class="iit-doc-row__meta">
+                            <t t-if="doc.statut == 'valide'">
+                              <span class="iit-badge iit-badge--green iit-badge--xs">Validé</span>
+                            </t>
+                            <t t-elif="doc.statut == 'depose'">
+                              <span class="iit-badge iit-badge--blue iit-badge--xs">Déposé</span>
+                            </t>
+                            <t t-else="">
+                              <span class="iit-badge iit-badge--orange iit-badge--xs">À déposer</span>
+                            </t>
+                            <t t-if="doc.taille">
+                              <span class="iit-doc-row__size"><t t-esc="doc.taille"/></span>
+                            </t>
+                          </div>
+                        </div>
+
+                        <!-- Action -->
+                        <t t-if="doc.statut in ['valide', 'depose'] and doc.fichier">
+                          <a t-attf-href="/iit/document/#{doc.id}/download"
+                             class="iit-doc-row__action iit-doc-row__action--download"
+                             title="Télécharger">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                              <polyline points="7 10 12 15 17 10"/>
+                              <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                          </a>
+                        </t>
+                        <t t-else="">
+                          <a href="/iit/rapport/deposer"
+                             class="iit-doc-row__action iit-doc-row__action--upload">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                              <polyline points="17 8 12 3 7 8"/>
+                              <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Uploader
+                          </a>
+                        </t>
+                      </div>
+                    </t>
+                  </t>
+                  <t t-else="">
+                    <p class="iit-empty">Aucun document dans votre dossier.</p>
+                  </t>
+                </div>
+              </div>
+
+
+            </div>
+            <!-- /Droite -->
+
+          </div>
+          <!-- /Grille principale -->
+
+          <!-- Footer -->
+          <div class="iit-footer">
+            IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+          </div>
+
+        </main>
+        </div>
+        <!-- /Body -->
+
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+      <script src="/iit_gestion_stages/static/src/js/portal_dashboard.js"/>
+    </t>
+  </template>
+</odoo>

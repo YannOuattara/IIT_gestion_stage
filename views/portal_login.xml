@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Supprime la card/container du login_layout pour avoir le plein écran -->
+    <template id="iit_login_layout" name="IIT Login Layout" inherit_id="web.login_layout">
+        <xpath expr="//div[contains(@class,'container')]" position="replace">
+            <t t-out="0"/>
+        </xpath>
+    </template>
+
+    <!-- Remplace le formulaire de base par notre layout 2 panneaux -->
+    <template id="iit_login_page" name="IIT Login Page" inherit_id="web.login">
+        <xpath expr="//form[contains(@class,'oe_login_form')]" position="replace">
+            <div class="iit-login-wrapper">
+
+                <!-- Panneau gauche -->
+                <div class="iit-left-panel">
+                    <div class="iit-circle iit-circle-top"></div>
+                    <div class="iit-circle iit-circle-bottom"></div>
+                    <div class="iit-left-content">
+
+                        <div class="iit-logo-box">
+                            <img
+                                src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                                alt="Logo IIT"
+                                class="iit-logo-img"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                            />
+                            <div class="iit-logo-fallback">IIT</div>
+                        </div>
+
+                        <h1 class="iit-app-name">
+                            Plateforme de Gestion<br/>des Stages
+                        </h1>
+                        <p class="iit-app-tagline">
+                            Institut Ivoirien de Technologie — Grand-Bassam
+                        </p>
+
+                        <div class="iit-divider"></div>
+
+                        <ul class="iit-features">
+                            <li>
+                                <span class="iit-check-icon">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <circle cx="9" cy="9" r="9" fill="rgba(255,255,255,0.18)"/>
+                                        <polyline points="4.5,9 7.5,12 13.5,6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Gestion des offres de stage</span>
+                            </li>
+                            <li>
+                                <span class="iit-check-icon">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <circle cx="9" cy="9" r="9" fill="rgba(255,255,255,0.18)"/>
+                                        <polyline points="4.5,9 7.5,12 13.5,6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Suivi pédagogique en temps réel</span>
+                            </li>
+                            <li>
+                                <span class="iit-check-icon">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <circle cx="9" cy="9" r="9" fill="rgba(255,255,255,0.18)"/>
+                                        <polyline points="4.5,9 7.5,12 13.5,6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Dépôt et validation des rapports</span>
+                            </li>
+                            <li>
+                                <span class="iit-check-icon">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                        <circle cx="9" cy="9" r="9" fill="rgba(255,255,255,0.18)"/>
+                                        <polyline points="4.5,9 7.5,12 13.5,6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span>Planification des soutenances</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Panneau droit -->
+                <div class="iit-right-panel">
+                    <div class="iit-login-card">
+                        <h2 class="iit-card-title">Connexion</h2>
+                        <p class="iit-card-subtitle">
+                            Accédez à votre espace personnel
+                        </p>
+
+                        <form class="iit-login-form"
+                            action="/web/login"
+                            method="post"
+                            onsubmit="this.action = '/web/login' + location.hash"
+                        >
+                            <input type="hidden" name="csrf_token"
+                                t-att-value="request.csrf_token()"/>
+
+                            <t t-if="error">
+                                <div class="iit-alert iit-alert-error">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="8" r="7.5" stroke="#e05c5c"/>
+                                        <line x1="8" y1="4" x2="8" y2="8.5" stroke="#e05c5c" stroke-linecap="round"/>
+                                        <circle cx="8" cy="11" r="0.8" fill="#e05c5c"/>
+                                    </svg>
+                                    <t t-esc="error"/>
+                                </div>
+                            </t>
+
+                            <div class="iit-form-group">
+                                <label class="iit-label" for="login">
+                                    Adresse email
+                                </label>
+                                <input
+                                    type="text"
+                                    id="login"
+                                    name="login"
+                                    class="iit-input"
+                                    placeholder="admin ou exemple@iit.ci"
+                                    t-att-value="login"
+                                    autocomplete="username"
+                                    autofocus="autofocus"
+                                    required="required"
+                                />
+                            </div>
+
+                            <div class="iit-form-group">
+                                <div class="iit-label-row">
+                                    <label class="iit-label" for="password">
+                                        Mot de passe
+                                    </label>
+                                    <a href="/web/reset_password" class="iit-forgot-link">
+                                        Mot de passe oublié ?
+                                    </a>
+                                </div>
+                                <div class="iit-input-wrapper">
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        class="iit-input iit-input-pwd"
+                                        placeholder="••••••••"
+                                        autocomplete="current-password"
+                                        required="required"
+                                    />
+                                    <button type="button"
+                                        class="iit-pwd-toggle"
+                                        onclick="var i=this.previousElementSibling;i.type=i.type==='password'?'text':'password'"
+                                        tabindex="-1"
+                                    >
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                                            <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                                            <line x1="1" y1="1" x2="23" y2="23"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="redirect" t-att-value="redirect"/>
+
+                            <button type="submit" class="iit-btn-primary">
+                                Se connecter
+                            </button>
+                        </form>
+
+                        <div class="iit-signup-row">
+                            Pas encore de compte ?
+                            <a href="/iit/inscription" class="iit-signup-link">S'inscrire</a>
+                        </div>
+                    </div>
+
+                    <div class="iit-login-footer">
+                        <img
+                            src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                            alt="IIT"
+                            class="iit-footer-logo"
+                            onerror="this.style.display='none'"
+                        />
+                        <span>
+                            Plateforme officielle de l'IIT — Grand-Bassam
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

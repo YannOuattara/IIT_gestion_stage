@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_evaluation_form" model="ir.ui.view">
+            <field name="name">iit.evaluation.form</field>
+            <field name="model">iit.evaluation</field>
+            <field name="arch" type="xml">
+                <form string="Evaluation">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="stage_id"/>
+                                <field name="type_evaluation"/>
+                                <field name="date_evaluation"/>
+                            </group>
+                            <group string="Evaluateur">
+                                <field name="evaluateur_enseignant_id"
+                                    invisible="type_evaluation != 'academique'"
+                                />
+                                <field name="evaluateur_encadreur_id"
+                                    invisible="type_evaluation != 'professionnelle'"
+                                />
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <group>
+                                <field name="note_travail"/>
+                                <field name="note_comportement"/>
+                                <field name="note_competences"/>
+                            </group>
+                            <group>
+                                <field name="note_globale"/>
+                                <field name="appreciation"/>
+                            </group>
+                        </group>
+                        <field name="commentaires"
+                            placeholder="Commentaires..."/>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_evaluation_tree" model="ir.ui.view">
+            <field name="name">iit.evaluation.tree</field>
+            <field name="model">iit.evaluation</field>
+            <field name="arch" type="xml">
+                <tree string="Evaluations">
+                    <field name="reference"/>
+                    <field name="stage_id"/>
+                    <field name="type_evaluation"/>
+                    <field name="date_evaluation"/>
+                    <field name="note_globale"/>
+                    <field name="appreciation"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_evaluation" model="ir.actions.act_window">
+            <field name="name">Evaluations</field>
+            <field name="res_model">iit.evaluation</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle évaluation
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

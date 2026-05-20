@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_dossier_stage_form" model="ir.ui.view">
+            <field name="name">iit.dossier.stage.form</field>
+            <field name="model">iit.dossier.stage</field>
+            <field name="arch" type="xml">
+                <form string="Dossier de stage">
+                    <header>
+                        <button name="valider"
+                            string="Valider"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut != 'complet'"
+                        />
+                        <button name="archiver"
+                            string="Archiver"
+                            type="object"
+                            invisible="statut != 'valide'"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="incomplet,complet,valide,archive"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="stage_id"/>
+                                <field name="etudiant_id"/>
+                                <field name="date_creation"/>
+                                <field name="nombre_documents"/>
+                            </group>
+                        </group>
+                        <field name="observations"
+                            placeholder="Observations..."/>
+                        <notebook>
+                            <page string="Documents">
+                                <field name="document_ids">
+                                    <tree>
+                                        <field name="nom"/>
+                                        <field name="type_document"/>
+                                        <field name="date_depot"/>
+                                        <field name="statut"/>
+                                        <field name="fichier_nom"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_dossier_stage_tree" model="ir.ui.view">
+            <field name="name">iit.dossier.stage.tree</field>
+            <field name="model">iit.dossier.stage</field>
+            <field name="arch" type="xml">
+                <tree string="Dossiers de stage"
+                    decoration-success="statut == 'valide'"
+                    decoration-info="statut == 'complet'"
+                    decoration-warning="statut == 'incomplet'"
+                    decoration-muted="statut == 'archive'"
+                >
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="stage_id"/>
+                    <field name="date_creation"/>
+                    <field name="nombre_documents"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_dossier_stage"
+            model="ir.actions.act_window"
+        >
+            <field name="name">Dossiers de stage</field>
+            <field name="res_model">iit.dossier.stage</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau dossier de stage
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
