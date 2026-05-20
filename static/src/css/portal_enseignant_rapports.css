@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════
+   IIT STAGES — PORTAIL ENSEIGNANT RAPPORTS À VALIDER
+   portal_enseignant_rapports.css
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  --iit-primary:       #714B67;
+  --iit-primary-dark:  #5e3d57;
+  --iit-primary-light: #f3edf1;
+  --iit-orange:        #f0a843;
+  --iit-orange-dark:   #c07a1a;
+  --iit-orange-light:  #fff4e5;
+  --iit-green:         #2e7d5e;
+  --iit-green-light:   #e8f7ef;
+  --iit-blue:          #1a56c4;
+  --iit-blue-light:    #e8f0fe;
+  --iit-red:           #dc2626;
+  --iit-red-light:     #fee2e2;
+  --iit-bg:            #f4f2f6;
+  --iit-white:         #ffffff;
+  --iit-border:        #e8e2ec;
+  --iit-text:          #1a1625;
+  --iit-text-mid:      #3d3444;
+  --iit-text-muted:    #9b8fa4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4c8d0; border-radius: 4px; }
+
+@keyframes iit-fadeIn  { from { opacity:0; transform:translateY(6px); }  to { opacity:1; transform:none; } }
+@keyframes iit-slideIn { from { opacity:0; transform:translateX(-10px); } to { opacity:1; transform:none; } }
+
+/* ════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════ */
+.iit-wrapper { display:flex; flex-direction:column; height:100vh; overflow:hidden; background:var(--iit-bg); font-family:'Inter',sans-serif; }
+.iit-body    { display:flex; flex:1; overflow:hidden; }
+
+/* ════════════════════════════════════════
+   TOP NAV (identique dashboard enseignant)
+════════════════════════════════════════ */
+.iit-topnav {
+  height:56px; background:var(--iit-primary);
+  display:flex; align-items:center; padding:0 20px 0 0;
+  position:relative; z-index:100;
+  box-shadow:0 1px 0 rgba(0,0,0,0.12); flex-shrink:0;
+}
+.iit-topnav__logo { width:64px; height:56px; background:rgba(0,0,0,0.18); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.iit-topnav__logo-inner { width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.14); border:1.5px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; }
+.iit-topnav__brand { padding:0 20px 0 14px; border-right:1px solid rgba(255,255,255,0.15); margin-right:8px; color:#fff; font-weight:700; font-size:15px; letter-spacing:-0.2px; flex-shrink:0; white-space:nowrap; }
+.iit-topnav__links { display:flex; align-items:center; gap:2px; flex:1; list-style:none; margin:0; padding:0; }
+.iit-topnav__link { color:rgba(255,255,255,0.72); padding:6px 14px; border-radius:6px; font-size:13px; font-weight:500; text-decoration:none; transition:all 0.15s; white-space:nowrap; }
+.iit-topnav__link:hover    { background:rgba(255,255,255,0.08); color:#fff; }
+.iit-topnav__link--active  { background:rgba(255,255,255,0.15); color:#fff; font-weight:600; }
+.iit-topnav__right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.iit-topnav__bell { position:relative; background:rgba(255,255,255,0.1); border:none; border-radius:8px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:rgba(255,255,255,0.85); transition:background 0.15s; }
+.iit-topnav__bell:hover { background:rgba(255,255,255,0.18); }
+.iit-topnav__bell-badge { position:absolute; top:4px; right:4px; min-width:14px; height:14px; padding:0 3px; border-radius:7px; background:var(--iit-orange); border:1.5px solid var(--iit-primary); font-size:9px; font-weight:700; color:#fff; display:flex; align-items:center; justify-content:center; }
+.iit-topnav__user { display:flex; align-items:center; gap:8px; cursor:pointer; padding:4px 8px; border-radius:8px; background:rgba(255,255,255,0.08); transition:background 0.15s; position:relative; color:rgba(255,255,255,0.6); }
+.iit-topnav__user:hover { background:rgba(255,255,255,0.15); }
+.iit-topnav__avatar { width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,0.22); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; border:1.5px solid rgba(255,255,255,0.3); flex-shrink:0; }
+.iit-topnav__user-info { display:flex; flex-direction:column; }
+.iit-topnav__username  { color:#fff; font-size:12.5px; font-weight:600; line-height:1.2; }
+.iit-topnav__user-role { color:rgba(255,255,255,0.55); font-size:10.5px; }
+.iit-dropdown { display:none; position:absolute; top:calc(100% + 8px); right:0; background:var(--iit-white); border-radius:10px; width:200px; box-shadow:0 4px 24px rgba(0,0,0,0.14); border:1px solid #ede8f1; overflow:hidden; z-index:200; }
+.iit-topnav__user.is-open .iit-dropdown { display:block; }
+.iit-dropdown__item { display:flex; align-items:center; gap:10px; padding:10px 14px; font-size:13px; color:#2a1f2e; font-weight:500; text-decoration:none; transition:background 0.15s; }
+.iit-dropdown__item:hover     { background:#faf8fb; }
+.iit-dropdown__item--danger   { color:#e05c5c; }
+
+/* ════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════ */
+.iit-sidebar { width:64px; background:var(--iit-white); border-right:1px solid #ede8f1; display:flex; flex-direction:column; padding:12px 0; flex-shrink:0; }
+.iit-sidebar__item { display:flex; align-items:center; justify-content:center; padding:9px 0; margin:1px 8px; border-radius:8px; cursor:pointer; color:#9b8fa4; text-decoration:none; transition:all 0.15s; position:relative; }
+.iit-sidebar__item:hover       { background:#f8f5fa; color:var(--iit-primary); }
+.iit-sidebar__item--active     { background:rgba(113,75,103,0.12); color:var(--iit-primary); }
+.iit-sidebar__item--badge::after { content:attr(data-badge); position:absolute; top:6px; right:6px; min-width:16px; height:16px; border-radius:50%; background:var(--iit-orange); border:1.5px solid #fff; font-size:9.5px; font-weight:700; color:#fff; display:flex; align-items:center; justify-content:center; padding:0 2px; }
+
+/* ════════════════════════════════════════
+   MAIN
+════════════════════════════════════════ */
+.iit-main { flex:1; overflow-y:auto; padding:24px 32px 32px; display:flex; flex-direction:column; gap:18px; }
+
+/* ── Breadcrumb ── */
+.iit-breadcrumb { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--iit-text-muted); animation:iit-fadeIn 0.25s ease; }
+.iit-breadcrumb__link { display:flex; align-items:center; gap:4px; text-decoration:none; color:var(--iit-text-muted); transition:color 0.15s; }
+.iit-breadcrumb__link:hover { color:var(--iit-primary); }
+.iit-breadcrumb__current    { color:var(--iit-text-mid); font-weight:500; }
+
+/* ── En-tête ── */
+.iit-page-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; animation:iit-fadeIn 0.25s ease; }
+.iit-page-header__title { font-size:22px; font-weight:700; color:var(--iit-text); letter-spacing:-0.3px; margin-bottom:4px; }
+.iit-page-header__sub   { font-size:13px; color:var(--iit-text-muted); }
+.iit-page-header__sub strong { color:var(--iit-text-mid); font-weight:600; }
+
+/* ════════════════════════════════════════
+   MINI STATS
+════════════════════════════════════════ */
+.iit-stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; animation:iit-fadeIn 0.3s ease; }
+.iit-ministat { background:var(--iit-white); border-radius:10px; border:1px solid var(--iit-border); box-shadow:0 1px 3px rgba(0,0,0,0.04); padding:14px 18px; display:flex; align-items:center; gap:14px; }
+.iit-ministat__bar   { width:8px; height:40px; border-radius:4px; flex-shrink:0; }
+.iit-ministat__value { font-size:24px; font-weight:700; letter-spacing:-0.5px; line-height:1; }
+.iit-ministat__label { font-size:12px; font-weight:500; color:var(--iit-text-mid); margin-top:4px; }
+
+/* ════════════════════════════════════════
+   FILTRE BAR
+════════════════════════════════════════ */
+.iit-filter-bar { background:var(--iit-white); border-radius:10px; border:1px solid var(--iit-border); box-shadow:0 1px 3px rgba(0,0,0,0.04); padding:14px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; animation:iit-fadeIn 0.3s ease; }
+.iit-filter-bar__search { position:relative; flex:1; min-width:220px; }
+.iit-filter-bar__search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--iit-text-muted); }
+.iit-filter-bar__input { width:100%; height:38px; border:1.5px solid #e0dce6; border-radius:8px; padding:0 12px 0 36px; font-size:13px; font-family:'Inter',sans-serif; color:var(--iit-text); background:var(--iit-white); outline:none; transition:border-color 0.15s,box-shadow 0.15s; }
+.iit-filter-bar__input:focus { border-color:var(--iit-primary); box-shadow:0 0 0 3px rgba(113,75,103,0.12); }
+.iit-filter-bar__input::placeholder { color:#bfb8c8; }
+.iit-filter-bar__select { height:38px; border:1.5px solid #e0dce6; border-radius:8px; padding:0 12px; font-size:13px; font-family:'Inter',sans-serif; color:var(--iit-text-mid); background:var(--iit-white); outline:none; cursor:pointer; min-width:160px; transition:border-color 0.15s; }
+.iit-filter-bar__select:focus { border-color:var(--iit-primary); box-shadow:0 0 0 3px rgba(113,75,103,0.12); }
+
+/* ════════════════════════════════════════
+   ONGLETS
+════════════════════════════════════════ */
+.iit-tabs { background:var(--iit-white); border-radius:10px; border:1px solid var(--iit-border); padding:6px; align-self:flex-start; display:flex; gap:4px; animation:iit-fadeIn 0.3s ease 0.05s both; }
+.iit-tab { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:7px; font-size:13px; font-weight:500; color:var(--iit-text-muted); text-decoration:none; transition:all 0.15s; }
+.iit-tab:hover { background:#f8f5fa; }
+.iit-tab__count { font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:10px; min-width:20px; text-align:center; background:#e8e2ec; color:var(--iit-text-muted); }
+
+.iit-tab--active            { font-weight:600; }
+.iit-tab--gray              { color:#7b7080; background:rgba(123,112,128,0.08); }
+.iit-tab--gray .iit-tab__count   { background:#7b7080; color:#fff; }
+.iit-tab--orange            { color:var(--iit-orange-dark); background:rgba(192,122,26,0.08); }
+.iit-tab--orange .iit-tab__count { background:var(--iit-orange-dark); color:#fff; }
+.iit-tab--blue              { color:var(--iit-blue); background:rgba(26,86,196,0.08); }
+.iit-tab--blue .iit-tab__count   { background:var(--iit-blue); color:#fff; }
+.iit-tab--green             { color:var(--iit-green); background:rgba(46,125,94,0.08); }
+.iit-tab--green .iit-tab__count  { background:var(--iit-green); color:#fff; }
+.iit-tab--red               { color:var(--iit-red); background:rgba(220,38,38,0.08); }
+.iit-tab--red .iit-tab__count    { background:var(--iit-red); color:#fff; }
+
+/* ════════════════════════════════════════
+   TABLEAU
+════════════════════════════════════════ */
+.iit-table-wrap   { background:var(--iit-white); border-radius:10px; border:1px solid var(--iit-border); box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden; animation:iit-fadeIn 0.3s ease 0.08s both; }
+.iit-table-scroll { overflow-x:auto; }
+.iit-table        { width:100%; border-collapse:collapse; min-width:980px; }
+
+.iit-table__head-row { background:var(--iit-primary-light); border-bottom:1px solid rgba(113,75,103,0.2); }
+.iit-table__th { padding:11px 14px; font-size:11px; font-weight:700; color:#5e3d57; text-transform:uppercase; letter-spacing:0.04em; text-align:left; white-space:nowrap; }
+.iit-table__th--pl    { padding-left:20px; }
+.iit-table__th--right { text-align:right; padding-right:20px; }
+
+.iit-table__row     { height:58px; transition:background 0.15s; border-bottom:1px solid #f0ecf4; }
+.iit-table__row:last-child { border-bottom:none; }
+.iit-table__row:hover { background:rgba(113,75,103,0.03); }
+.iit-table__row--odd  { background:#faf8fb; }
+.iit-table__row--odd:hover { background:rgba(113,75,103,0.04); }
+
+.iit-table__td         { padding:12px 14px; vertical-align:middle; }
+.iit-table__td--pl     { padding-left:20px; }
+.iit-table__td--right  { text-align:right; padding-right:20px; }
+
+.iit-table__empty { padding:48px 20px; text-align:center; }
+
+/* ── Cellule étudiant ── */
+.iit-student-cell { display:flex; align-items:center; gap:12px; }
+.iit-student-cell__avatar { width:36px; height:36px; border-radius:50%; border:1px solid transparent; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.iit-student-cell__info { flex:1; min-width:0; }
+.iit-student-cell__name { font-size:13px; font-weight:600; color:var(--iit-text); display:flex; align-items:center; gap:8px; }
+
+/* ── Badge urgent ── */
+.iit-urgent-badge { background:var(--iit-red-light); color:var(--iit-red); font-size:9px; font-weight:700; padding:1px 5px; border-radius:4px; letter-spacing:0.3px; }
+
+/* ── Filière / Niveau ── */
+.iit-filiere-cell__name { font-size:12.5px; color:var(--iit-text-mid); margin-bottom:3px; }
+.iit-niveau-badge { display:inline-block; background:rgba(113,75,103,0.1); color:var(--iit-primary); font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:5px; }
+
+/* ── Entreprise ── */
+.iit-entreprise-cell { display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--iit-text-mid); }
+.iit-entreprise-cell svg { color:var(--iit-text-muted); flex-shrink:0; }
+
+/* ── Date ── */
+.iit-date-cell { display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--iit-text-muted); }
+
+/* ── Badges type rapport ── */
+.iit-badge { display:inline-flex; align-items:center; font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; border:1px solid transparent; white-space:nowrap; }
+.iit-badge--final { background:rgba(113,75,103,0.12); color:var(--iit-primary); border-color:rgba(113,75,103,0.3); }
+.iit-badge--inter { background:var(--iit-orange-light); color:var(--iit-orange-dark); border-color:rgba(240,168,67,0.4); }
+
+/* ── Statuts ── */
+.iit-status { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; white-space:nowrap; }
+.iit-status__dot { width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.iit-status--attente { background:var(--iit-orange-light); color:var(--iit-orange-dark); }
+.iit-status--lecture  { background:var(--iit-blue-light);   color:var(--iit-blue); }
+.iit-status--valide   { background:var(--iit-green-light);  color:var(--iit-green); }
+.iit-status--rejete   { background:var(--iit-red-light);    color:var(--iit-red); }
+
+/* ── Actions ── */
+.iit-actions { display:inline-flex; align-items:center; gap:6px; }
+.iit-action-btn { width:30px; height:30px; border-radius:6px; border:1px solid transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.15s; text-decoration:none; flex-shrink:0; }
+.iit-action-btn--primary { background:rgba(113,75,103,0.1); color:var(--iit-primary); border-color:rgba(113,75,103,0.1); }
+.iit-action-btn--primary:hover { background:var(--iit-primary); color:#fff; border-color:var(--iit-primary); }
+.iit-action-btn--green   { background:var(--iit-green-light); color:var(--iit-green); border-color:var(--iit-green-light); }
+.iit-action-btn--green:hover   { background:var(--iit-green); color:#fff; border-color:var(--iit-green); }
+.iit-action-btn--red     { background:var(--iit-red-light);   color:var(--iit-red);   border-color:var(--iit-red-light); }
+.iit-action-btn--red:hover     { background:var(--iit-red); color:#fff; border-color:var(--iit-red); }
+
+/* ════════════════════════════════════════
+   ÉTAT VIDE
+════════════════════════════════════════ */
+.iit-empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.iit-empty-state__icon  { font-size:36px; opacity:0.3; }
+.iit-empty-state__title { font-size:14px; font-weight:600; color:var(--iit-text-mid); }
+.iit-empty-state__sub   { font-size:12.5px; color:var(--iit-text-muted); }
+
+/* ════════════════════════════════════════
+   PAGINATION
+════════════════════════════════════════ */
+.iit-pagination { background:#faf8fb; border-top:1px solid #f0ecf4; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.iit-pagination__info { font-size:12px; color:#7b7080; }
+.iit-pagination__info strong { color:var(--iit-text); }
+.iit-pagination__btns { display:flex; align-items:center; gap:6px; }
+.iit-pagination__btn { height:32px; padding:0 12px; border-radius:7px; border:1px solid #e0dce6; background:var(--iit-white); color:var(--iit-text-mid); font-size:12.5px; font-family:'Inter',sans-serif; cursor:pointer; text-decoration:none; display:flex; align-items:center; transition:all 0.15s; }
+.iit-pagination__btn:hover { background:#f4f2f6; }
+.iit-pagination__btn--disabled { color:#c4bac8; border-color:#ede8f1; pointer-events:none; }
+.iit-pagination__num { height:32px; min-width:32px; border-radius:7px; border:1px solid #e0dce6; background:var(--iit-white); color:var(--iit-text-mid); font-size:12.5px; font-family:'Inter',sans-serif; cursor:pointer; text-decoration:none; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+.iit-pagination__num--active { background:var(--iit-primary); color:#fff; border-color:var(--iit-primary); font-weight:600; }
+
+/* ════════════════════════════════════════
+   BOUTONS
+════════════════════════════════════════ */
+.iit-btn { display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 18px; border-radius:8px; font-size:13px; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; text-decoration:none; transition:all 0.15s; border:none; white-space:nowrap; flex-shrink:0; }
+.iit-btn--primary { background:var(--iit-primary); color:#fff; }
+.iit-btn--primary:hover { background:var(--iit-primary-dark); transform:translateY(-1px); box-shadow:0 3px 10px rgba(113,75,103,0.4); color:#fff; }
+.iit-btn--outline { background:var(--iit-white); color:var(--iit-primary); border:1.5px solid rgba(113,75,103,0.3); }
+.iit-btn--outline:hover { border-color:var(--iit-primary); background:var(--iit-primary-light); color:var(--iit-primary); }
+.iit-btn--ghost { background:var(--iit-white); color:#7b7080; border:1.5px solid #e0dce6; }
+.iit-btn--ghost:hover { border-color:#c8bfd4; color:var(--iit-text-mid); }
+.iit-btn--green { background:var(--iit-green); color:#fff; }
+.iit-btn--green:hover { background:#235f48; transform:translateY(-1px); box-shadow:0 3px 10px rgba(46,125,94,0.4); color:#fff; }
+.iit-btn--red { background:var(--iit-red-light); color:var(--iit-red); border:1px solid rgba(220,38,38,0.3); }
+.iit-btn--red:hover { background:var(--iit-red); color:#fff; }
+
+/* ════════════════════════════════════════
+   PAGE DÉTAIL RAPPORT
+════════════════════════════════════════ */
+.iit-detail-layout { display:grid; grid-template-columns:320px 1fr; gap:20px; align-items:start; animation:iit-fadeIn 0.3s ease; }
+.iit-detail-left   { display:flex; flex-direction:column; gap:14px; }
+.iit-detail-right  { display:flex; flex-direction:column; gap:16px; }
+
+.iit-card { background:var(--iit-white); border-radius:10px; border:1px solid var(--iit-border); box-shadow:0 1px 3px rgba(0,0,0,0.04); padding:20px 22px; }
+.iit-card__title { font-size:14.5px; font-weight:700; color:var(--iit-text); letter-spacing:-0.1px; margin:0; }
+
+.iit-detail-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.iit-detail-header__name { font-size:16px; font-weight:700; color:var(--iit-text); margin:0 0 3px; }
+.iit-detail-header__meta { font-size:12px; color:var(--iit-text-muted); }
+
+.iit-detail-infos { display:flex; flex-direction:column; gap:10px; }
+.iit-detail-info  { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f0ecf4; }
+.iit-detail-info:last-child { border-bottom:none; }
+.iit-detail-info__label { font-size:11.5px; font-weight:500; color:var(--iit-text-muted); }
+.iit-detail-info__value { font-size:13px; font-weight:600; color:var(--iit-text); text-align:right; }
+
+.iit-detail-resume { font-size:13px; color:var(--iit-text-mid); line-height:1.7; margin:0; }
+
+/* Formulaire décision */
+.iit-form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+.iit-form-label  { font-size:12.5px; font-weight:500; color:var(--iit-text-mid); }
+.iit-form-textarea { width:100%; border:1.5px solid #e0dce6; border-radius:8px; padding:10px 12px; font-size:13px; font-family:'Inter',sans-serif; color:var(--iit-text); outline:none; resize:vertical; line-height:1.6; transition:border-color 0.15s,box-shadow 0.15s; }
+.iit-form-textarea:focus { border-color:var(--iit-primary); box-shadow:0 0 0 3px rgba(113,75,103,0.12); }
+.iit-form-textarea::placeholder { color:#bfb8c8; }
+
+.iit-detail-actions { display:flex; align-items:center; gap:10px; justify-content:flex-end; padding-top:8px; border-top:1px solid #f0ecf4; flex-wrap:wrap; }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+.iit-footer { text-align:center; font-size:11px; color:#c4bac8; padding-top:4px; padding-bottom:8px; }

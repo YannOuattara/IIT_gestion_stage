@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== VUE FORMULAIRE ==================== -->
+        <record id="view_iit_candidature_form" model="ir.ui.view">
+            <field name="name">iit.candidature.form</field>
+            <field name="model">iit.candidature</field>
+            <field name="arch" type="xml">
+                <form string="Candidature">
+                    <header>
+                        <button name="accepter"
+                            string="Accepter"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut not in ['soumise', 'en_cours']"
+                        />
+                        <button name="refuser"
+                            string="Refuser"
+                            type="object"
+                            class="btn-danger"
+                            invisible="statut not in ['soumise', 'en_cours']"
+                        />
+                        <button name="annuler"
+                            string="Annuler"
+                            type="object"
+                            invisible="statut in ['acceptee', 'refusee', 'annulee']"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="soumise,en_cours,acceptee"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations principales">
+                                <field name="etudiant_id"/>
+                                <field name="offre_id"/>
+                                <field name="entreprise_id"/>
+                                <field name="date_candidature"/>
+                            </group>
+                            <group string="Réponse">
+                                <field name="date_reponse"/>
+                                <field name="motif_refus"
+                                    invisible="statut != 'refusee'"
+                                />
+                            </group>
+                        </group>
+                        <group string="Lettre de motivation">
+                            <field name="lettre_motivation"
+                                nolabel="1"
+                                placeholder="Lettre de motivation..."
+                            />
+                        </group>
+                        <group string="CV">
+                            <field name="cv" filename="cv_nom"/>
+                            <field name="cv_nom"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ==================== VUE LISTE ==================== -->
+        <record id="view_iit_candidature_tree" model="ir.ui.view">
+            <field name="name">iit.candidature.tree</field>
+            <field name="model">iit.candidature</field>
+            <field name="arch" type="xml">
+                <tree string="Candidatures"
+                    decoration-success="statut == 'acceptee'"
+                    decoration-danger="statut == 'refusee'"
+                    decoration-muted="statut == 'annulee'"
+                    decoration-info="statut == 'en_cours'"
+                >
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="offre_id"/>
+                    <field name="entreprise_id"/>
+                    <field name="date_candidature"/>
+                    <field name="date_reponse"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ==================== FILTRE DE RECHERCHE ==================== -->
+        <record id="view_iit_candidature_search" model="ir.ui.view">
+            <field name="name">iit.candidature.search</field>
+            <field name="model">iit.candidature</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher une candidature">
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="offre_id"/>
+                    <field name="entreprise_id"/>
+                    <separator/>
+                    <filter name="soumise"
+                        string="Soumises"
+                        domain="[('statut', '=', 'soumise')]"
+                    />
+                    <filter name="acceptee"
+                        string="Acceptées"
+                        domain="[('statut', '=', 'acceptee')]"
+                    />
+                    <filter name="refusee"
+                        string="Refusées"
+                        domain="[('statut', '=', 'refusee')]"
+                    />
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_statut"
+                            string="Statut"
+                            context="{'group_by': 'statut'}"
+                        />
+                        <filter name="group_entreprise"
+                            string="Entreprise"
+                            context="{'group_by': 'entreprise_id'}"
+                        />
+                        <filter name="group_etudiant"
+                            string="Etudiant"
+                            context="{'group_by': 'etudiant_id'}"
+                        />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_iit_candidature" model="ir.actions.act_window">
+            <field name="name">Candidatures</field>
+            <field name="res_model">iit.candidature</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id"
+                ref="view_iit_candidature_search"
+            />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle candidature
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

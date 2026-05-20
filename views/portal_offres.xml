@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_offres" name="IIT Stages — Offres de stage">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_offres.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Offres de stage</t>
+
+      <style>
+        html,body{margin:0;padding:0}
+        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;background:#f4f2f6;font-family:'Inter',sans-serif}
+        .iit-body{display:flex;flex:1;align-items:flex-start}
+        .iit-sidebar{width:64px;min-height:calc(100vh - 56px);background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:56px;align-self:flex-start}
+        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
+        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
+        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
+        .iit-offres-main{flex:1;padding:28px 36px;display:flex;flex-direction:column;gap:22px}
+      </style>
+
+      <div class="iit-wrapper">
+
+        <!-- ═══════════════════════════════════════
+             TOP NAV (identique dashboard)
+        ═══════════════════════════════════════ -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                 alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant"       class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"         class="iit-topnav__link iit-topnav__link--active">Offres de stage</a></li>
+            <li><a href="/iit/dossier"        class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
+            <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+            <div class="iit-topnav__user">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown">
+                <a href="/web/user/profile" class="iit-dropdown__item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  Mon profil
+                </a>
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+             BODY : SIDEBAR + MAIN
+        ═══════════════════════════════════════ -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/offres" class="iit-sidebar__item iit-sidebar__item--active" title="Offres de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </a>
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item" title="Mes rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-offres-main">
+
+          <!-- En-tête page -->
+          <div class="iit-offres-header">
+            <div>
+              <h1 class="iit-page-header__title">Offres de stage disponibles</h1>
+              <p class="iit-page-header__sub">
+                <strong class="iit-text-primary">
+                  <t t-esc="len(offres)"/>
+                </strong>
+                offre<t t-if="len(offres) != 1">s</t> disponible<t t-if="len(offres) != 1">s</t>
+              </p>
+            </div>
+            <a href="/iit/dossier" class="iit-btn iit-btn--outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14 M5 12h14"/>
+              </svg>
+              Soumettre ma propre entreprise
+            </a>
+          </div>
+
+          <!-- Barre de filtres -->
+          <form method="get" action="/iit/offres" class="iit-filter-bar">
+            <div class="iit-filter-bar__search">
+              <svg class="iit-filter-bar__search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" name="search" class="iit-filter-bar__input"
+                     placeholder="Rechercher une offre..."
+                     t-att-value="search or ''"/>
+            </div>
+
+            <select name="domaine" class="iit-filter-bar__select">
+              <option value="">Tous les domaines</option>
+              <option value="developpement_web"    t-att-selected="domaine == 'developpement_web'">Développement web</option>
+              <option value="mobile"              t-att-selected="domaine == 'mobile'">Développement mobile</option>
+              <option value="reseaux"             t-att-selected="domaine == 'reseaux'">Réseaux &amp; Télécoms</option>
+              <option value="systemes"            t-att-selected="domaine == 'systemes'">Systèmes &amp; Infra</option>
+              <option value="base_de_donnees"     t-att-selected="domaine == 'base_de_donnees'">Base de données</option>
+              <option value="cybersecurite"       t-att-selected="domaine == 'cybersecurite'">Cybersécurité</option>
+              <option value="intelligence_artificielle" t-att-selected="domaine == 'intelligence_artificielle'">Intelligence artificielle</option>
+            </select>
+
+            <select name="duree" class="iit-filter-bar__select">
+              <option value="">Toutes durées</option>
+              <option value="1" t-att-selected="duree == '1'">1 mois</option>
+              <option value="2" t-att-selected="duree == '2'">2 mois</option>
+              <option value="3" t-att-selected="duree == '3'">3 mois</option>
+              <option value="4" t-att-selected="duree == '4'">4 mois</option>
+              <option value="6" t-att-selected="duree == '6'">6 mois</option>
+            </select>
+
+            <select name="statut" class="iit-filter-bar__select">
+              <option value="">Tous statuts</option>
+              <option value="ouverte" t-att-selected="statut == 'ouverte'">Ouvertes</option>
+              <option value="fermee"  t-att-selected="statut == 'fermee'">Fermées</option>
+            </select>
+
+            <button type="submit" class="iit-btn iit-btn--primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+              Filtrer
+            </button>
+          </form>
+
+          <!-- Filtres actifs -->
+          <t t-if="search or domaine or duree or statut">
+            <div class="iit-active-filters">
+              <span class="iit-active-filters__label">Filtres actifs :</span>
+              <t t-if="search">
+                <a t-attf-href="/iit/offres?domaine=#{domaine or ''}&amp;duree=#{duree or ''}&amp;statut=#{statut or ''}"
+                   class="iit-chip">
+                  "<t t-esc="search"/>" ×
+                </a>
+              </t>
+              <t t-if="domaine">
+                <a t-attf-href="/iit/offres?search=#{search or ''}&amp;duree=#{duree or ''}&amp;statut=#{statut or ''}"
+                   class="iit-chip">
+                  <t t-esc="domaine"/> ×
+                </a>
+              </t>
+              <t t-if="duree">
+                <a t-attf-href="/iit/offres?search=#{search or ''}&amp;domaine=#{domaine or ''}&amp;statut=#{statut or ''}"
+                   class="iit-chip">
+                  <t t-esc="duree"/> mois ×
+                </a>
+              </t>
+              <t t-if="statut">
+                <a t-attf-href="/iit/offres?search=#{search or ''}&amp;domaine=#{domaine or ''}&amp;duree=#{duree or ''}"
+                   class="iit-chip">
+                  <t t-esc="statut"/> ×
+                </a>
+              </t>
+            </div>
+          </t>
+
+          <!-- Grille des offres -->
+          <t t-if="offres">
+            <div class="iit-offres-grid">
+              <t t-foreach="offres" t-as="offre">
+                <div class="iit-offer-card">
+
+                  <!-- En-tête carte -->
+                  <div class="iit-offer-card__head">
+                    <div class="iit-offer-card__company-info">
+                      <div class="iit-offer-card__logo">
+                        <span><t t-esc="offre.entreprise_id.nom[:2].upper()"/></span>
+                      </div>
+                      <div>
+                        <div class="iit-offer-card__company-name">
+                          <t t-esc="offre.entreprise_id.nom"/>
+                        </div>
+                        <div class="iit-offer-card__location">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                          </svg>
+                          <t t-esc="offre.entreprise_id.ville or 'Abidjan'"/>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Badge statut -->
+                    <t t-if="offre.statut == 'ouverte'">
+                      <span class="iit-badge iit-badge--green">● Ouverte</span>
+                    </t>
+                    <t t-else="">
+                      <span class="iit-badge iit-badge--gray">○ Fermée</span>
+                    </t>
+                  </div>
+
+                  <!-- Titre + domaine -->
+                  <div class="iit-offer-card__body">
+                    <h3 class="iit-offer-card__title">
+                      <t t-esc="offre.titre"/>
+                    </h3>
+                    <span class="iit-badge iit-badge--primary">
+                      <t t-esc="offre.domaine"/>
+                    </span>
+                  </div>
+
+                  <!-- Description -->
+                  <p class="iit-offer-card__desc">
+                    <t t-esc="offre.description and offre.description[:200] + '...' or 'Aucune description disponible.'"/>
+                  </p>
+
+                  <!-- Footer carte -->
+                  <div class="iit-offer-card__footer">
+                    <div class="iit-offer-card__meta">
+                      <span class="iit-offer-card__duration">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="10"/>
+                          <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <t t-esc="offre.duree"/> semaines
+                      </span>
+                      <span class="iit-offer-card__date">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                          <line x1="16" y1="2" x2="16" y2="6"/>
+                          <line x1="8" y1="2" x2="8" y2="6"/>
+                          <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Limite : <t t-esc="offre.date_limite"/>
+                      </span>
+                    </div>
+
+                    <t t-if="offre.statut == 'ouverte'">
+                      <a t-attf-href="/iit/offres/#{offre.id}/postuler"
+                         class="iit-btn iit-btn--primary iit-btn--sm">
+                        Postuler
+                      </a>
+                    </t>
+                    <t t-else="">
+                      <span class="iit-btn iit-btn--disabled iit-btn--sm">Fermée</span>
+                    </t>
+                  </div>
+
+                </div>
+              </t>
+            </div>
+
+            <!-- Pagination -->
+            <t t-if="pager">
+              <div class="iit-pagination">
+                <a t-att-href="pager['page_previous']['url']"
+                   t-att-class="'iit-pagination__btn' + (' iit-pagination__btn--disabled' if not pager['page_previous'] else '')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  Précédent
+                </a>
+
+                <t t-foreach="pager['pages']" t-as="page">
+                  <a t-att-href="page['url']"
+                     t-att-class="'iit-pagination__num' + (' iit-pagination__num--active' if page['num'] == pager['page']['num'] else '')">
+                    <t t-esc="page['num']"/>
+                  </a>
+                </t>
+
+                <a t-att-href="pager['page_next']['url']"
+                   t-att-class="'iit-pagination__btn' + (' iit-pagination__btn--disabled' if not pager['page_next'] else '')">
+                  Suivant
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </a>
+              </div>
+            </t>
+
+          </t>
+
+          <!-- État vide -->
+          <t t-else="">
+            <div class="iit-empty-state">
+              <div class="iit-empty-state__icon">🔍</div>
+              <div class="iit-empty-state__title">Aucune offre trouvée</div>
+              <div class="iit-empty-state__sub">Essayez de modifier vos critères de recherche.</div>
+              <a href="/iit/offres" class="iit-btn iit-btn--primary" style="margin-top:16px;">
+                Réinitialiser les filtres
+              </a>
+            </div>
+          </t>
+
+          <!-- Footer -->
+          <div class="iit-footer">
+            IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+          </div>
+
+        </main>
+        </div>
+        <!-- /Body -->
+
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+      <script src="/iit_gestion_stages/static/src/js/portal_offres.js"/>
+    </t>
+  </template>
+
+  <!-- ═══════════════════════════════════════
+       PAGE DE CANDIDATURE (postuler)
+  ═══════════════════════════════════════ -->
+  <template id="portal_offres_postuler" name="IIT Stages — Postuler à une offre">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_offres.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Postuler</t>
+
+      <div class="iit-wrapper">
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"   class="iit-topnav__link iit-topnav__link--active">Offres de stage</a></li>
+            <li><a href="/iit/dossier"  class="iit-topnav__link">Mon dossier</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user">
+              <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              </div>
+              <div class="iit-dropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <main class="iit-offres-main">
+
+          <!-- Breadcrumb -->
+          <div class="iit-breadcrumb">
+            <a href="/iit/offres" class="iit-breadcrumb__link">← Retour aux offres</a>
+          </div>
+
+          <!-- Formulaire de candidature -->
+          <div class="iit-postuler-layout">
+
+            <!-- Infos offre (gauche) -->
+            <div class="iit-postuler-offre">
+              <div class="iit-card">
+                <div class="iit-offer-card__head">
+                  <div class="iit-offer-card__company-info">
+                    <div class="iit-offer-card__logo">
+                      <span><t t-esc="offre.entreprise_id.nom[:2].upper()"/></span>
+                    </div>
+                    <div>
+                      <div class="iit-offer-card__company-name"><t t-esc="offre.entreprise_id.nom"/></div>
+                    </div>
+                  </div>
+                  <span class="iit-badge iit-badge--green">● Ouverte</span>
+                </div>
+                <h2 class="iit-postuler-offre__title"><t t-esc="offre.titre"/></h2>
+                <span class="iit-badge iit-badge--primary" style="margin-bottom:12px;display:inline-block;">
+                  <t t-esc="offre.domaine"/>
+                </span>
+                <p class="iit-offer-card__desc"><t t-esc="offre.description"/></p>
+                <div class="iit-postuler-offre__meta">
+                  <div><strong>Durée :</strong> <t t-esc="offre.duree"/> semaines</div>
+                  <div><strong>Date limite :</strong> <t t-esc="offre.date_limite"/></div>
+                  <div><strong>Ville :</strong> <t t-esc="offre.entreprise_id.ville or 'Abidjan'"/></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulaire (droite) -->
+            <div class="iit-postuler-form">
+              <div class="iit-card">
+                <h3 class="iit-card__title" style="margin-bottom:20px;">Ma candidature</h3>
+                <form method="post" t-attf-action="/iit/offres/#{offre.id}/postuler" enctype="multipart/form-data">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                  <div class="iit-form-group">
+                    <label class="iit-form-label">Lettre de motivation *</label>
+                    <textarea name="lettre_motivation" class="iit-form-textarea" rows="8"
+                              placeholder="Expliquez pourquoi vous souhaitez rejoindre cette entreprise et ce que vous apportez..."></textarea>
+                  </div>
+
+                  <div class="iit-form-group">
+                    <label class="iit-form-label">CV (PDF uniquement)</label>
+                    <div class="iit-upload-zone">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                      </svg>
+                      <p>Glissez votre CV ici ou <label for="cv_file" class="iit-upload-zone__link">parcourez</label></p>
+                      <p class="iit-upload-zone__hint">PDF uniquement · 5 Mo max</p>
+                      <input type="file" id="cv_file" name="cv" accept=".pdf" style="display:none;"/>
+                    </div>
+                  </div>
+
+                  <div class="iit-form-actions">
+                    <a href="/iit/offres" class="iit-btn iit-btn--outline">Annuler</a>
+                    <button type="submit" class="iit-btn iit-btn--primary">
+                      Soumettre ma candidature
+                    </button>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="iit-footer">
+            IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+          </div>
+        </main>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+    </t>
+  </template>
+
+</odoo>

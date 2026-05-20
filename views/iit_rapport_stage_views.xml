@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_rapport_stage_form" model="ir.ui.view">
+            <field name="name">iit.rapport.stage.form</field>
+            <field name="model">iit.rapport.stage</field>
+            <field name="arch" type="xml">
+                <form string="Rapport de stage">
+                    <header>
+                        <button name="valider"
+                            string="Valider"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut not in ['depose', 'en_cours_correction']"
+                        />
+                        <button name="rejeter"
+                            string="Rejeter"
+                            type="object"
+                            class="btn-danger"
+                            invisible="statut not in ['depose', 'en_cours_correction']"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="depose,en_cours_correction,valide"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="titre"
+                                    placeholder="Titre du rapport"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="stage_id"/>
+                                <field name="etudiant_id"/>
+                                <field name="type_rapport"/>
+                                <field name="date_depot"/>
+                            </group>
+                            <group string="Evaluation">
+                                <field name="encadreur_id"/>
+                                <field name="note"/>
+                            </group>
+                        </group>
+                        <group string="Résumé">
+                            <field name="resume" nolabel="1"
+                                placeholder="Résumé du rapport..."/>
+                        </group>
+                        <group string="Commentaires de l'encadreur">
+                            <field name="commentaires_encadreur"
+                                nolabel="1"
+                                placeholder="Commentaires..."
+                            />
+                        </group>
+                        <group string="Motif de rejet"
+                            invisible="statut != 'rejete'"
+                        >
+                            <field name="motif_rejet" nolabel="1"
+                                placeholder="Motif de rejet..."
+                            />
+                        </group>
+                        <group string="Fichier">
+                            <field name="fichier_rapport"
+                                filename="fichier_nom"
+                            />
+                            <field name="fichier_nom"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_rapport_stage_tree" model="ir.ui.view">
+            <field name="name">iit.rapport.stage.tree</field>
+            <field name="model">iit.rapport.stage</field>
+            <field name="arch" type="xml">
+                <tree string="Rapports de stage"
+                    decoration-success="statut == 'valide'"
+                    decoration-danger="statut == 'rejete'"
+                    decoration-info="statut == 'en_cours_correction'"
+                >
+                    <field name="titre"/>
+                    <field name="etudiant_id"/>
+                    <field name="type_rapport"/>
+                    <field name="date_depot"/>
+                    <field name="encadreur_id"/>
+                    <field name="note"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_rapport_stage" model="ir.actions.act_window">
+            <field name="name">Rapports de stage</field>
+            <field name="res_model">iit.rapport.stage</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Déposer un nouveau rapport de stage
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

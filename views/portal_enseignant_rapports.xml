@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_enseignant_rapports" name="IIT Stages — Rapports à valider (Enseignant)">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_enseignant_rapports.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Rapports à valider</t>
+
+      <div class="iit-wrapper">
+
+        <!-- ═══════════════════════════════════════
+             TOP NAV
+        ═══════════════════════════════════════ -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <div class="iit-topnav__logo-inner">iS</div>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/enseignant"           class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/etudiants"  class="iit-topnav__link">Mes étudiants</a></li>
+            <li><a href="/iit/enseignant/rapports"   class="iit-topnav__link iit-topnav__link--active">Rapports à valider</a></li>
+            <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Enseignant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+             BODY
+        ═══════════════════════════════════════ -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/enseignant"          class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/etudiants" class="iit-sidebar__item" title="Mes étudiants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/rapports"  class="iit-sidebar__item iit-sidebar__item--active" title="Rapports à valider">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-main">
+
+            <!-- Breadcrumb -->
+            <div class="iit-breadcrumb">
+              <a href="/iit/enseignant" class="iit-breadcrumb__link">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Tableau de bord
+              </a>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+              <span class="iit-breadcrumb__current">Rapports à valider</span>
+            </div>
+
+            <!-- En-tête -->
+            <div class="iit-page-header">
+              <div>
+                <h1 class="iit-page-header__title">Rapports à valider</h1>
+                <p class="iit-page-header__sub">
+                  <strong><t t-esc="len(rapports)"/></strong>
+                  rapport(s) — Année académique
+                  <t t-esc="annee.libelle if annee else '2024–2025'"/>
+                </p>
+              </div>
+              <a href="/iit/enseignant/rapports/export" class="iit-btn iit-btn--outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Exporter
+              </a>
+            </div>
+
+            <!-- Mini stats -->
+            <div class="iit-stats-grid">
+              <div class="iit-ministat">
+                <div class="iit-ministat__bar" style="background:#714B67;"/>
+                <div>
+                  <div class="iit-ministat__value" style="color:#714B67;">
+                    <t t-esc="len(rapports)"/>
+                  </div>
+                  <div class="iit-ministat__label">Total rapports</div>
+                </div>
+              </div>
+              <div class="iit-ministat">
+                <div class="iit-ministat__bar" style="background:#c07a1a;"/>
+                <div>
+                  <div class="iit-ministat__value" style="color:#c07a1a;">
+                    <t t-esc="nb_attente"/>
+                  </div>
+                  <div class="iit-ministat__label">En attente</div>
+                </div>
+              </div>
+              <div class="iit-ministat">
+                <div class="iit-ministat__bar" style="background:#2e7d5e;"/>
+                <div>
+                  <div class="iit-ministat__value" style="color:#2e7d5e;">
+                    <t t-esc="nb_valides"/>
+                  </div>
+                  <div class="iit-ministat__label">Validés</div>
+                </div>
+              </div>
+              <div class="iit-ministat">
+                <div class="iit-ministat__bar" style="background:#dc2626;"/>
+                <div>
+                  <div class="iit-ministat__value" style="color:#dc2626;">
+                    <t t-esc="nb_rejetes"/>
+                  </div>
+                  <div class="iit-ministat__label">Rejetés</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filtres -->
+            <form method="get" action="/iit/enseignant/rapports" class="iit-filter-bar">
+              <div class="iit-filter-bar__search">
+                <svg class="iit-filter-bar__search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" name="search" class="iit-filter-bar__input"
+                       placeholder="Rechercher un étudiant ou une entreprise…"
+                       t-att-value="search or ''"/>
+              </div>
+              <select name="type_rapport" class="iit-filter-bar__select">
+                <option value="">Tous les types</option>
+                <option value="final"          t-att-selected="type_rapport == 'final'">Rapport final</option>
+                <option value="intermediaire"  t-att-selected="type_rapport == 'intermediaire'">Rapport intermédiaire</option>
+              </select>
+              <select name="filiere" class="iit-filter-bar__select">
+                <option value="">Toutes filières</option>
+                <option value="Génie Logiciel"       t-att-selected="filiere == 'Génie Logiciel'">Génie Logiciel</option>
+                <option value="Réseaux &amp; Télécoms" t-att-selected="filiere == 'Réseaux &amp; Télécoms'">Réseaux &amp; Télécoms</option>
+                <option value="Génie Civil"           t-att-selected="filiere == 'Génie Civil'">Génie Civil</option>
+              </select>
+              <select name="statut" class="iit-filter-bar__select">
+                <option value="">Tous les statuts</option>
+                <option value="depose"  t-att-selected="statut == 'depose'">En attente</option>
+                <option value="en_cours_correction"  t-att-selected="statut == 'en_cours_correction'">En lecture</option>
+                <option value="valide"      t-att-selected="statut == 'valide'">Validé</option>
+                <option value="rejete"      t-att-selected="statut == 'rejete'">Rejeté</option>
+              </select>
+              <button type="submit" class="iit-btn iit-btn--primary">Filtrer</button>
+            </form>
+
+            <!-- Onglets statut -->
+            <div class="iit-tabs">
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}"
+                 t-att-class="'iit-tab' + (' iit-tab--active iit-tab--gray' if not statut else '')">
+                Tous
+                <span class="iit-tab__count"><t t-esc="len(rapports)"/></span>
+              </a>
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=depose"
+                 t-att-class="'iit-tab' + (' iit-tab--active iit-tab--orange' if statut == 'depose' else '')">
+                En attente
+                <span class="iit-tab__count"><t t-esc="nb_attente"/></span>
+              </a>
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=en_cours_correction"
+                 t-att-class="'iit-tab' + (' iit-tab--active iit-tab--blue' if statut == 'en_cours_correction' else '')">
+                En lecture
+                <span class="iit-tab__count"><t t-esc="nb_lecture"/></span>
+              </a>
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=valide"
+                 t-att-class="'iit-tab' + (' iit-tab--active iit-tab--green' if statut == 'valide' else '')">
+                Validés
+                <span class="iit-tab__count"><t t-esc="nb_valides"/></span>
+              </a>
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=rejete"
+                 t-att-class="'iit-tab' + (' iit-tab--active iit-tab--red' if statut == 'rejete' else '')">
+                Rejetés
+                <span class="iit-tab__count"><t t-esc="nb_rejetes"/></span>
+              </a>
+            </div>
+
+            <!-- Tableau -->
+            <div class="iit-table-wrap">
+              <div class="iit-table-scroll">
+                <table class="iit-table">
+                  <thead>
+                    <tr class="iit-table__head-row">
+                      <th class="iit-table__th iit-table__th--pl">Étudiant</th>
+                      <th class="iit-table__th">Filière / Niveau</th>
+                      <th class="iit-table__th">Entreprise</th>
+                      <th class="iit-table__th">Type de rapport</th>
+                      <th class="iit-table__th">Déposé le</th>
+                      <th class="iit-table__th">Statut</th>
+                      <th class="iit-table__th iit-table__th--right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-if="rapports">
+                      <t t-foreach="rapports" t-as="rapport">
+                        <tr t-att-class="'iit-table__row' + (' iit-table__row--odd' if rapport_index % 2 == 1 else '')">
+
+                          <!-- Étudiant -->
+                          <td class="iit-table__td iit-table__td--pl">
+                            <div class="iit-student-cell">
+                              <div class="iit-student-cell__avatar"
+                                   t-attf-style="background: #{rapport.stage_id.etudiant_id.couleur or '#714B67'}18; border-color: #{rapport.stage_id.etudiant_id.couleur or '#714B67'}40; color: #{rapport.stage_id.etudiant_id.couleur or '#714B67'};">
+                                <t t-esc="rapport.stage_id.etudiant_id.name[:2].upper()"/>
+                              </div>
+                              <div class="iit-student-cell__info">
+                                <div class="iit-student-cell__name">
+                                  <t t-esc="rapport.stage_id.etudiant_id.name"/>
+                                  <t t-if="rapport.statut == 'depose' and rapport.type_rapport == 'final'">
+                                    <span class="iit-urgent-badge">URGENT</span>
+                                  </t>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+
+                          <!-- Filière / Niveau -->
+                          <td class="iit-table__td">
+                            <div class="iit-filiere-cell__name">
+                              <t t-esc="rapport.stage_id.etudiant_id.filiere_id.nom if rapport.stage_id.etudiant_id.filiere_id else 'N/A'"/>
+                            </div>
+                            <span class="iit-niveau-badge">
+                              <t t-esc="rapport.stage_id.etudiant_id.niveau or 'L3'"/>
+                            </span>
+                          </td>
+
+                          <!-- Entreprise -->
+                          <td class="iit-table__td">
+                            <div class="iit-entreprise-cell">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="3" y1="21" x2="21" y2="21"/>
+                                <path d="M3 7l9-4 9 4"/>
+                                <line x1="4" y1="7" x2="4" y2="21"/>
+                                <line x1="20" y1="7" x2="20" y2="21"/>
+                                <rect x="9" y="11" width="6" height="10"/>
+                              </svg>
+                              <t t-esc="rapport.stage_id.entreprise_id.nom if rapport.stage_id.entreprise_id else 'N/A'"/>
+                            </div>
+                          </td>
+
+                          <!-- Type rapport -->
+                          <td class="iit-table__td">
+                            <t t-if="rapport.type_rapport == 'final'">
+                              <span class="iit-badge iit-badge--final">Rapport final</span>
+                            </t>
+                            <t t-else="">
+                              <span class="iit-badge iit-badge--inter">Intermédiaire</span>
+                            </t>
+                          </td>
+
+                          <!-- Date dépôt -->
+                          <td class="iit-table__td">
+                            <div class="iit-date-cell">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                              </svg>
+                              <t t-esc="rapport.date_depot"/>
+                            </div>
+                          </td>
+
+                          <!-- Statut -->
+                          <td class="iit-table__td">
+                            <t t-if="rapport.statut == 'depose'">
+                              <span class="iit-status iit-status--attente">
+                                <span class="iit-status__dot"/>En attente
+                              </span>
+                            </t>
+                            <t t-elif="rapport.statut == 'en_cours_correction'">
+                              <span class="iit-status iit-status--lecture">
+                                <span class="iit-status__dot"/>En lecture
+                              </span>
+                            </t>
+                            <t t-elif="rapport.statut == 'valide'">
+                              <span class="iit-status iit-status--valide">
+                                <span class="iit-status__dot"/>Validé
+                              </span>
+                            </t>
+                            <t t-elif="rapport.statut == 'rejete'">
+                              <span class="iit-status iit-status--rejete">
+                                <span class="iit-status__dot"/>Rejeté
+                              </span>
+                            </t>
+                          </td>
+
+                          <!-- Actions -->
+                          <td class="iit-table__td iit-table__td--right">
+                            <div class="iit-actions">
+                              <!-- Lire -->
+                              <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}"
+                                 class="iit-action-btn iit-action-btn--primary" title="Lire le rapport">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                  <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                              </a>
+                              <!-- Valider (si en attente ou en lecture) -->
+                              <t t-if="rapport.statut in ['depose', 'en_cours_correction']">
+                                <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}/valider"
+                                   class="iit-action-btn iit-action-btn--green" title="Valider">
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                  </svg>
+                                </a>
+                                <!-- Rejeter -->
+                                <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}/rejeter"
+                                   class="iit-action-btn iit-action-btn--red" title="Rejeter">
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"/>
+                                    <line x1="6" y1="6" x2="18" y2="18"/>
+                                  </svg>
+                                </a>
+                              </t>
+                            </div>
+                          </td>
+
+                        </tr>
+                      </t>
+                    </t>
+                    <t t-else="">
+                      <tr>
+                        <td colspan="7" class="iit-table__empty" style="padding: 40px 0;">
+                          <div class="iit-empty-state">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#b0a0bb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                              <polyline points="14 2 14 8 20 8"/>
+                              <line x1="16" y1="13" x2="8" y2="13"/>
+                              <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <div class="iit-empty-state__title">Aucun rapport trouvé</div>
+                            <div class="iit-empty-state__sub">Modifiez vos critères de recherche ou de filtre.</div>
+                          </div>
+                        </td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination -->
+              <div class="iit-pagination">
+                <div class="iit-pagination__info">
+                  Affichage de <strong><t t-esc="len(rapports)"/></strong>
+                  rapport(s) sur <strong><t t-esc="total_rapports"/></strong>
+                </div>
+                <t t-if="pager">
+                  <div class="iit-pagination__btns">
+                    <a t-att-href="pager['page_previous']['url'] if pager.get('page_previous') else '#'"
+                       t-att-class="'iit-pagination__btn' + (' iit-pagination__btn--disabled' if not pager.get('page_previous') else '')">
+                      ← Précédent
+                    </a>
+                    <t t-foreach="pager.get('pages', [])" t-as="page">
+                      <a t-att-href="page['url']"
+                         t-att-class="'iit-pagination__num' + (' iit-pagination__num--active' if page['num'] == pager['page']['num'] else '')">
+                        <t t-esc="page['num']"/>
+                      </a>
+                    </t>
+                    <a t-att-href="pager['page_next']['url'] if pager.get('page_next') else '#'"
+                       t-att-class="'iit-pagination__btn' + (' iit-pagination__btn--disabled' if not pager.get('page_next') else '')">
+                      Suivant →
+                    </a>
+                  </div>
+                </t>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="iit-footer">
+              IIT Stages · Espace Enseignant — Année académique
+              <t t-esc="annee.libelle if annee else '2024–2025'"/>
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+    </t>
+  </template>
+
+  <!-- ═══════════════════════════════════════
+       PAGE DÉTAIL D'UN RAPPORT
+  ═══════════════════════════════════════ -->
+  <template id="portal_enseignant_rapport_detail" name="IIT Stages — Détail rapport">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_enseignant_rapports.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Lire le rapport</t>
+
+      <div class="iit-wrapper">
+        <!-- TopNav simplifié -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/enseignant"          class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/rapports"  class="iit-topnav__link iit-topnav__link--active">Rapports à valider</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user">
+              <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              </div>
+              <div class="iit-dropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="iit-body">
+          <aside class="iit-sidebar">
+            <a href="/iit/enseignant"         class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/rapports" class="iit-sidebar__item iit-sidebar__item--active" title="Rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-main">
+            <!-- Breadcrumb -->
+            <div class="iit-breadcrumb">
+              <a href="/iit/enseignant" class="iit-breadcrumb__link">Tableau de bord</a>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              <a href="/iit/enseignant/rapports" class="iit-breadcrumb__link">Rapports à valider</a>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              <span class="iit-breadcrumb__current"><t t-esc="rapport.titre"/></span>
+            </div>
+
+            <!-- Détail rapport -->
+            <div class="iit-detail-layout">
+
+              <!-- Colonne gauche : infos rapport -->
+              <div class="iit-card iit-detail-left">
+                <div class="iit-detail-header">
+                  <div class="iit-student-cell__avatar"
+                       t-attf-style="width:48px;height:48px;font-size:16px;background:#{rapport.stage_id.etudiant_id.couleur or '#714B67'}18;border-color:#{rapport.stage_id.etudiant_id.couleur or '#714B67'}40;color:#{rapport.stage_id.etudiant_id.couleur or '#714B67'};">
+                    <t t-esc="rapport.stage_id.etudiant_id.name[:2].upper()"/>
+                  </div>
+                  <div>
+                    <h2 class="iit-detail-header__name">
+                      <t t-esc="rapport.stage_id.etudiant_id.name"/>
+                    </h2>
+                    <div class="iit-detail-header__meta">
+                      <t t-esc="rapport.stage_id.etudiant_id.filiere_id.nom if rapport.stage_id.etudiant_id.filiere_id else ''"/>
+                      · <t t-esc="rapport.stage_id.etudiant_id.niveau or 'L3'"/>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="iit-detail-infos">
+                  <div class="iit-detail-info">
+                    <span class="iit-detail-info__label">Titre</span>
+                    <span class="iit-detail-info__value"><t t-esc="rapport.titre"/></span>
+                  </div>
+                  <div class="iit-detail-info">
+                    <span class="iit-detail-info__label">Type</span>
+                    <t t-if="rapport.type_rapport == 'final'">
+                      <span class="iit-badge iit-badge--final">Rapport final</span>
+                    </t>
+                    <t t-else="">
+                      <span class="iit-badge iit-badge--inter">Intermédiaire</span>
+                    </t>
+                  </div>
+                  <div class="iit-detail-info">
+                    <span class="iit-detail-info__label">Entreprise</span>
+                    <span class="iit-detail-info__value">
+                      <t t-esc="rapport.stage_id.entreprise_id.nom if rapport.stage_id.entreprise_id else 'N/A'"/>
+                    </span>
+                  </div>
+                  <div class="iit-detail-info">
+                    <span class="iit-detail-info__label">Date de dépôt</span>
+                    <span class="iit-detail-info__value"><t t-esc="rapport.date_depot"/></span>
+                  </div>
+                  <div class="iit-detail-info">
+                    <span class="iit-detail-info__label">Statut</span>
+                    <t t-if="rapport.statut == 'depose'">
+                      <span class="iit-status iit-status--attente"><span class="iit-status__dot"/>En attente</span>
+                    </t>
+                    <t t-elif="rapport.statut == 'en_cours_correction'">
+                      <span class="iit-status iit-status--lecture"><span class="iit-status__dot"/>En lecture</span>
+                    </t>
+                    <t t-elif="rapport.statut == 'valide'">
+                      <span class="iit-status iit-status--valide"><span class="iit-status__dot"/>Validé</span>
+                    </t>
+                    <t t-else="">
+                      <span class="iit-status iit-status--rejete"><span class="iit-status__dot"/>Rejeté</span>
+                    </t>
+                  </div>
+                </div>
+
+                <!-- Télécharger -->
+                <t t-if="rapport.fichier_rapport">
+                  <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}/download"
+                     class="iit-btn iit-btn--outline" style="margin-top:8px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Télécharger le rapport PDF
+                  </a>
+                </t>
+              </div>
+
+              <!-- Colonne droite : résumé + commentaire + actions -->
+              <div class="iit-detail-right">
+
+                <!-- Résumé -->
+                <div class="iit-card">
+                  <h3 class="iit-card__title" style="margin-bottom:12px;">Résumé exécutif</h3>
+                  <p class="iit-detail-resume">
+                    <t t-esc="rapport.resume or 'Aucun résumé disponible.'"/>
+                  </p>
+                </div>
+
+                <!-- Formulaire commentaire + validation -->
+                <t t-if="rapport.statut in ['depose', 'en_cours_correction']">
+                  <div class="iit-card">
+                    <h3 class="iit-card__title" style="margin-bottom:12px;">Votre décision</h3>
+                    <form method="post" t-attf-action="/iit/enseignant/rapports/#{rapport.id}/decider">
+                      <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                      <div class="iit-form-group">
+                        <label class="iit-form-label">
+                          Commentaire à l'étudiant
+                        </label>
+                        <textarea name="commentaire" class="iit-form-textarea" rows="5"
+                                  placeholder="Ajoutez un retour à l'étudiant (corrections, points forts, remarques...)">
+                          <t t-esc="rapport.commentaires_encadreur or ''"/>
+                        </textarea>
+                      </div>
+                      <div class="iit-detail-actions">
+                        <a href="/iit/enseignant/rapports" class="iit-btn iit-btn--ghost">
+                          ← Retour à la liste
+                        </a>
+                        <button type="submit" name="decision" value="rejete"
+                                class="iit-btn iit-btn--red">
+                          Rejeter
+                        </button>
+                        <button type="submit" name="decision" value="valide"
+                                class="iit-btn iit-btn--green">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          Valider le rapport
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </t>
+
+                <!-- Déjà traité -->
+                <t t-else="">
+                  <div class="iit-card">
+                    <a href="/iit/enseignant/rapports" class="iit-btn iit-btn--outline">
+                      ← Retour à la liste
+                    </a>
+                    <t t-if="rapport.commentaires_encadreur">
+                      <div style="margin-top:14px;">
+                        <div class="iit-form-label" style="margin-bottom:6px;">Votre commentaire</div>
+                        <div class="iit-detail-resume"><t t-esc="rapport.commentaires_encadreur"/></div>
+                      </div>
+                    </t>
+                  </div>
+                </t>
+
+              </div>
+            </div>
+
+            <div class="iit-footer">
+              IIT Stages · Espace Enseignant — Année académique
+              <t t-esc="annee.libelle if annee else '2024–2025'"/>
+            </div>
+          </main>
+        </div>
+      </div>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+    </t>
+  </template>
+
+</odoo>

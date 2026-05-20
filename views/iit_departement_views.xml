@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_departement_form" model="ir.ui.view">
+            <field name="name">iit.departement.form</field>
+            <field name="model">iit.departement</field>
+            <field name="arch" type="xml">
+                <form string="Département">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nom"
+                                    placeholder="Nom du département"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="code"/>
+                                <field name="universite_id"/>
+                                <field name="chef_id"/>
+                                <field name="actif"/>
+                            </group>
+                            <group string="Statistiques">
+                                <field name="nombre_filieres"/>
+                                <field name="nombre_enseignants"/>
+                            </group>
+                        </group>
+                        <field name="description"
+                            placeholder="Description..."/>
+                        <notebook>
+                            <page string="Filières">
+                                <field name="filiere_ids">
+                                    <tree>
+                                        <field name="nom"/>
+                                        <field name="code"/>
+                                        <field name="duree_stage_requise"/>
+                                        <field name="actif"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_departement_tree" model="ir.ui.view">
+            <field name="name">iit.departement.tree</field>
+            <field name="model">iit.departement</field>
+            <field name="arch" type="xml">
+                <tree string="Départements">
+                    <field name="nom"/>
+                    <field name="code"/>
+                    <field name="chef_id"/>
+                    <field name="nombre_filieres"/>
+                    <field name="nombre_enseignants"/>
+                    <field name="actif"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_departement" model="ir.actions.act_window">
+            <field name="name">Départements</field>
+            <field name="res_model">iit.departement</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un nouveau département
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
