@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_entreprise_offre" name="IIT - Publier une offre">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_entreprise_offre.css"/>
+                <style>
+                    .iit-corp-tile{position:relative!important}
+                    .iit-corp-dropdown{
+                        position:absolute;top:calc(100% + 8px);right:0;
+                        background:#fff;border:1px solid #e8e2ec;
+                        border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);
+                        min-width:180px;z-index:9999;overflow:hidden;
+                    }
+                    .iit-corp-dropdown__item{
+                        display:flex;align-items:center;gap:9px;
+                        padding:11px 15px;font-size:13px;color:#3d3444;
+                        text-decoration:none;transition:background .12s;
+                        white-space:nowrap;
+                    }
+                    .iit-corp-dropdown__item:hover{background:#f3edf1;color:#714B67}
+                    .iit-corp-dropdown__item--danger{color:#dc2626}
+                    .iit-corp-dropdown__item--danger:hover{background:#fee2e2;color:#dc2626}
+                    .iit-corp-dropdown__sep{height:1px;background:#e8e2ec;margin:3px 0}
+                </style>
+            </t>
+            <t t-set="body_classname" t-value="'iit-portal'"/>
+
+            <!-- Topnav -->
+            <header class="iit-topnav">
+                <div class="iit-logo-block">
+                    <div class="iit-logo-mark">IIT</div>
+                </div>
+                <div class="iit-brand-title">IIT Stages</div>
+                <nav class="iit-nav-links">
+                    <a href="/iit/entreprise">Tableau de bord</a>
+                    <a href="/iit/entreprise/offre" class="active">Mes offres</a>
+                    <a href="/iit/entreprise/candidatures">Candidatures</a>
+                    <a href="#">Conventions</a>
+                    <a href="/iit/entreprise/parametres">Paramètres</a>
+                </nav>
+                <div class="iit-nav-right">
+                    <div class="iit-bell">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                            <path d="M10 21a2 2 0 0 0 4 0"/>
+                        </svg>
+                        <t t-if="nb_notifications">
+                            <span class="iit-notif-count"><t t-esc="nb_notifications"/></span>
+                        </t>
+                    </div>
+                    <div class="iit-corp-tile" id="iitCorpTile">
+                        <div class="iit-corp-init">
+                            <t t-esc="entreprise.nom[:3].upper() if entreprise else 'ENT'"/>
+                        </div>
+                        <div class="iit-corp-meta">
+                            <div class="n"><t t-esc="entreprise.nom if entreprise else 'Entreprise'"/></div>
+                            <div class="s">Entreprise</div>
+                        </div>
+                        <div class="iit-corp-dropdown" id="iitCorpDropdown" style="display:none">
+                            <a href="/iit/entreprise/parametres" class="iit-corp-dropdown__item">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                                </svg>
+                                Paramètres
+                            </a>
+                            <div class="iit-corp-dropdown__sep"/>
+                            <a href="/web/session/logout" class="iit-corp-dropdown__item iit-corp-dropdown__item--danger">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Déconnexion
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="iit-body">
+                <!-- Sidebar -->
+                <aside class="iit-sidebar">
+                    <a href="/iit/entreprise" class="iit-side-btn" title="Tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                            <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                            <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/offre" class="iit-side-btn active" title="Mes offres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="13" rx="2"/>
+                            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+                            <path d="M3 12h18"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/candidatures" class="iit-side-btn" title="Candidatures">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3.5"/>
+                            <path d="M2 20a7 7 0 0 1 14 0"/>
+                            <circle cx="17.5" cy="9" r="2.8"/>
+                            <path d="M16 20a6 6 0 0 1 6-6"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="iit-side-btn" title="Conventions">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                            <path d="M14 3v5h5"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/parametres" class="iit-side-btn" title="Paramètres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                    </a>
+                </aside>
+
+                <!-- Contenu principal -->
+                <main class="iit-main">
+                    <div class="iit-page-h fadeIn">
+                        <a href="/iit/entreprise/offre" class="iit-back-btn">← Mes offres</a>
+                        <h1>Publier une offre de stage</h1>
+                        <div class="sub">Remplissez les informations pour diffuser votre offre auprès des étudiants IIT</div>
+                    </div>
+
+                    <!-- Alertes -->
+                    <t t-if="error">
+                        <div class="iit-alert iit-alert-error"><t t-esc="error"/></div>
+                    </t>
+                    <t t-if="success">
+                        <div class="iit-alert iit-alert-success"><t t-esc="success"/></div>
+                    </t>
+
+                    <form method="post" action="/iit/entreprise/offre" class="iit-offre-layout">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <!-- Colonne gauche : formulaire -->
+                        <div class="iit-offre-form">
+
+                            <!-- Section 1 : Informations générales -->
+                            <section class="card slideIn">
+                                <div class="iit-card-head">
+                                    <span class="step">1</span>
+                                    <h3>Informations générales</h3>
+                                    <span class="hint">Étape 1 sur 3</span>
+                                </div>
+                                <div class="iit-card-body">
+                                    <div class="iit-field full">
+                                        <label class="iit-lbl">Intitulé du poste <span class="req">*</span></label>
+                                        <input type="text" name="titre" class="iit-input"
+                                               placeholder="Ex: Développeur Web React/Node.js"
+                                               t-att-value="form_data.get('titre', '')" required="1"/>
+                                    </div>
+
+                                    <div class="iit-grid-2">
+                                        <div class="iit-field">
+                                            <label class="iit-lbl">Domaine / Filière ciblée <span class="req">*</span></label>
+                                            <select name="domaine" class="iit-input">
+                                                <t t-foreach="domaines" t-as="dom">
+                                                    <option t-att-value="dom.code"
+                                                            t-att-selected="'selected' if form_data.get('domaine') == dom.code else None">
+                                                        <t t-esc="dom.libelle"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="iit-field">
+                                            <label class="iit-lbl">Nombre de stagiaires <span class="req">*</span></label>
+                                            <input type="number" name="nombre_postes" class="iit-input"
+                                                   min="1" max="10"
+                                                   t-att-value="form_data.get('nombre_postes', 1)"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="iit-field">
+                                        <label class="iit-lbl">Niveau requis <span class="req">*</span></label>
+                                        <div class="iit-chips">
+                                            <t t-foreach="[('L2','L2'),('L3','L3'),('Master','Master')]" t-as="lvl">
+                                                <label class="iit-chip" t-att-class="'iit-chip active' if form_data.get('niveau') == lvl[0] else 'iit-chip'">
+                                                    <input type="radio" name="niveau" t-att-value="lvl[0]"
+                                                           t-att-checked="'checked' if form_data.get('niveau','L3') == lvl[0] else None"
+                                                           style="display:none"/>
+                                                    <span class="rdot"></span><t t-esc="lvl[1]"/>
+                                                </label>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Section 2 : Détails du stage -->
+                            <section class="card slideIn">
+                                <div class="iit-card-head">
+                                    <span class="step">2</span>
+                                    <h3>Détails du stage</h3>
+                                    <span class="hint">Étape 2 sur 3</span>
+                                </div>
+                                <div class="iit-card-body">
+                                    <div class="iit-grid-2">
+                                        <div class="iit-field">
+                                            <label class="iit-lbl">Date de début <span class="req">*</span></label>
+                                            <input type="date" name="date_debut" class="iit-input"
+                                                   t-att-value="form_data.get('date_debut', '')"/>
+                                        </div>
+                                        <div class="iit-field">
+                                            <label class="iit-lbl">Date de fin <span class="req">*</span></label>
+                                            <input type="date" name="date_fin" class="iit-input"
+                                                   t-att-value="form_data.get('date_fin', '')"/>
+                                        </div>
+                                        <div class="iit-field full">
+                                            <label class="iit-lbl">Lieu du stage <span class="req">*</span></label>
+                                            <input type="text" name="lieu" class="iit-input"
+                                                   placeholder="Ex: Abidjan, Plateau"
+                                                   t-att-value="form_data.get('lieu', '')"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="iit-field">
+                                        <label class="iit-lbl">Type de stage <span class="req">*</span></label>
+                                        <div class="iit-chips">
+                                            <t t-foreach="[('Présentiel','Présentiel'),('Télétravail','Télétravail'),('Hybride','Hybride')]" t-as="tp">
+                                                <label class="iit-chip" t-att-class="'iit-chip active' if form_data.get('type_stage') == tp[0] else 'iit-chip'">
+                                                    <input type="radio" name="type_stage" t-att-value="tp[0]"
+                                                           t-att-checked="'checked' if form_data.get('type_stage','Présentiel') == tp[0] else None"
+                                                           style="display:none"/>
+                                                    <span class="rdot"></span><t t-esc="tp[1]"/>
+                                                </label>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="iit-field">
+                                        <label class="iit-lbl">Gratification <span class="req">*</span></label>
+                                        <select name="gratification" class="iit-input">
+                                            <option value="none" t-att-selected="'selected' if form_data.get('gratification') == 'none' else None">Non rémunéré</option>
+                                            <option value="sym" t-att-selected="'selected' if form_data.get('gratification','sym') == 'sym' else None">Symbolique (&lt; 50 000 FCFA)</option>
+                                            <option value="paid" t-att-selected="'selected' if form_data.get('gratification') == 'paid' else None">Rémunéré (≥ 50 000 FCFA)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Section 3 : Description et compétences -->
+                            <section class="card slideIn">
+                                <div class="iit-card-head">
+                                    <span class="step">3</span>
+                                    <h3>Description et compétences</h3>
+                                    <span class="hint">Étape 3 sur 3</span>
+                                </div>
+                                <div class="iit-card-body">
+                                    <div class="iit-field full">
+                                        <label class="iit-lbl">Description du poste <span class="req">*</span></label>
+                                        <div class="iit-hint">Détaillez les missions, l'équipe, les outils et l'environnement de travail.</div>
+                                        <textarea name="description" rows="5" class="iit-input"
+                                                  placeholder="Décrivez les missions principales du stagiaire…"><t t-esc="form_data.get('description', '')"/></textarea>
+                                    </div>
+
+                                    <div class="iit-field full">
+                                        <label class="iit-lbl">Compétences requises <span class="req">*</span></label>
+                                        <div class="iit-hint">Séparez les compétences par une virgule.</div>
+                                        <textarea name="competences" rows="3" class="iit-input"
+                                                  placeholder="Ex: React, Node.js, PostgreSQL, Git…"><t t-esc="form_data.get('competences', '')"/></textarea>
+                                    </div>
+
+                                    <div class="iit-field full">
+                                        <label class="iit-lbl">Profil recherché</label>
+                                        <textarea name="profil" rows="3" class="iit-input"
+                                                  placeholder="Ex: Étudiant rigoureux, autonome, passionné…"><t t-esc="form_data.get('profil', '')"/></textarea>
+                                    </div>
+
+                                    <div class="iit-field">
+                                        <label class="iit-lbl">Date limite de candidature <span class="req">*</span></label>
+                                        <input type="date" name="date_limite" class="iit-input"
+                                               t-att-value="form_data.get('date_limite', '')"/>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Barre d'actions -->
+                            <div class="iit-actionbar">
+                                <div class="iit-actionbar-status">
+                                    Vérifiez tous les champs obligatoires avant de publier.
+                                </div>
+                                <div class="iit-ab-actions">
+                                    <a href="/iit/entreprise/offre" class="iit-btn iit-btn-cancel">Annuler</a>
+                                    <button type="submit" name="action" value="brouillon" class="iit-btn iit-btn-draft">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                            <polyline points="17 21 17 13 7 13 7 21"/>
+                                            <polyline points="7 3 7 8 15 8"/>
+                                        </svg>
+                                        Enregistrer en brouillon
+                                    </button>
+                                    <button type="submit" name="action" value="publier" class="iit-btn iit-btn-pub">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                            <line x1="22" y1="2" x2="11" y2="13"/>
+                                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                        </svg>
+                                        Publier l'offre
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne droite : aperçu -->
+                        <div class="iit-offre-preview">
+                            <div class="iit-preview-head">
+                                <h4>Aperçu de l'offre</h4>
+                                <span class="iit-live">
+                                    <span class="dot"></span>Telle qu'elle sera affichée
+                                </span>
+                            </div>
+                            <div class="iit-pv-card card">
+                                <div class="iit-pv-top">
+                                    <div class="iit-pv-tags">
+                                        <span class="iit-pv-domain iit-tag-blue">Génie Logiciel</span>
+                                    </div>
+                                    <h3 class="iit-pv-title">Intitulé du poste</h3>
+                                    <div class="iit-pv-corp">
+                                        <div class="iit-pv-logo">
+                                            <t t-esc="entreprise.nom[:3].upper() if entreprise else 'ENT'"/>
+                                        </div>
+                                        <div>
+                                            <div class="n"><t t-esc="entreprise.nom if entreprise else 'Entreprise'"/></div>
+                                            <div class="s">Entreprise partenaire IIT</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="iit-pv-note">
+                                    Remplissez le formulaire pour voir l'aperçu en temps réel.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </main>
+            </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var tile = document.getElementById('iitCorpTile');
+                var drop = document.getElementById('iitCorpDropdown');
+                if (tile &amp;&amp; drop) {
+                    tile.addEventListener('click', function (e) {
+                        drop.style.display = drop.style.display === 'block' ? 'none' : 'block';
+                        e.stopPropagation();
+                    });
+                    document.addEventListener('click', function () {
+                        drop.style.display = 'none';
+                    });
+                }
+            });
+        </script>
+        </t>
+    </template>
+</odoo>

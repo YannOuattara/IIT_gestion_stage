@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== VUE FORMULAIRE ==================== -->
+        <record id="view_iit_enseignant_form" model="ir.ui.view">
+            <field name="name">iit.enseignant.form</field>
+            <field name="model">iit.enseignant</field>
+            <field name="arch" type="xml">
+                <form string="Enseignant Encadreur">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations personnelles">
+                                <field name="nom"/>
+                                <field name="prenom"/>
+                                <field name="matricule" readonly="1"/>
+                                <field name="specialite"/>
+                                <field name="telephone"/>
+                            </group>
+                            <group string="Informations académiques">
+                                <field name="nombre_max_etudiants"/>
+                                <field name="nombre_etudiants_encadres"/>
+                                <field name="quota_disponible"/>
+                                <field name="actif"/>
+                            </group>
+                        </group>
+                        <group string="Compte utilisateur">
+                            <field name="user_id" invisible="1"/>
+                            <field name="type_compte" readonly="1" string="Rôle"/>
+                            <field name="email"/>
+                            <field name="password" password="True"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ==================== VUE LISTE ==================== -->
+        <record id="view_iit_enseignant_tree" model="ir.ui.view">
+            <field name="name">iit.enseignant.tree</field>
+            <field name="model">iit.enseignant</field>
+            <field name="arch" type="xml">
+                <tree string="Enseignants"
+                    decoration-muted="actif == False"
+                >
+                    <field name="matricule"/>
+                    <field name="nom"/>
+                    <field name="prenom"/>
+                    <field name="specialite"/>
+                    <field name="nombre_etudiants_encadres"/>
+                    <field name="nombre_max_etudiants"/>
+                    <field name="quota_disponible"/>
+                    <field name="actif"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ==================== FILTRE DE RECHERCHE ==================== -->
+        <record id="view_iit_enseignant_search" model="ir.ui.view">
+            <field name="name">iit.enseignant.search</field>
+            <field name="model">iit.enseignant</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher un enseignant">
+                    <field name="nom"/>
+                    <field name="prenom"/>
+                    <field name="matricule"/>
+                    <field name="specialite"/>
+                    <separator/>
+                    <filter name="actif"
+                        string="Actifs"
+                        domain="[('actif', '=', True)]"
+                    />
+                    <filter name="inactif"
+                        string="Inactifs"
+                        domain="[('actif', '=', False)]"
+                    />
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_iit_enseignant" model="ir.actions.act_window">
+            <field name="name">Enseignants</field>
+            <field name="res_model">iit.enseignant</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id"
+                ref="view_iit_enseignant_search"
+            />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un nouvel enseignant encadreur
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

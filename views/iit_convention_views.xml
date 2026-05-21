@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_convention_form" model="ir.ui.view">
+            <field name="name">iit.convention.form</field>
+            <field name="model">iit.convention</field>
+            <field name="arch" type="xml">
+                <form string="Convention de stage">
+                    <header>
+                        <button name="envoyer_pour_signature"
+                            string="Envoyer pour signature"
+                            type="object"
+                            class="btn-primary"
+                            invisible="statut != 'brouillon'"
+                        />
+                        <button name="marquer_signee"
+                            string="Marquer comme signée"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut != 'en_attente_signatures'"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="brouillon,en_attente_signatures,signee"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="reference" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="stage_id"/>
+                                <field name="etudiant_id"/>
+                                <field name="entreprise_id"/>
+                                <field name="date_creation"/>
+                            </group>
+                            <group string="Signatures">
+                                <field name="date_signature_etudiant"/>
+                                <field name="date_signature_entreprise"/>
+                                <field name="date_signature_iit"/>
+                            </group>
+                        </group>
+                        <group string="Fichier convention">
+                            <field name="fichier_convention"
+                                filename="fichier_nom"
+                            />
+                            <field name="fichier_nom"/>
+                        </group>
+                        <field name="observations"
+                            placeholder="Observations..."/>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_convention_tree" model="ir.ui.view">
+            <field name="name">iit.convention.tree</field>
+            <field name="model">iit.convention</field>
+            <field name="arch" type="xml">
+                <tree string="Conventions"
+                    decoration-success="statut == 'signee'"
+                    decoration-info="statut == 'en_attente_signatures'"
+                >
+                    <field name="reference"/>
+                    <field name="etudiant_id"/>
+                    <field name="entreprise_id"/>
+                    <field name="date_creation"/>
+                    <field name="date_signature_iit"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_convention" model="ir.actions.act_window">
+            <field name="name">Conventions</field>
+            <field name="res_model">iit.convention</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle convention de stage
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

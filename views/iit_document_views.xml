@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_document_form" model="ir.ui.view">
+            <field name="name">iit.document.form</field>
+            <field name="model">iit.document</field>
+            <field name="arch" type="xml">
+                <form string="Document">
+                    <header>
+                        <button name="valider"
+                            string="Valider"
+                            type="object"
+                            class="btn-success"
+                            invisible="statut != 'depose'"
+                        />
+                        <button name="rejeter"
+                            string="Rejeter"
+                            type="object"
+                            class="btn-danger"
+                            invisible="statut != 'depose'"
+                        />
+                        <field name="statut" widget="statusbar"
+                            statusbar_visible="depose,valide"
+                        />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nom"
+                                    placeholder="Nom du document"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations">
+                                <field name="type_document"/>
+                                <field name="dossier_id"/>
+                                <field name="etudiant_id"/>
+                                <field name="date_depot"/>
+                                <field name="depose_par_id"/>
+                            </group>
+                            <group string="Fichier">
+                                <field name="fichier"
+                                    filename="fichier_nom"
+                                />
+                                <field name="fichier_nom"/>
+                                <field name="taille"/>
+                            </group>
+                        </group>
+                        <field name="observations"
+                            placeholder="Observations..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_document_tree" model="ir.ui.view">
+            <field name="name">iit.document.tree</field>
+            <field name="model">iit.document</field>
+            <field name="arch" type="xml">
+                <tree string="Documents"
+                    decoration-success="statut == 'valide'"
+                    decoration-danger="statut == 'rejete'"
+                >
+                    <field name="nom"/>
+                    <field name="type_document"/>
+                    <field name="etudiant_id"/>
+                    <field name="dossier_id"/>
+                    <field name="date_depot"/>
+                    <field name="fichier_nom"/>
+                    <field name="statut"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_document" model="ir.actions.act_window">
+            <field name="name">Documents</field>
+            <field name="res_model">iit.document</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un nouveau document
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

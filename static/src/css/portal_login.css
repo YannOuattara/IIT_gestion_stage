@@ -1,0 +1,412 @@
+/* ============================================
+   IIT Stages — Page de connexion
+   ============================================ */
+
+:root {
+    --iit-primary: #714B67;
+    --iit-primary-dark: #5e3d57;
+    --iit-white: #FFFFFF;
+    --iit-bg: #f4f4f7;
+    --iit-border: #e0dce6;
+    --iit-text: #3d3444;
+    --iit-text-muted: #9b8fa4;
+    --iit-error: #e05c5c;
+    --iit-radius: 10px;
+    --iit-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Wrapper principal */
+.iit-login-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--iit-bg);
+}
+
+/* ---- Panneau gauche ---- */
+.iit-left-panel {
+    width: 40%;
+    background: var(--iit-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+}
+
+.iit-left-panel .iit-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+}
+
+.iit-circle-top {
+    width: 320px;
+    height: 320px;
+    top: -80px;
+    right: -80px;
+}
+
+.iit-circle-bottom {
+    width: 240px;
+    height: 240px;
+    bottom: -60px;
+    left: -60px;
+}
+
+.iit-left-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo */
+.iit-logo-box {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+}
+
+.iit-logo-img {
+    height: 64px;
+    width: auto;
+    display: block;
+}
+
+.iit-logo-fallback {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 64px;
+    color: var(--iit-primary);
+    font-weight: 700;
+    font-size: 22px;
+}
+
+/* Nom de l'app */
+.iit-app-name {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+}
+
+.iit-app-tagline {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+/* Séparateur */
+.iit-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 36px;
+}
+
+/* Fonctionnalités */
+.iit-features {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0;
+    margin: 0;
+}
+
+.iit-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.92);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.iit-check-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+/* Animation entrée features */
+.iit-features li {
+    animation: iit-slide-in 0.4s ease forwards;
+    opacity: 0;
+    transform: translateX(-12px);
+}
+
+.iit-features li:nth-child(1) { animation-delay: 0.1s; }
+.iit-features li:nth-child(2) { animation-delay: 0.2s; }
+.iit-features li:nth-child(3) { animation-delay: 0.3s; }
+.iit-features li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes iit-slide-in {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---- Panneau droit ---- */
+.iit-right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    background: var(--iit-bg);
+}
+
+/* Carte login */
+.iit-login-card {
+    background: var(--iit-white);
+    border-radius: var(--iit-radius);
+    box-shadow: var(--iit-shadow);
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    animation: iit-fade-up 0.4s ease forwards;
+}
+
+@keyframes iit-fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.iit-card-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--iit-text);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
+}
+
+.iit-card-subtitle {
+    font-size: 14px;
+    color: var(--iit-text-muted);
+    margin-bottom: 28px;
+}
+
+/* Formulaire */
+.iit-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.iit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.iit-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--iit-text);
+}
+
+.iit-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iit-forgot-link {
+    font-size: 12px;
+    color: var(--iit-primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.iit-forgot-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.iit-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1.5px solid var(--iit-border);
+    border-radius: calc(var(--iit-radius) * 0.7);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--iit-text);
+    background: var(--iit-white);
+    transition: border-color 0.18s, box-shadow 0.18s;
+    outline: none;
+}
+
+.iit-input::placeholder {
+    color: #bfb8c8;
+}
+
+.iit-input:focus {
+    border-color: var(--iit-primary);
+    box-shadow: 0 0 0 3px rgba(113,75,103,0.12);
+}
+
+.iit-input-wrapper {
+    position: relative;
+}
+
+.iit-input-pwd {
+    padding-right: 44px;
+}
+
+.iit-pwd-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--iit-text-muted);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+}
+
+.iit-pwd-toggle:hover {
+    color: var(--iit-primary);
+}
+
+/* Alerte erreur */
+.iit-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: calc(var(--iit-radius) * 0.7);
+    font-size: 13px;
+}
+
+.iit-alert-error {
+    background: #fef2f2;
+    color: var(--iit-error);
+    border: 1px solid #fecaca;
+}
+
+/* Bouton principal */
+.iit-btn-primary {
+    width: 100%;
+    height: 46px;
+    background: var(--iit-primary);
+    color: #fff;
+    border: none;
+    border-radius: calc(var(--iit-radius) * 0.6);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.iit-btn-primary:hover {
+    background: var(--iit-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(113,75,103,0.35);
+}
+
+.iit-btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Lien S'inscrire */
+.iit-signup-row {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--iit-text-muted);
+}
+
+.iit-signup-link {
+    color: var(--iit-primary);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.iit-signup-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.iit-login-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    opacity: 0.55;
+    font-size: 12px;
+    color: #4a4050;
+}
+
+.iit-footer-logo {
+    height: 20px;
+    width: auto;
+    filter: grayscale(1);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .iit-login-wrapper {
+        flex-direction: column;
+    }
+
+    .iit-left-panel {
+        width: 100%;
+        padding: 32px 24px;
+        min-height: 220px;
+    }
+
+    .iit-app-tagline {
+        margin-bottom: 0;
+    }
+
+    .iit-features,
+    .iit-divider {
+        display: none;
+    }
+
+    .iit-right-panel {
+        padding: 32px 24px;
+    }
+
+    .iit-login-card {
+        padding: 28px 24px;
+    }
+}

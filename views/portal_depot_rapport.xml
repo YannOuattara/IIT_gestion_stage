@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_depot_rapport" name="IIT Stages — Dépôt du rapport de stage">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_depot_rapport.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Dépôt du rapport</t>
+
+      <style>
+        html,body{margin:0;padding:0}
+        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;overflow:visible!important;height:auto!important;background:#f4f2f6;font-family:'Inter',sans-serif}
+        .iit-body{display:flex;overflow:visible!important;align-items:flex-start}
+        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:0;align-self:flex-start;min-height:100vh}
+        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
+        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
+        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
+        .iit-depot-main{flex:1;overflow:visible!important;padding:24px 32px 40px;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+      </style>
+
+      <div class="iit-wrapper">
+
+        <!-- ═══════════════════════════════════════
+             TOP NAV
+        ═══════════════════════════════════════ -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                 alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant"        class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"          class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/dossier"         class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer" class="iit-topnav__link iit-topnav__link--active">Mes rapports</a></li>
+            <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+            <div class="iit-topnav__user">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown">
+                <a href="/web/user/profile" class="iit-dropdown__item">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  Mon profil
+                </a>
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+             BODY : SIDEBAR + MAIN
+        ═══════════════════════════════════════ -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/offres" class="iit-sidebar__item" title="Offres de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </a>
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item iit-sidebar__item--active" title="Mes rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-depot-main">
+
+          <!-- Breadcrumb -->
+          <div class="iit-breadcrumb">
+            <a href="/iit/etudiant" class="iit-breadcrumb__link">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              Tableau de bord
+            </a>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+            <a href="/iit/dossier" class="iit-breadcrumb__link">Mon dossier</a>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+            <span class="iit-breadcrumb__current">Dépôt du rapport</span>
+          </div>
+
+          <!-- En-tête page -->
+          <div class="iit-depot-header">
+            <div class="iit-depot-header__title-row">
+              <h1 class="iit-depot-header__title">Dépôt du rapport de stage</h1>
+              <span class="iit-badge iit-badge--orange iit-badge--dot">À déposer</span>
+            </div>
+            <p class="iit-depot-header__sub">
+              Soumettez votre rapport pour validation par votre encadreur académique.
+            </p>
+          </div>
+
+          <!-- Bannière alerte deadline -->
+          <t t-if="stage and stage.date_fin">
+            <div class="iit-deadline-bar">
+              <div class="iit-deadline-bar__icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div class="iit-deadline-bar__body">
+                <div class="iit-deadline-bar__title">
+                  Date limite : <t t-esc="stage.date_fin"/>
+                </div>
+                <div class="iit-deadline-bar__sub">
+                  Déposez votre rapport avant cette date pour éviter tout retard.
+                </div>
+              </div>
+              <div class="iit-deadline-bar__counter">
+                <span class="iit-deadline-bar__days"><t t-esc="jours_restants"/></span>
+                <span class="iit-deadline-bar__days-label">jours</span>
+              </div>
+            </div>
+          </t>
+
+          <!-- Message succès (après soumission) -->
+          <t t-if="success">
+            <div class="iit-success-card">
+              <div class="iit-success-card__icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h2 class="iit-success-card__title">Rapport soumis avec succès !</h2>
+              <p class="iit-success-card__msg">
+                Votre rapport a été transmis à
+                <strong>
+                  <t t-if="stage and stage.encadreur_academique_id">
+                    <t t-esc="stage.encadreur_academique_id.name"/>
+                  </t>
+                  <t t-else="">votre encadreur</t>
+                </strong>
+                pour validation. Vous recevrez une notification dès qu'il sera examiné.
+              </p>
+              <a href="/iit/dossier" class="iit-btn iit-btn--primary">
+                Retour à mon dossier →
+              </a>
+            </div>
+          </t>
+
+          <!-- Formulaire de dépôt -->
+          <t t-if="not success">
+            <form method="post" action="/iit/rapport/deposer"
+                  enctype="multipart/form-data"
+                  class="iit-depot-card">
+
+              <input type="hidden" name="csrf_token"
+                     t-att-value="request.csrf_token()"/>
+
+              <!-- Erreurs globales -->
+              <t t-if="error">
+                <div class="iit-alert iit-alert--error">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <span><t t-esc="error"/></span>
+                </div>
+              </t>
+
+              <!-- ─── SECTION 1 : Informations du rapport ─── -->
+              <section class="iit-depot-section">
+                <div class="iit-section-header">
+                  <div class="iit-section-header__bar"/>
+                  <div>
+                    <div class="iit-section-header__title-row">
+                      <span class="iit-section-header__num">1</span>
+                      <h3 class="iit-section-header__title">Informations du rapport</h3>
+                    </div>
+                    <p class="iit-section-header__sub">
+                      Renseignez le titre, le type et un résumé de votre rapport.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="iit-form-fields">
+
+                  <!-- Titre -->
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="titre">
+                      Titre du rapport <span class="iit-required">*</span>
+                    </label>
+                    <input type="text" id="titre" name="titre"
+                           class="iit-form-input"
+                           placeholder="Ex : Conception d'une plateforme web de gestion des stages..."
+                           t-att-value="values.get('titre', '')"
+                           required="required"/>
+                  </div>
+
+                  <!-- Type de rapport -->
+                  <div class="iit-form-group">
+                    <label class="iit-form-label">
+                      Type de rapport <span class="iit-required">*</span>
+                    </label>
+                    <div class="iit-radio-pills" role="group">
+                      <label class="iit-radio-pill">
+                        <input type="radio" name="type_rapport" value="intermediaire"
+                               t-att-checked="values.get('type_rapport') == 'intermediaire' or not values.get('type_rapport') and True"/>
+                        <span>
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                          </svg>
+                          Rapport intermédiaire
+                        </span>
+                      </label>
+                      <label class="iit-radio-pill">
+                        <input type="radio" name="type_rapport" value="final"
+                               t-att-checked="values.get('type_rapport') == 'final'"/>
+                        <span>
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                          </svg>
+                          Rapport final
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Résumé -->
+                  <div class="iit-form-group">
+                    <div class="iit-form-label-row">
+                      <label class="iit-form-label" for="resume">
+                        Résumé <span class="iit-required">*</span>
+                      </label>
+                      <span class="iit-form-hint">800 caractères max</span>
+                    </div>
+                    <textarea id="resume" name="resume"
+                              class="iit-form-textarea"
+                              rows="5"
+                              maxlength="800"
+                              placeholder="Résumez votre rapport en 200 mots maximum…"
+                              ><t t-esc="values.get('resume', '')"/></textarea>
+                  </div>
+
+                </div>
+              </section>
+
+              <!-- ─── SECTION 2 : Fichier du rapport ─── -->
+              <section class="iit-depot-section">
+                <div class="iit-section-header">
+                  <div class="iit-section-header__bar"/>
+                  <div>
+                    <div class="iit-section-header__title-row">
+                      <span class="iit-section-header__num">2</span>
+                      <h3 class="iit-section-header__title">Fichier du rapport</h3>
+                    </div>
+                    <p class="iit-section-header__sub">
+                      Téléversez votre rapport au format PDF ou DOCX (10 Mo max).
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Zone upload -->
+                <div class="iit-dropzone" id="iitDropzone">
+                  <div class="iit-dropzone__inner">
+                    <div class="iit-dropzone__icon" id="iitDropzoneIcon">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                      </svg>
+                    </div>
+                    <div class="iit-dropzone__text">
+                      <p class="iit-dropzone__title">Glissez-déposez votre fichier ici</p>
+                      <p class="iit-dropzone__sub">ou cliquez pour parcourir vos fichiers</p>
+                    </div>
+                    <div class="iit-dropzone__formats">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                      </svg>
+                      Formats acceptés : <strong>PDF, DOCX</strong> · Max <strong>10 Mo</strong>
+                    </div>
+                    <label for="fichier_rapport" class="iit-btn iit-btn--outline iit-btn--sm">
+                      Parcourir les fichiers
+                    </label>
+                    <input type="file" id="fichier_rapport" name="fichier_rapport"
+                           accept=".pdf,.docx"
+                           class="iit-dropzone__input"
+                           required="required"/>
+                  </div>
+
+                  <!-- Aperçu fichier sélectionné (affiché par JS) -->
+                  <div class="iit-file-preview" id="iitFilePreview" style="display:none;">
+                    <div class="iit-file-preview__icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <div class="iit-file-preview__ext">PDF</div>
+                    </div>
+                    <div class="iit-file-preview__info">
+                      <div class="iit-file-preview__name" id="iitFileName">nom_fichier.pdf</div>
+                      <div class="iit-file-preview__meta">
+                        <span id="iitFileSize">0 Mo</span>
+                        <span class="iit-file-preview__dot"/>
+                        <span class="iit-file-preview__ok">
+                          <span class="iit-file-preview__check">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                          </span>
+                          Téléversé
+                        </span>
+                      </div>
+                      <div class="iit-file-preview__bar">
+                        <div class="iit-file-preview__bar-fill"/>
+                      </div>
+                    </div>
+                    <button type="button" class="iit-file-preview__remove"
+                            id="iitFileRemove" title="Supprimer">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        <line x1="10" y1="11" x2="10" y2="17"/>
+                        <line x1="14" y1="11" x2="14" y2="17"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+              </section>
+
+              <!-- ─── SECTION 3 : Informations complémentaires ─── -->
+              <section class="iit-depot-section iit-depot-section--last">
+                <div class="iit-section-header">
+                  <div class="iit-section-header__bar"/>
+                  <div>
+                    <div class="iit-section-header__title-row">
+                      <span class="iit-section-header__num">3</span>
+                      <h3 class="iit-section-header__title">Informations complémentaires</h3>
+                    </div>
+                    <p class="iit-section-header__sub">
+                      Ces informations sont automatiquement reprises de votre dossier.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="iit-readonly-fields">
+
+                  <!-- Encadreur -->
+                  <div class="iit-readonly-field">
+                    <div class="iit-readonly-field__icon">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                      </svg>
+                    </div>
+                    <div class="iit-readonly-field__info">
+                      <div class="iit-readonly-field__label">Encadreur académique</div>
+                      <div class="iit-readonly-field__value">
+                        <t t-if="stage and stage.encadreur_academique_id">
+                          <t t-esc="stage.encadreur_academique_id.name"/> —
+                          <t t-esc="stage.encadreur_academique_id.specialite or 'Génie Logiciel'"/>
+                        </t>
+                        <t t-else="">Non affecté</t>
+                      </div>
+                    </div>
+                    <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                  </div>
+
+                  <!-- Entreprise -->
+                  <div class="iit-readonly-field">
+                    <div class="iit-readonly-field__icon">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="21" x2="21" y2="21"/>
+                        <path d="M3 7l9-4 9 4"/>
+                        <line x1="4" y1="7" x2="4" y2="21"/>
+                        <line x1="20" y1="7" x2="20" y2="21"/>
+                        <rect x="9" y="11" width="6" height="10"/>
+                      </svg>
+                    </div>
+                    <div class="iit-readonly-field__info">
+                      <div class="iit-readonly-field__label">Entreprise</div>
+                      <div class="iit-readonly-field__value">
+                        <t t-if="stage and stage.entreprise_id">
+                          <t t-esc="stage.entreprise_id.nom"/>
+                        </t>
+                        <t t-else="">Non affectée</t>
+                      </div>
+                    </div>
+                    <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                  </div>
+
+                  <!-- Période -->
+                  <div class="iit-readonly-field">
+                    <div class="iit-readonly-field__icon">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                      </svg>
+                    </div>
+                    <div class="iit-readonly-field__info">
+                      <div class="iit-readonly-field__label">Période de stage</div>
+                      <div class="iit-readonly-field__value">
+                        <t t-if="stage">
+                          <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                        </t>
+                        <t t-else="">Non définie</t>
+                      </div>
+                    </div>
+                    <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                  </div>
+
+                </div>
+              </section>
+
+              <!-- ─── Barre d'actions ─── -->
+              <div class="iit-depot-actions">
+                <div class="iit-depot-actions__hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  <span>En soumettant, vous confirmez que c'est votre travail personnel.</span>
+                </div>
+                <div class="iit-depot-actions__btns">
+                  <a href="/iit/dossier" class="iit-btn iit-btn--ghost">Annuler</a>
+                  <button type="submit" class="iit-btn iit-btn--primary iit-btn--submit"
+                          id="iitSubmitBtn">
+                    Soumettre le rapport
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </t>
+
+          <!-- Footer -->
+          <div class="iit-footer">
+            IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+          </div>
+
+        </main>
+        </div>
+        <!-- /Body -->
+
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+      <script src="/iit_gestion_stages/static/src/js/portal_depot_rapport.js"/>
+    </t>
+  </template>
+</odoo>

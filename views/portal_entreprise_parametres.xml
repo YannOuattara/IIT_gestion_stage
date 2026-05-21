@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_entreprise_parametres" name="IIT Stages — Paramètres Entreprise">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_depot_rapport.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_entreprise_dashboard.css"/>
+        <style>
+          .iit-corp-tile{position:relative!important}
+          .iit-corp-dropdown{
+            position:absolute;top:calc(100% + 8px);right:0;
+            background:#fff;border:1px solid #e8e2ec;
+            border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);
+            min-width:180px;z-index:9999;overflow:hidden;
+          }
+          .iit-corp-dropdown__item{
+            display:flex;align-items:center;gap:9px;
+            padding:11px 15px;font-size:13px;color:#3d3444;
+            text-decoration:none;transition:background .12s;
+            white-space:nowrap;
+          }
+          .iit-corp-dropdown__item:hover{background:#f3edf1;color:#714B67}
+          .iit-corp-dropdown__item--danger{color:#dc2626}
+          .iit-corp-dropdown__item--danger:hover{background:#fee2e2;color:#dc2626}
+          .iit-corp-dropdown__sep{height:1px;background:#e8e2ec;margin:3px 0}
+        </style>
+      </t>
+      <t t-set="additional_title">IIT Stages — Paramètres</t>
+
+      <style>
+        html,body{margin:0;padding:0}
+        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;background:#f4f2f6;font-family:'Inter',sans-serif}
+        .iit-body{display:flex;align-items:flex-start}
+        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;flex-shrink:0;position:sticky;top:0;min-height:100vh}
+        .iit-side-btn{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#9b8fa4;text-decoration:none;transition:.15s}
+        .iit-side-btn:hover{background:#f8f5fa;color:#3d3444}
+        .iit-side-btn.active{background:rgba(113,75,103,.12);color:#714B67}
+        .iit-parametres-main{flex:1;padding:28px 32px;display:flex;flex-direction:column;gap:24px}
+      </style>
+
+      <div class="iit-wrapper">
+
+        <!-- TOP NAV -->
+        <nav class="iit-topnav">
+          <div class="iit-logo-block">
+            <div class="iit-logo-mark">IIT</div>
+          </div>
+          <div class="iit-brand-title">IIT Stages</div>
+
+          <div class="iit-nav-links" style="flex:1;display:flex;justify-content:center;gap:4px;">
+            <a href="/iit/entreprise" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Tableau de bord</a>
+            <a href="/iit/entreprise/offre" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Mes offres</a>
+            <a href="/iit/entreprise/candidatures" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Candidatures</a>
+            <a href="#" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Conventions</a>
+            <a href="/iit/entreprise/parametres" style="color:#fff;background:rgba(255,255,255,.15);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:7px;">Paramètres</a>
+          </div>
+
+          <div class="iit-nav-right">
+            <div class="iit-bell">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-notif-count"><t t-esc="nb_notifications"/></span>
+              </t>
+            </div>
+            <div class="iit-corp-tile" id="iitCorpTile">
+              <div class="iit-corp-init">
+                <t t-esc="entreprise.nom[:3].upper() if entreprise else 'ENT'"/>
+              </div>
+              <div class="iit-corp-meta">
+                <div class="n"><t t-esc="entreprise.nom if entreprise else 'Entreprise'"/></div>
+                <div class="s">Entreprise</div>
+              </div>
+              <div class="iit-corp-dropdown" id="iitCorpDropdown" style="display:none">
+                <a href="/iit/entreprise/parametres" class="iit-corp-dropdown__item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                  </svg>
+                  Paramètres
+                </a>
+                <div class="iit-corp-dropdown__sep"/>
+                <a href="/web/session/logout" class="iit-corp-dropdown__item iit-corp-dropdown__item--danger">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- BODY -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/entreprise" class="iit-side-btn" title="Tableau de bord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+              </svg>
+            </a>
+            <a href="/iit/entreprise/offre" class="iit-side-btn" title="Mes offres">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2"/>
+                <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+                <path d="M3 12h18"/>
+              </svg>
+            </a>
+            <a href="/iit/entreprise/candidatures" class="iit-side-btn" title="Candidatures">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2 20a7 7 0 0 1 14 0"/>
+                <circle cx="17.5" cy="9" r="2.8"/>
+                <path d="M16 20a6 6 0 0 1 6-6"/>
+              </svg>
+            </a>
+            <a href="#" class="iit-side-btn" title="Conventions">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 3v5h5"/>
+              </svg>
+            </a>
+            <a href="/iit/entreprise/parametres" class="iit-side-btn active" title="Paramètres">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-parametres-main">
+
+            <div class="iit-page-header">
+              <h1 class="iit-page-header__title">Paramètres</h1>
+              <p class="iit-page-header__sub">Modifiez les informations de votre entreprise et vos identifiants de connexion.</p>
+            </div>
+
+            <!-- Succès -->
+            <t t-if="success">
+              <div class="iit-alert iit-alert--success" style="margin-bottom:4px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Les informations ont été mises à jour avec succès.</span>
+              </div>
+            </t>
+
+            <!-- Erreur -->
+            <t t-if="error">
+              <div class="iit-alert iit-alert--error" style="margin-bottom:4px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span><t t-esc="error"/></span>
+              </div>
+            </t>
+
+            <form method="post" action="/iit/entreprise/parametres" class="iit-card" style="padding:32px;">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+              <!-- Section 1 : Informations générales -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">1</span>
+                    <h3 class="iit-section-header__title">Informations générales</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Nom, secteur, coordonnées et contact principal.</p>
+                </div>
+              </div>
+
+              <div class="iit-form-fields" style="margin-bottom:32px;">
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="nom">Nom de l'entreprise <span class="iit-required">*</span></label>
+                  <input type="text" id="nom" name="nom" class="iit-form-input"
+                         t-att-value="entreprise.nom or ''" required="required"/>
+                </div>
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="secteur_activite">Secteur d'activité</label>
+                    <input type="text" id="secteur_activite" name="secteur_activite" class="iit-form-input"
+                           placeholder="Ex: Technologies de l'information"
+                           t-att-value="entreprise.secteur_activite or ''"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" class="iit-form-input"
+                           placeholder="+225 07 00 00 00 00"
+                           t-att-value="entreprise.telephone or ''"/>
+                  </div>
+                </div>
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="ville">Ville</label>
+                    <input type="text" id="ville" name="ville" class="iit-form-input"
+                           t-att-value="entreprise.ville or ''"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="pays">Pays</label>
+                    <input type="text" id="pays" name="pays" class="iit-form-input"
+                           t-att-value="entreprise.pays or ''"/>
+                  </div>
+                </div>
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="adresse">Adresse</label>
+                  <textarea id="adresse" name="adresse" class="iit-form-input" rows="2"
+                            placeholder="Adresse complète de l'entreprise"><t t-esc="entreprise.adresse or ''"/></textarea>
+                </div>
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="site_web">Site web</label>
+                    <input type="url" id="site_web" name="site_web" class="iit-form-input"
+                           placeholder="https://www.exemple.com"
+                           t-att-value="entreprise.site_web or ''"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="nom_contact">Contact principal</label>
+                    <input type="text" id="nom_contact" name="nom_contact" class="iit-form-input"
+                           placeholder="Nom du responsable de stage"
+                           t-att-value="entreprise.nom_contact or ''"/>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Section 2 : Statistiques (lecture seule) -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">2</span>
+                    <h3 class="iit-section-header__title">Statistiques</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Informations calculées automatiquement.</p>
+                </div>
+              </div>
+
+              <div class="iit-readonly-fields" style="margin-bottom:32px;">
+
+                <div class="iit-readonly-field">
+                  <div class="iit-readonly-field__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="7" width="18" height="13" rx="2"/>
+                      <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                  </div>
+                  <div class="iit-readonly-field__info">
+                    <div class="iit-readonly-field__label">Offres publiées</div>
+                    <div class="iit-readonly-field__value"><t t-esc="entreprise.nombre_offres"/></div>
+                  </div>
+                  <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+
+                <div class="iit-readonly-field">
+                  <div class="iit-readonly-field__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                  </div>
+                  <div class="iit-readonly-field__info">
+                    <div class="iit-readonly-field__label">Stagiaires accueillis</div>
+                    <div class="iit-readonly-field__value"><t t-esc="entreprise.nombre_stagiaires"/></div>
+                  </div>
+                  <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+
+                <div class="iit-readonly-field">
+                  <div class="iit-readonly-field__icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                      <circle cx="9" cy="7" r="4"/>
+                      <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                      <path d="M16 3.13a4 4 0 010 7.75"/>
+                    </svg>
+                  </div>
+                  <div class="iit-readonly-field__info">
+                    <div class="iit-readonly-field__label">Encadreurs entreprise</div>
+                    <div class="iit-readonly-field__value"><t t-esc="entreprise.nombre_encadreurs"/></div>
+                  </div>
+                  <svg class="iit-readonly-field__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                  </svg>
+                </div>
+
+              </div>
+
+              <!-- Section 3 : Compte et connexion -->
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">3</span>
+                    <h3 class="iit-section-header__title">Compte &amp; Connexion</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Modifiez votre email de connexion ou votre mot de passe.</p>
+                </div>
+              </div>
+
+              <div class="iit-form-fields" style="margin-bottom:32px;">
+
+                <div class="iit-form-group">
+                  <label class="iit-form-label" for="email">Email de connexion</label>
+                  <input type="email" id="email" name="email" class="iit-form-input"
+                         placeholder="email@entreprise.com"
+                         t-att-value="entreprise.email or ''"/>
+                </div>
+
+                <div class="iit-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="password">Nouveau mot de passe</label>
+                    <input type="password" id="password" name="password" class="iit-form-input"
+                           placeholder="Laisser vide pour ne pas changer" autocomplete="new-password"/>
+                  </div>
+                  <div class="iit-form-group">
+                    <label class="iit-form-label" for="password_confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="password_confirm" name="password_confirm" class="iit-form-input"
+                           placeholder="Répétez le nouveau mot de passe" autocomplete="new-password"/>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Boutons -->
+              <div class="iit-depot-actions" style="border-top:1px solid var(--iit-border);padding-top:20px;">
+                <div class="iit-depot-actions__hint">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  <span>Les statistiques sont gérées automatiquement par le système.</span>
+                </div>
+                <div class="iit-depot-actions__btns">
+                  <a href="/iit/entreprise" class="iit-btn iit-btn--ghost">Annuler</a>
+                  <button type="submit" class="iit-btn iit-btn--primary">
+                    Enregistrer les modifications
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+            </form>
+
+            <div class="iit-footer">
+              IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var tile = document.getElementById('iitCorpTile');
+          var drop = document.getElementById('iitCorpDropdown');
+          if (tile &amp;&amp; drop) {
+            tile.addEventListener('click', function (e) {
+              drop.style.display = drop.style.display === 'block' ? 'none' : 'block';
+              e.stopPropagation();
+            });
+            document.addEventListener('click', function () {
+              drop.style.display = 'none';
+            });
+          }
+        });
+      </script>
+    </t>
+  </template>
+</odoo>

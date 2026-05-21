@@ -1,0 +1,207 @@
+/* ============================================================
+   portal_entreprise_candidatures.css
+   IIT Stages — Candidatures reçues
+   ============================================================ */
+
+:root {
+    --primary: #714B67; --primary-dark: #5e3d57; --primary-light: #f3edf1;
+    --orange: #f0a843; --orange-dark: #c07a1a; --orange-light: #fff4e5;
+    --green: #2e7d5e; --green-light: #e8f7ef;
+    --blue: #1a56c4; --blue-light: #e8f0fe;
+    --red: #dc2626; --red-light: #fee2e2;
+    --bg: #f4f2f6; --card: #ffffff;
+    --border: #e8e2ec; --border-soft: #ede8f1;
+    --ink: #1a1625; --ink-2: #3d3444; --muted: #9b8fa4;
+    --row-hover: #faf8fb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.fadeIn  { animation: fadeIn  .4s ease both; }
+.slideIn { animation: slideIn .35s ease both; }
+
+/* ---- Shell / Topnav / Sidebar : identiques ---- */
+.iit-topnav { height: 56px; background: var(--primary); color: #fff; display: flex; align-items: center; position: sticky; top: 0; z-index: 30; }
+.iit-logo-block { width: 64px; height: 56px; display: grid; place-items: center; background: rgba(0,0,0,.18); flex-shrink: 0; }
+.iit-logo-mark { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; }
+.iit-brand-title { color: #fff; font-weight: 700; font-size: 15px; padding: 0 18px; height: 56px; display: flex; align-items: center; border-right: 1px solid rgba(255,255,255,.15); }
+.iit-nav-links { flex: 1; display: flex; justify-content: center; gap: 4px; }
+.iit-nav-links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 7px; transition: .15s; }
+.iit-nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.iit-nav-links a.active { color: #fff; background: rgba(255,255,255,.15); font-weight: 600; }
+.iit-nav-right { display: flex; align-items: center; gap: 10px; padding-right: 18px; }
+.iit-bell { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.06); position: relative; }
+.iit-notif-count { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; background: var(--orange); color: #fff; border-radius: 10px; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--primary); }
+.iit-corp-tile { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; border-radius: 8px; background: rgba(255,255,255,.08); cursor: pointer; }
+.iit-corp-init { width: 32px; height: 32px; border-radius: 8px; background: #fff; color: var(--primary); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+.iit-corp-meta .n { font-size: 12.5px; font-weight: 600; }
+.iit-corp-meta .s { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 1px; }
+.iit-corp-tile { position: relative; }
+.iit-corp-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,.14); min-width: 170px; z-index: 200; overflow: hidden; }
+.iit-corp-dropdown.open { display: block; }
+.iit-corp-dropdown__item { display: flex; align-items: center; gap: 9px; padding: 10px 14px; font-size: 13px; color: var(--ink-2); text-decoration: none; transition: background .12s; }
+.iit-corp-dropdown__item:hover { background: var(--primary-light); color: var(--primary); }
+.iit-corp-dropdown__item--danger { color: var(--red); }
+.iit-corp-dropdown__item--danger:hover { background: var(--red-light); color: var(--red); }
+.iit-corp-dropdown__sep { height: 1px; background: var(--border); margin: 3px 0; }
+
+.iit-body { display: flex; min-height: calc(100vh - 56px); }
+.iit-sidebar { width: 64px; background: #fff; border-right: 1px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; flex-shrink: 0; }
+.iit-side-btn { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); text-decoration: none; transition: .15s; }
+.iit-side-btn:hover { background: #f8f5fa; color: var(--ink-2); }
+.iit-side-btn.active { background: rgba(113,75,103,.12); color: var(--primary); }
+
+.iit-main { flex: 1; overflow: auto; padding: 28px 32px 60px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ---- En-tête ---- */
+.iit-page-h-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.iit-page-h-row h1 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+.iit-page-h-row .sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.iit-count-pill { background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+
+/* ---- Filtres ---- */
+.iit-filters-bar {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px;
+}
+.iit-filters-form { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.iit-search { flex: 1; min-width: 220px; position: relative; display: flex; align-items: center; }
+.iit-search svg { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+.iit-search-input {
+    width: 100%; font-family: inherit; font-size: 13.5px;
+    color: var(--ink); background: #faf8fb;
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 12px 9px 36px; transition: .15s;
+}
+.iit-search-input:focus { outline: none; background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(113,75,103,.12); }
+.iit-filter-select {
+    font-family: inherit; font-size: 13.5px; color: var(--ink-2); background: #fff;
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 32px 9px 12px; appearance: none; min-width: 180px; cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239b8fa4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat; background-position: right 10px center;
+    transition: .15s;
+}
+.iit-filter-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(113,75,103,.12); }
+.iit-btn-filter {
+    background: var(--primary); color: #fff; border: 0; cursor: pointer;
+    font-family: inherit; padding: 9px 16px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; transition: .15s;
+}
+.iit-btn-filter:hover { background: var(--primary-dark); }
+
+/* ---- Onglets ---- */
+.iit-tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border-soft); }
+.iit-tab {
+    background: transparent; border: 0; cursor: pointer; font-family: inherit;
+    padding: 12px 14px; font-size: 13.5px; font-weight: 500; color: var(--muted);
+    border-bottom: 2px solid transparent;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; transition: .15s; margin-bottom: -1px;
+}
+.iit-tab:hover { color: var(--ink-2); }
+.iit-tab.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.iit-tab-badge {
+    font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 20px;
+    min-width: 18px; text-align: center;
+}
+.iit-badge-gray   { background: #f0eaf4;          color: var(--muted); }
+.iit-badge-orange { background: var(--orange-light); color: var(--orange-dark); }
+.iit-badge-blue   { background: var(--blue-light);   color: var(--blue); }
+.iit-badge-green  { background: var(--green-light);  color: var(--green); }
+.iit-badge-red    { background: var(--red-light);    color: var(--red); }
+.iit-tab.active .iit-badge-gray { background: var(--primary-light); color: var(--primary); }
+
+/* ---- Table ---- */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.iit-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.iit-table thead th {
+    background: #faf8fb; color: var(--muted); text-align: left;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .06em; padding: 11px 20px; border-bottom: 1px solid #f0eaf4;
+}
+.iit-table thead th.right { text-align: right; }
+.iit-table tbody td { padding: 14px 20px; border-bottom: 1px solid #f0eaf4; color: var(--ink-2); vertical-align: middle; }
+.iit-table tbody tr:last-child td { border-bottom: 0; }
+.iit-table tbody tr:hover { background: var(--row-hover); }
+
+.iit-candidate { display: flex; align-items: center; gap: 11px; }
+.iit-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12.5px; letter-spacing: .5px; flex-shrink: 0; }
+.c-name { font-weight: 600; font-size: 13.5px; color: var(--ink); line-height: 1.1; }
+.c-mail { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+.o-t { font-weight: 600; font-size: 13px; color: var(--ink); }
+.o-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.iit-dom-tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+
+.date-main { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.date-rel  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Statuts */
+.iit-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.iit-status .dot { width: 6px; height: 6px; border-radius: 50%; }
+.iit-status-green  { background: var(--green-light);  color: var(--green); }
+.iit-status-green .dot  { background: var(--green); }
+.iit-status-orange { background: var(--orange-light); color: var(--orange-dark); }
+.iit-status-orange .dot { background: var(--orange); }
+.iit-status-blue   { background: var(--blue-light);   color: var(--blue); }
+.iit-status-blue .dot   { background: var(--blue); }
+.iit-status-red    { background: var(--red-light);    color: var(--red); }
+.iit-status-red .dot    { background: var(--red); }
+
+/* Boutons d'action */
+.iit-row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.iit-btn-sm {
+    border: 1px solid var(--border); background: #fff; cursor: pointer; font-family: inherit;
+    padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+    transition: .12s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+}
+.iit-btn-sm:hover { background: var(--primary-light); color: var(--primary); border-color: #e0d3dc; }
+.iit-btn-accept { background: var(--green); color: #fff; border-color: var(--green); }
+.iit-btn-accept:hover { background: #23644a; border-color: #23644a; color: #fff; }
+.iit-btn-refuse { background: #fff; color: var(--red); border-color: var(--red-light); }
+.iit-btn-refuse:hover { background: var(--red-light); color: var(--red); }
+.iit-btn-see { background: var(--primary-light); color: var(--primary); border-color: #e0d3dc; }
+.iit-btn-see:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---- Pagination ---- */
+.iit-pager { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.iit-pager-btn { color: var(--primary); font-weight: 600; font-size: 13px; text-decoration: none; }
+.iit-pager-btn:hover { text-decoration: underline; }
+.iit-pager-info { font-size: 13px; color: var(--muted); }
+
+/* ---- État vide ---- */
+.iit-empty-state {
+    background: #fff; border: 1px dashed var(--border); border-radius: 10px;
+    padding: 40px 20px; text-align: center; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center;
+}
+.iit-empty-ico {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--primary-light); color: var(--primary);
+    display: grid; place-items: center; margin-bottom: 12px;
+}
+.iit-empty-title { color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+.iit-empty-sub { font-size: 13px; }
+.iit-btn-primary-sm {
+    background: var(--primary); color: #fff; border: 0; cursor: pointer;
+    font-family: inherit; padding: 8px 14px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: .15s;
+}
+.iit-btn-primary-sm:hover { background: var(--primary-dark); }
+
+/* ---- Responsive ---- */
+@media (max-width: 880px) {
+    .iit-nav-links { display: none; }
+    .iit-brand-title { display: none; }
+    .iit-corp-meta { display: none; }
+    .iit-main { padding: 20px 18px 60px; }
+    .iit-row-actions { flex-direction: column; align-items: flex-end; }
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_iit_administrateur_form" model="ir.ui.view">
+            <field name="name">iit.administrateur.form</field>
+            <field name="model">iit.administrateur</field>
+            <field name="arch" type="xml">
+                <form string="Administrateur">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations personnelles">
+                                <field name="nom"/>
+                                <field name="prenom"/>
+                                <field name="telephone"/>
+                                <field name="email"/>
+                            </group>
+                            <group string="Accès">
+                                <field name="niveau_acces"/>
+                                <field name="actif"/>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_iit_administrateur_tree" model="ir.ui.view">
+            <field name="name">iit.administrateur.tree</field>
+            <field name="model">iit.administrateur</field>
+            <field name="arch" type="xml">
+                <tree string="Administrateurs">
+                    <field name="nom"/>
+                    <field name="prenom"/>
+                    <field name="telephone"/>
+                    <field name="email"/>
+                    <field name="niveau_acces"/>
+                    <field name="actif"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_iit_administrateur" model="ir.actions.act_window">
+            <field name="name">Administrateurs</field>
+            <field name="res_model">iit.administrateur</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter un nouvel administrateur
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

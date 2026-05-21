@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- VUE FORMULAIRE -->
+        <record id="view_iit_universite_form" model="ir.ui.view">
+            <field name="name">iit.universite.form</field>
+            <field name="model">iit.universite</field>
+            <field name="arch" type="xml">
+                <form string="Configuration IIT">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nom"
+                                    placeholder="Nom de l'établissement"/>
+                            </h1>
+                            <h3>
+                                <field name="sigle" placeholder="Sigle"/>
+                            </h3>
+                        </div>
+
+                        <group>
+                            <group string="Informations générales">
+                                <field name="adresse"/>
+                                <field name="ville"/>
+                                <field name="pays"/>
+                                <field name="telephone"/>
+                                <field name="email_contact"/>
+                                <field name="site_web"/>
+                            </group>
+                            <group string="Paramètres">
+                                <field name="nombre_max_etudiants_par_encadreur"/>
+                                <field name="duree_min_stage"/>
+                                <field name="duree_max_stage"/>
+                                <field name="smtp_serveur"/>
+                                <field name="annee_academique_active_id"/>
+                            </group>
+                        </group>
+
+                        <group string="Statistiques">
+                            <group>
+                                <field name="nombre_filieres"/>
+                                <field name="nombre_etudiants"/>
+                            </group>
+                            <group>
+                                <field name="nombre_stages_en_cours"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Filières">
+                                <field name="filiere_ids">
+                                    <tree>
+                                        <field name="nom"/>
+                                        <field name="code"/>
+                                        <field name="duree_stage_requise"/>
+                                        <field name="actif"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Années académiques">
+                                <field name="annee_academique_ids">
+                                    <tree>
+                                        <field name="libelle"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="est_active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- VUE LISTE -->
+        <record id="view_iit_universite_tree" model="ir.ui.view">
+            <field name="name">iit.universite.tree</field>
+            <field name="model">iit.universite</field>
+            <field name="arch" type="xml">
+                <tree string="Configuration IIT">
+                    <field name="nom"/>
+                    <field name="sigle"/>
+                    <field name="ville"/>
+                    <field name="email_contact"/>
+                    <field name="nombre_filieres"/>
+                    <field name="nombre_etudiants"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ACTION -->
+        <record id="action_iit_universite" model="ir.actions.act_window">
+            <field name="name">Configuration IIT</field>
+            <field name="res_model">iit.universite</field>
+            <field name="view_mode">form,tree</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Configurer l'Institut Ivoirien de Technologie
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

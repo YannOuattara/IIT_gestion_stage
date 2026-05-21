@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== VUE FORMULAIRE ==================== -->
+        <record id="view_iit_entreprise_form" model="ir.ui.view">
+            <field name="name">iit.entreprise.form</field>
+            <field name="model">iit.entreprise</field>
+            <field name="arch" type="xml">
+                <form string="Entreprise">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nom"
+                                    placeholder="Nom de l'entreprise"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Informations générales">
+                                <field name="secteur_activite"/>
+                                <field name="adresse"/>
+                                <field name="ville"/>
+                                <field name="pays"/>
+                                <field name="telephone"/>
+                                <field name="email"/>
+                                <field name="site_web"/>
+                            </group>
+                            <group string="Contact et statistiques">
+                                <field name="nom_contact"/>
+                                <field name="nombre_offres"/>
+                                <field name="nombre_stagiaires"/>
+                                <field name="nombre_encadreurs"/>
+                                <field name="actif"/>
+                            </group>
+                        </group>
+                        <group string="Compte utilisateur">
+                            <field name="user_id" readonly="1"/>
+                            <field name="password" password="True"/>
+                        </group>
+                        <notebook>
+                            <page string="Encadreurs entreprise">
+                                <field name="encadreur_ids">
+                                    <tree>
+                                        <field name="nom"/>
+                                        <field name="prenom"/>
+                                        <field name="poste"/>
+                                        <field name="telephone"/>
+                                        <field name="actif"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ==================== VUE LISTE ==================== -->
+        <record id="view_iit_entreprise_tree" model="ir.ui.view">
+            <field name="name">iit.entreprise.tree</field>
+            <field name="model">iit.entreprise</field>
+            <field name="arch" type="xml">
+                <tree string="Entreprises"
+                    decoration-muted="actif == False"
+                >
+                    <field name="nom"/>
+                    <field name="secteur_activite"/>
+                    <field name="ville"/>
+                    <field name="telephone"/>
+                    <field name="email"/>
+                    <field name="nombre_offres"/>
+                    <field name="nombre_stagiaires"/>
+                    <field name="actif"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ==================== FILTRE DE RECHERCHE ==================== -->
+        <record id="view_iit_entreprise_search" model="ir.ui.view">
+            <field name="name">iit.entreprise.search</field>
+            <field name="model">iit.entreprise</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher une entreprise">
+                    <field name="nom"/>
+                    <field name="secteur_activite"/>
+                    <field name="ville"/>
+                    <separator/>
+                    <filter name="actif"
+                        string="Actives"
+                        domain="[('actif', '=', True)]"
+                    />
+                    <filter name="inactif"
+                        string="Inactives"
+                        domain="[('actif', '=', False)]"
+                    />
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_secteur"
+                            string="Secteur d'activité"
+                            context="{'group_by': 'secteur_activite'}"
+                        />
+                        <filter name="group_ville"
+                            string="Ville"
+                            context="{'group_by': 'ville'}"
+                        />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_iit_entreprise" model="ir.actions.act_window">
+            <field name="name">Entreprises</field>
+            <field name="res_model">iit.entreprise</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id"
+                ref="view_iit_entreprise_search"
+            />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Ajouter une nouvelle entreprise partenaire
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
