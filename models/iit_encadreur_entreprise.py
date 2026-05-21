@@ -89,11 +89,24 @@ class IitEncadreurEntreprise(models.Model):
             numero = f"{base}-{counter:03d}"
         return numero
 
+    initiales = fields.Char(
+        string='Initiales',
+        compute='_compute_initiales',
+        store=False
+    )
+
     # ==================== MÉTHODES CALCULÉES ====================
     @api.depends('nom', 'prenom')
     def _compute_name(self):
         for rec in self:
             rec.name = f"{rec.nom or ''} {rec.prenom or ''}".strip()
+
+    @api.depends('nom', 'prenom')
+    def _compute_initiales(self):
+        for rec in self:
+            n = (rec.nom or '')[:1].upper()
+            p = (rec.prenom or '')[:1].upper()
+            rec.initiales = f"{n}{p}" if (n or p) else 'EE'
 
     # ==================== CRÉATION UTILISATEUR PORTAIL ====================
     def _create_portal_user(self, email, password=None):

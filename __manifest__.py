@@ -57,6 +57,9 @@
         'views/portal_entreprise_offre.xml',
         'views/portal_entreprise_candidatures.xml',
         'views/portal_entreprise_parametres.xml',
+        'views/portal_encadreur_dashboard.xml',
+        'views/portal_encadreur_evaluation.xml',
+        'views/portal_encadreur_parametres.xml',
         'views/iit_menus.xml',
     ],
 

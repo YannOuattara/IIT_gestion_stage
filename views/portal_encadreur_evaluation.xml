@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_encadreur_evaluation" name="IIT - Fiche d'évaluation Encadreur Entreprise">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_encadreur_evaluation.css"/>
+            </t>
+            <t t-set="body_classname" t-value="'iit-portal'"/>
+
+            <!-- Topnav -->
+            <header class="iit-topnav">
+                <div class="iit-logo-block">
+                    <div class="iit-logo-mark">IIT</div>
+                </div>
+                <div class="iit-brand-title">IIT Stages</div>
+                <nav class="iit-nav-links">
+                    <a href="/iit/encadreur">Tableau de bord</a>
+                    <a href="/iit/encadreur/parametres">Paramètres</a>
+                </nav>
+                <div class="iit-nav-right">
+                    <div class="iit-bell">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                            <path d="M10 21a2 2 0 0 0 4 0"/>
+                        </svg>
+                    </div>
+                    <div class="iit-corp-tile" id="iitUserDropdownTrigger">
+                        <div class="iit-corp-init">
+                            <t t-esc="encadreur.initiales if encadreur else 'EE'"/>
+                        </div>
+                        <div class="iit-corp-meta">
+                            <div class="n"><t t-esc="encadreur.name if encadreur else 'Encadreur'"/></div>
+                            <div class="s">Encadreur entreprise</div>
+                        </div>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7;flex-shrink:0">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                        <div class="iit-user-dropdown" id="iitUserDropdown">
+                            <a href="/web/session/logout" class="iit-user-dropdown__item iit-user-dropdown__item--danger">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Déconnexion
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="iit-body">
+                <!-- Sidebar -->
+                <aside class="iit-sidebar">
+                    <a href="/iit/encadreur" class="iit-side-btn" title="Tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+                            <rect x="13" y="3" width="8" height="8" rx="1.5"/>
+                            <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+                            <rect x="13" y="13" width="8" height="8" rx="1.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="iit-side-btn iit-side-notif" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                            <path d="M10 21a2 2 0 0 0 4 0"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/encadreur/parametres" class="iit-side-btn" title="Paramètres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1A2 2 0 1 1 4.3 17l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8L4.2 7A2 2 0 1 1 7 4.2l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1A2 2 0 1 1 19.7 7l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+                        </svg>
+                    </a>
+                </aside>
+
+                <!-- Contenu principal -->
+                <main class="iit-main">
+
+                    <!-- Alertes -->
+                    <t t-if="success">
+                        <div class="iit-alert iit-alert-success"><t t-esc="success"/></div>
+                    </t>
+                    <t t-if="error">
+                        <div class="iit-alert iit-alert-error"><t t-esc="error"/></div>
+                    </t>
+
+                    <!-- En-tête page -->
+                    <div class="iit-eval-header slideIn">
+                        <div>
+                            <a href="/iit/encadreur" class="iit-back-btn">← Tableau de bord</a>
+                            <h1 class="iit-page-title">
+                                Fiche d'évaluation
+                                <span class="iit-title-sep">—</span>
+                                <span><t t-esc="stagiaire.etudiant_id.name"/></span>
+                                <t t-if="evaluation.statut == 'brouillon'">
+                                    <span class="iit-badge iit-badge-orange">Brouillon</span>
+                                </t>
+                                <t t-elif="evaluation.statut == 'soumise'">
+                                    <span class="iit-badge iit-badge-blue">Soumise</span>
+                                </t>
+                                <t t-else="">
+                                    <span class="iit-badge iit-badge-green">Stage en cours</span>
+                                </t>
+                            </h1>
+                            <div class="iit-page-sub">
+                                Bilan de fin de stage · à soumettre avant le
+                                <t t-esc="stagiaire.date_fin_str"/>
+                            </div>
+                        </div>
+                        <div class="iit-header-actions">
+                            <a href="/iit/encadreur" class="iit-btn iit-btn-ghost">Retour</a>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire d'évaluation -->
+                    <form method="post" t-attf-action="/iit/encadreur/evaluation/#{stagiaire.id}/soumettre">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <!-- Card info stagiaire -->
+                        <div class="card iit-intern-card slideIn">
+                            <div class="iit-intern">
+                                <div class="iit-intern-avatar" t-attf-style="background:#{stagiaire.color}">
+                                    <t t-esc="stagiaire.initiales"/>
+                                </div>
+                                <div class="iit-intern-meta">
+                                    <h2 class="iit-intern-name"><t t-esc="stagiaire.etudiant_id.name"/></h2>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Filière</div>
+                                        <div class="val"><t t-esc="stagiaire.filiere"/> — <t t-esc="stagiaire.niveau"/></div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Entreprise d'accueil</div>
+                                        <div class="val"><t t-esc="encadreur.entreprise_id.nom"/></div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Période</div>
+                                        <div class="val">
+                                            <t t-esc="stagiaire.date_debut_str"/> → <t t-esc="stagiaire.date_fin_str"/>
+                                        </div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Encadreur académique</div>
+                                        <div class="val"><t t-esc="stagiaire.encadreur_academique_id.name if stagiaire.encadreur_academique_id else 'Non affecté'"/></div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Sujet du stage</div>
+                                        <div class="val"><t t-esc="stagiaire.sujet_stage or 'Non renseigné'"/></div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Maître de stage</div>
+                                        <div class="val"><t t-esc="encadreur.name"/> — <t t-esc="encadreur.poste or ''"/></div>
+                                    </div>
+                                    <div class="iit-meta-item">
+                                        <div class="lbl">Lieu</div>
+                                        <div class="val"><t t-esc="encadreur.entreprise_id.ville or encadreur.entreprise_id.adresse or ''"/></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 1 : Compétences techniques -->
+                        <div class="card iit-eval-section slideIn">
+                            <div class="iit-section-title">
+                                <span class="iit-section-bar"/>
+                                Compétences techniques
+                                <span class="iit-section-tag" id="tech-count">0/4 évalués</span>
+                            </div>
+
+                            <t t-foreach="criteres_techniques" t-as="c">
+                                <div class="iit-criterion">
+                                    <div class="iit-crit-left">
+                                        <div class="iit-crit-label"><t t-esc="c.label"/></div>
+                                        <div class="iit-crit-hint"><t t-esc="c.hint"/></div>
+                                    </div>
+                                    <div class="iit-rating">
+                                        <div class="iit-stars" t-att-data-field="c.field_name">
+                                            <t t-foreach="[1,2,3,4,5]" t-as="n">
+                                                <button type="button" class="iit-star"
+                                                        t-att-data-value="n"
+                                                        t-att-data-field="c.field_name"
+                                                        t-att-class="'iit-star filled' if evaluation[c.field_name] and evaluation[c.field_name] >= n else 'iit-star'">
+                                                    <svg width="22" height="22" viewBox="0 0 24 24"
+                                                         t-att-fill="'currentColor' if evaluation[c.field_name] and evaluation[c.field_name] >= n else 'none'"
+                                                         stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                                                        <path d="M12 2.8l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.7l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95L12 2.8z"/>
+                                                    </svg>
+                                                </button>
+                                            </t>
+                                        </div>
+                                        <input type="hidden" t-att-name="c.field_name"
+                                               t-att-value="evaluation[c.field_name] or 0"
+                                               t-att-id="'input_' + c.field_name"/>
+                                        <div class="iit-score-pill" t-att-id="'pill_' + c.field_name">
+                                            <t t-if="evaluation[c.field_name]">
+                                                <t t-esc="evaluation[c.field_name]"/>/5
+                                            </t>
+                                            <t t-else="">—</t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Section 2 : Comportement professionnel -->
+                        <div class="card iit-eval-section slideIn">
+                            <div class="iit-section-title">
+                                <span class="iit-section-bar"/>
+                                Comportement professionnel
+                                <span class="iit-section-tag" id="soft-count">0/4 évalués</span>
+                            </div>
+
+                            <t t-foreach="criteres_comportementaux" t-as="c">
+                                <div class="iit-criterion">
+                                    <div class="iit-crit-left">
+                                        <div class="iit-crit-label"><t t-esc="c.label"/></div>
+                                        <div class="iit-crit-hint"><t t-esc="c.hint"/></div>
+                                    </div>
+                                    <div class="iit-rating">
+                                        <div class="iit-stars" t-att-data-field="c.field_name">
+                                            <t t-foreach="[1,2,3,4,5]" t-as="n">
+                                                <button type="button" class="iit-star"
+                                                        t-att-data-value="n"
+                                                        t-att-data-field="c.field_name"
+                                                        t-att-class="'iit-star filled' if evaluation[c.field_name] and evaluation[c.field_name] >= n else 'iit-star'">
+                                                    <svg width="22" height="22" viewBox="0 0 24 24"
+                                                         t-att-fill="'currentColor' if evaluation[c.field_name] and evaluation[c.field_name] >= n else 'none'"
+                                                         stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                                                        <path d="M12 2.8l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.7l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95L12 2.8z"/>
+                                                    </svg>
+                                                </button>
+                                            </t>
+                                        </div>
+                                        <input type="hidden" t-att-name="c.field_name"
+                                               t-att-value="evaluation[c.field_name] or 0"
+                                               t-att-id="'input_' + c.field_name"/>
+                                        <div class="iit-score-pill" t-att-id="'pill_' + c.field_name">
+                                            <t t-if="evaluation[c.field_name]">
+                                                <t t-esc="evaluation[c.field_name]"/>/5
+                                            </t>
+                                            <t t-else="">—</t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Section 3 : Récapitulatif -->
+                        <div class="card iit-eval-section slideIn">
+                            <div class="iit-section-title">
+                                <span class="iit-section-bar"/>
+                                Récapitulatif et recommandation
+                            </div>
+
+                            <div class="iit-summary-grid">
+                                <!-- Note calculée -->
+                                <div class="iit-score-block">
+                                    <div class="iit-score-big" id="note-display">
+                                        <t t-esc="'%.1f' % evaluation.note_calculee if evaluation.note_calculee else '0.0'"/>
+                                        <span class="iit-score-total"> / 20</span>
+                                    </div>
+                                    <div class="iit-score-label">Note globale calculée</div>
+                                    <div class="iit-gauge">
+                                        <div class="iit-gauge-fill" id="gauge-fill"
+                                             t-attf-style="width:#{(evaluation.note_calculee / 20 * 100) if evaluation.note_calculee else 0}%"/>
+                                    </div>
+                                    <div class="iit-gauge-marks">
+                                        <span>0</span>
+                                        <span style="color:var(--red)">10</span>
+                                        <span style="color:var(--orange)">14</span>
+                                        <span style="color:var(--green)">20</span>
+                                    </div>
+                                </div>
+
+                                <!-- Recommandation + appréciation -->
+                                <div>
+                                    <label class="iit-field-label">Recommandation finale</label>
+                                    <div class="iit-radio-group">
+                                        <label t-att-class="'iit-radio-card iit-reco-fav ' + ('checked' if evaluation.recommandation == 'favorable' else '')">
+                                            <input type="radio" name="recommandation" value="favorable"
+                                                   t-att-checked="'checked' if evaluation.recommandation == 'favorable' else None"
+                                                   style="display:none"/>
+                                            <span class="rdot"/>
+                                            <span class="rname">Favorable</span>
+                                        </label>
+                                        <label t-att-class="'iit-radio-card iit-reco-res ' + ('checked' if evaluation.recommandation == 'reserve' else '')">
+                                            <input type="radio" name="recommandation" value="reserve"
+                                                   t-att-checked="'checked' if evaluation.recommandation == 'reserve' else None"
+                                                   style="display:none"/>
+                                            <span class="rdot"/>
+                                            <span class="rname">Réservé</span>
+                                        </label>
+                                        <label t-att-class="'iit-radio-card iit-reco-def ' + ('checked' if evaluation.recommandation == 'defavorable' else '')">
+                                            <input type="radio" name="recommandation" value="defavorable"
+                                                   t-att-checked="'checked' if evaluation.recommandation == 'defavorable' else None"
+                                                   style="display:none"/>
+                                            <span class="rdot"/>
+                                            <span class="rname">Défavorable</span>
+                                        </label>
+                                    </div>
+
+                                    <label class="iit-field-label" style="margin-top:18px">Appréciation générale</label>
+                                    <textarea name="appreciation" rows="5"
+                                              placeholder="Quelques lignes sur la progression du stagiaire, ses points forts, ses axes d'amélioration et la qualité du livrable…">
+                                        <t t-esc="evaluation.appreciation_texte or ''"/>
+                                    </textarea>
+                                    <div class="iit-char-count">
+                                        <span>Minimum recommandé : 200 caractères</span>
+                                        <span id="char-count">0 car.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barre d'actions -->
+                            <div class="iit-submit-row">
+                                <div class="iit-submit-note" id="submit-note">
+                                    Complétez tous les critères et l'appréciation avant de soumettre.
+                                </div>
+                                <div class="iit-submit-actions">
+                                    <button type="submit" name="action" value="brouillon" class="iit-btn iit-btn-ghost">
+                                        Enregistrer le brouillon
+                                    </button>
+                                    <button type="submit" name="action" value="soumettre" class="iit-btn iit-btn-primary"
+                                            id="btn-soumettre">
+                                        Soumettre l'évaluation
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </main>
+            </div>
+
+            <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+
+            <!-- JS interactivité étoiles -->
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Gestion des étoiles
+                    document.querySelectorAll('.iit-star').forEach(function(star) {
+                        star.addEventListener('click', function() {
+                            var field = this.dataset.field;
+                            var val = parseInt(this.dataset.value);
+                            var input = document.getElementById('input_' + field);
+                            var pill = document.getElementById('pill_' + field);
+                            var currentVal = parseInt(input.value) || 0;
+                            var newVal = (currentVal === val) ? 0 : val;
+
+                            input.value = newVal;
+                            pill.textContent = newVal > 0 ? newVal + '/5' : '—';
+
+                            // Mise à jour visuelle des étoiles
+                            var stars = document.querySelectorAll('.iit-star[data-field="' + field + '"]');
+                            stars.forEach(function(s) {
+                                var sVal = parseInt(s.dataset.value);
+                                var svg = s.querySelector('svg');
+                                if (sVal &lt;= newVal) {
+                                    s.classList.add('filled');
+                                    svg.setAttribute('fill', 'currentColor');
+                                } else {
+                                    s.classList.remove('filled');
+                                    svg.setAttribute('fill', 'none');
+                                }
+                            });
+
+                            updateNote();
+                            updateCounts();
+                        });
+
+                        // Effet hover
+                        star.addEventListener('mouseenter', function() {
+                            var field = this.dataset.field;
+                            var val = parseInt(this.dataset.value);
+                            document.querySelectorAll('.iit-star[data-field="' + field + '"]').forEach(function(s) {
+                                s.classList.toggle('hover', parseInt(s.dataset.value) &lt;= val);
+                            });
+                        });
+                        star.addEventListener('mouseleave', function() {
+                            var field = this.dataset.field;
+                            document.querySelectorAll('.iit-star[data-field="' + field + '"]').forEach(function(s) {
+                                s.classList.remove('hover');
+                            });
+                        });
+                    });
+
+                    // Calcul note /20
+                    function updateNote() {
+                        var fields = ['note_outils', 'note_qualite', 'note_autonomie', 'note_resolution',
+                                      'note_ponctualite', 'note_delais', 'note_integration', 'note_communication'];
+                        var sum = 0; var count = 0;
+                        fields.forEach(function(f) {
+                            var inp = document.getElementById('input_' + f);
+                            if (inp) {
+                                var v = parseInt(inp.value) || 0;
+                                sum += v; count++;
+                            }
+                        });
+                        var avg5 = count > 0 ? sum / count : 0;
+                        var note20 = (avg5 * 4).toFixed(1);
+                        var el = document.getElementById('note-display');
+                        if (el) el.childNodes[0].textContent = note20;
+                        var fill = document.getElementById('gauge-fill');
+                        if (fill) fill.style.width = Math.min(100, (note20 / 20) * 100) + '%';
+                    }
+
+                    // Compteurs sections
+                    function updateCounts() {
+                        var techFields = ['note_outils', 'note_qualite', 'note_autonomie', 'note_resolution'];
+                        var softFields = ['note_ponctualite', 'note_delais', 'note_integration', 'note_communication'];
+                        var techFilled = techFields.filter(function(f) {
+                            var i = document.getElementById('input_' + f);
+                            return i &amp;&amp; parseInt(i.value) > 0;
+                        }).length;
+                        var softFilled = softFields.filter(function(f) {
+                            var i = document.getElementById('input_' + f);
+                            return i &amp;&amp; parseInt(i.value) > 0;
+                        }).length;
+                        var tc = document.getElementById('tech-count');
+                        var sc = document.getElementById('soft-count');
+                        if (tc) tc.textContent = techFilled + '/4 évalués';
+                        if (sc) sc.textContent = softFilled + '/4 évalués';
+                    }
+
+                    // Compteur appréciation
+                    var textarea = document.querySelector('textarea[name="appreciation"]');
+                    var charCount = document.getElementById('char-count');
+                    if (textarea &amp;&amp; charCount) {
+                        charCount.textContent = textarea.value.length + ' car.';
+                        textarea.addEventListener('input', function() {
+                            charCount.textContent = this.value.length + ' car.';
+                            charCount.style.color = this.value.length >= 200 ? 'var(--green)' : 'var(--muted)';
+                        });
+                    }
+
+                    // Sélection recommandation
+                    document.querySelectorAll('.iit-radio-card input[type="radio"]').forEach(function(radio) {
+                        radio.addEventListener('change', function() {
+                            document.querySelectorAll('.iit-radio-card').forEach(function(c) { c.classList.remove('checked'); });
+                            this.closest('.iit-radio-card').classList.add('checked');
+                        });
+                    });
+
+                    updateNote();
+                    updateCounts();
+                });
+            </script>
+        </t>
+    </template>
+</odoo>

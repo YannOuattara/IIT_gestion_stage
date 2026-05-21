@@ -1,0 +1,159 @@
+/* ============================================================
+   portal_encadreur_evaluation.css
+   IIT Stages — Fiche d'évaluation Encadreur Entreprise
+   ============================================================ */
+
+:root {
+    --primary: #714B67; --primary-dark: #5e3d57; --primary-light: #f3edf1;
+    --orange: #f0a843; --orange-dark: #c07a1a; --orange-light: #fff4e5;
+    --green: #2e7d5e; --green-light: #e8f7ef;
+    --blue: #1a56c4; --blue-light: #e8f0fe;
+    --red: #dc2626; --red-light: #fee2e2;
+    --bg: #f4f2f6; --card: #ffffff;
+    --border: #e8e2ec; --border-soft: #ede8f1;
+    --ink: #1a1625; --ink-2: #3d3444; --muted: #9b8fa4;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #d4c8d0; border-radius: 8px; }
+* { scrollbar-width: thin; scrollbar-color: #d4c8d0 transparent; }
+
+@keyframes fadeIn  { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+.fadeIn  { animation: fadeIn  .4s ease both; }
+.slideIn { animation: slideIn .35s ease both; }
+
+/* ---- Topnav / Sidebar identiques dashboard ---- */
+.iit-topnav { height: 56px; background: var(--primary); color: #fff; display: flex; align-items: center; position: sticky; top: 0; z-index: 30; }
+.iit-logo-block { width: 64px; height: 56px; display: grid; place-items: center; background: rgba(0,0,0,.18); flex-shrink: 0; }
+.iit-logo-mark { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; }
+.iit-brand-title { color: #fff; font-weight: 700; font-size: 15px; padding: 0 18px; height: 56px; display: flex; align-items: center; border-right: 1px solid rgba(255,255,255,.15); }
+.iit-nav-links { flex: 1; display: flex; justify-content: center; gap: 4px; }
+.iit-nav-links a { color: rgba(255,255,255,.78); text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 7px; transition: .15s; }
+.iit-nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.iit-nav-links a.active { color: #fff; background: rgba(255,255,255,.15); font-weight: 600; }
+.iit-nav-right { display: flex; align-items: center; gap: 10px; padding-right: 18px; }
+.iit-bell { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.06); position: relative; }
+.iit-notif-count { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; background: var(--orange); color: #fff; border-radius: 10px; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--primary); }
+.iit-corp-tile { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; border-radius: 8px; background: rgba(255,255,255,.08); cursor: pointer; position: relative; }
+.iit-corp-tile:hover { background: rgba(255,255,255,.14); }
+.iit-corp-init { width: 32px; height: 32px; border-radius: 8px; background: #fff; color: var(--primary); font-weight: 800; font-size: 11.5px; display: grid; place-items: center; }
+.iit-corp-meta .n { font-size: 12.5px; font-weight: 600; }
+.iit-corp-meta .s { font-size: 11px; color: rgba(255,255,255,.7); margin-top: 1px; }
+.iit-user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: #fff; border-radius: 10px; width: 190px; box-shadow: 0 4px 24px rgba(0,0,0,.14); border: 1px solid #ede8f1; overflow: hidden; z-index: 200; }
+.iit-corp-tile.is-open .iit-user-dropdown { display: block; }
+.iit-user-dropdown__item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 13px; color: #2a1f2e; font-weight: 500; text-decoration: none; transition: background .15s; }
+.iit-user-dropdown__item:hover { background: #faf8fb; }
+.iit-user-dropdown__item--danger { color: #e05c5c; }
+.iit-user-dropdown__item--danger svg { stroke: #e05c5c; }
+
+.iit-body { display: flex; min-height: calc(100vh - 56px); }
+.iit-sidebar { width: 64px; background: #fff; border-right: 1px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; padding: 14px 0; gap: 6px; flex-shrink: 0; }
+.iit-side-btn { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); text-decoration: none; transition: .15s; position: relative; }
+.iit-side-btn:hover { background: #f8f5fa; color: var(--ink-2); }
+.iit-side-btn.active { background: rgba(113,75,103,.12); color: var(--primary); }
+.iit-side-badge { position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; background: var(--orange); color: #fff; border-radius: 10px; font-size: 10px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
+
+.iit-main { flex: 1; overflow: auto; padding: 28px 32px 96px; display: flex; flex-direction: column; gap: 18px; }
+
+/* ---- Alertes ---- */
+.iit-alert { padding: 12px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 500; }
+.iit-alert-success { background: var(--green-light); color: var(--green); }
+.iit-alert-error   { background: var(--red-light);   color: var(--red); }
+
+/* ---- En-tête page ---- */
+.iit-eval-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.iit-back-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; cursor: pointer; color: var(--primary); font-weight: 600; font-size: 13px; padding: 6px 10px; border-radius: 7px; margin-left: -10px; text-decoration: none; transition: .15s; font-family: inherit; }
+.iit-back-btn:hover { background: var(--primary-light); }
+.iit-page-title { font-size: 20px; font-weight: 700; margin: 6px 0 0; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--ink); }
+.iit-title-sep { color: var(--muted); font-weight: 400; }
+.iit-page-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.iit-header-actions { display: flex; gap: 10px; }
+
+.iit-badge { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; }
+.iit-badge-green  { background: var(--green-light);  color: var(--green);       border: 1px solid #cfe6da; }
+.iit-badge-orange { background: var(--orange-light); color: var(--orange-dark); }
+.iit-badge-blue   { background: var(--blue-light);   color: var(--blue); }
+.iit-badge .dot   { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ---- Card ---- */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+
+/* ---- Info stagiaire ---- */
+.iit-intern-card { padding: 22px; }
+.iit-intern { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+.iit-intern-avatar { width: 72px; height: 72px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 24px; display: grid; place-items: center; flex-shrink: 0; }
+.iit-intern-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 28px; }
+.iit-intern-name { grid-column: 1 / -1; font-size: 18px; font-weight: 700; margin: 0 0 -2px; color: var(--ink); }
+.iit-meta-item .lbl { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+.iit-meta-item .val { font-size: 13.5px; color: var(--ink); font-weight: 500; }
+
+/* ---- Section évaluation ---- */
+.iit-eval-section { padding: 22px; }
+.iit-section-title { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 18px; }
+.iit-section-bar { width: 4px; height: 16px; border-radius: 3px; background: var(--primary); flex-shrink: 0; }
+.iit-section-tag { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }
+
+/* ---- Critère ---- */
+.iit-criterion { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--border); }
+.iit-criterion:last-of-type { border-bottom: 0; padding-bottom: 6px; }
+.iit-crit-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+.iit-crit-hint  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.iit-rating { display: flex; align-items: center; gap: 12px; }
+.iit-stars  { display: flex; gap: 2px; }
+.iit-star { background: none; border: 0; cursor: pointer; padding: 4px; color: #e3d7dd; transition: .12s transform; line-height: 0; }
+.iit-star:hover, .iit-star.hover { transform: scale(1.12); }
+.iit-star.filled { color: var(--orange); }
+.iit-score-pill { min-width: 46px; text-align: center; background: #faf6f9; border: 1px solid var(--border); color: var(--muted); font-weight: 500; font-size: 13px; padding: 5px 10px; border-radius: 20px; }
+.iit-score-pill:not(:empty) { color: var(--ink); font-weight: 700; }
+
+/* ---- Récapitulatif ---- */
+.iit-summary-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; margin-bottom: 22px; }
+.iit-score-block { text-align: center; padding: 6px 4px 4px; }
+.iit-score-big { font-size: 54px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1; }
+.iit-score-total { font-size: 22px; color: var(--muted); font-weight: 600; }
+.iit-score-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-top: 8px; }
+.iit-gauge { height: 10px; background: #f1ebef; border-radius: 20px; margin-top: 18px; overflow: hidden; border: 1px solid var(--border); }
+.iit-gauge-fill { height: 100%; border-radius: 20px; background: var(--primary); transition: width .4s ease; }
+.iit-gauge-marks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+.iit-field-label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; display: block; }
+
+/* ---- Radio recommandation ---- */
+.iit-radio-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.iit-radio-card { border: 1.5px solid var(--border); border-radius: 9px; padding: 12px; cursor: pointer; transition: .15s; display: flex; align-items: center; gap: 10px; background: #fff; }
+.iit-radio-card:hover { border-color: #c8b8c2; }
+.rdot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #c8b8c2; position: relative; flex-shrink: 0; }
+.iit-radio-card.checked .rdot::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; background: currentColor; }
+.rname { font-size: 13px; font-weight: 600; }
+.iit-reco-fav.checked { border-color: var(--green);  color: var(--green);       background: #f1f8f4; }
+.iit-reco-res.checked { border-color: var(--orange); color: var(--orange-dark); background: #fdf6ec; }
+.iit-reco-def.checked { border-color: var(--red);    color: var(--red);         background: #fdf0f0; }
+
+/* ---- Textarea ---- */
+textarea, input[type="text"] { width: 100%; font-family: inherit; font-size: 13.5px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; resize: vertical; color: var(--ink); background: #fff; transition: .15s; }
+textarea:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(113,75,103,.12); }
+.iit-char-count { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+/* ---- Barre submit ---- */
+.iit-submit-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.iit-submit-note { font-size: 12.5px; color: var(--muted); }
+.iit-submit-actions { display: flex; gap: 10px; }
+.iit-btn { border: 0; cursor: pointer; font-family: inherit; padding: 10px 18px; border-radius: 9px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; transition: .15s; }
+.iit-btn-ghost { background: #fff; color: var(--ink-2); border: 1px solid var(--border); }
+.iit-btn-ghost:hover { background: #faf8fb; }
+.iit-btn-primary { background: var(--primary); color: #fff; }
+.iit-btn-primary:hover { background: var(--primary-dark); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) { .iit-summary-grid { grid-template-columns: 1fr; } }
+@media (max-width: 880px) {
+    .iit-nav-links { display: none; }
+    .iit-brand-title { display: none; }
+    .iit-corp-meta { display: none; }
+    .iit-main { padding: 20px 20px 96px; }
+    .iit-intern-meta { grid-template-columns: repeat(2, 1fr); }
+    .iit-radio-group { grid-template-columns: 1fr; }
+    .iit-criterion { grid-template-columns: 1fr; }
+}

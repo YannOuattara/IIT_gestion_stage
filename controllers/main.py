@@ -50,6 +50,13 @@ class IitPortalController(Home):
             if admin_iit:
                 return request.redirect('/iit/admin')
 
+            # Encadreur entreprise
+            encadreur = env['iit.encadreur.entreprise'].sudo().search(
+                [('user_id', '=', uid)], limit=1
+            )
+            if encadreur:
+                return request.redirect('/iit/encadreur')
+
         return response
 
     # ═══════════════════════════════════════════════════════════
@@ -1163,6 +1170,250 @@ class IitPortalController(Home):
             cand.write({'statut': 'refusee', 'date_reponse': date.today()})
 
         return request.redirect('/iit/entreprise/candidatures')
+
+    # ═══════════════════════════════════════════════════════════
+    #  ESPACE ENCADREUR ENTREPRISE
+    # ═══════════════════════════════════════════════════════════
+
+    def _get_encadreur_entreprise(self):
+        """Retourne le profil iit.encadreur.entreprise de l'utilisateur connecté."""
+        return request.env['iit.encadreur.entreprise'].sudo().search(
+            [('user_id', '=', request.env.user.id)], limit=1
+        )
+
+    def _build_stagiaire_ctx(self, stage):
+        """Construit un objet wrapper pour un stage dans le portail encadreur entreprise."""
+        class StagiaireCtx:
+            pass
+
+        s = StagiaireCtx()
+        s.id = stage.id
+        s.etudiant_id = stage.etudiant_id
+        s.filiere = stage.filiere_id.nom if stage.filiere_id else ''
+        s.niveau = (stage.etudiant_id.niveau or '').upper() if stage.etudiant_id else ''
+        s.date_debut_str = self._format_date(stage.date_debut)
+        s.date_fin_str = self._format_date(stage.date_fin)
+        s.date_limite_str = self._format_date(stage.date_fin)
+        s.sujet_stage = stage.sujet or ''
+        s.encadreur_academique_id = stage.encadreur_academique_id
+
+        nom = stage.etudiant_id.name or '' if stage.etudiant_id else ''
+        parts = nom.split()
+        s.initiales = (parts[0][:1] + parts[1][:1]).upper() if len(parts) >= 2 else (nom[:2].upper() or 'ET')
+        s.color = self._AVATAR_COLORS[stage.id % len(self._AVATAR_COLORS)]
+
+        s.statut_presence = 'valide' if stage.statut in ('termine', 'valide') else 'attente'
+
+        eval_pro = request.env['iit.evaluation'].sudo().search([
+            ('stage_id', '=', stage.id),
+            ('type_evaluation', '=', 'professionnelle'),
+        ], limit=1)
+        if eval_pro and eval_pro.statut == 'soumise':
+            s.statut_eval = 'soumise'
+        elif eval_pro:
+            s.statut_eval = 'a_completer'
+        else:
+            s.statut_eval = 'non_demarre'
+
+        return s
+
+    @http.route('/iit/encadreur', type='http', auth='user')
+    def encadreur_dashboard(self, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+
+        annee = self._get_annee_active()
+        annee_academique = annee.libelle if annee else ''
+
+        stages = request.env['iit.stage'].sudo().search([
+            ('encadreur_entreprise_id', '=', encadreur.id),
+            ('statut', 'in', ('planifie', 'en_cours')),
+        ])
+        stagiaires = [self._build_stagiaire_ctx(s) for s in stages]
+        nb_stagiaires = len(stagiaires)
+        nb_evals_a_completer = sum(
+            1 for s in stagiaires if s.statut_eval in ('a_completer', 'non_demarre')
+        )
+        evals_en_attente = [s for s in stagiaires if s.statut_eval in ('a_completer', 'non_demarre')]
+
+        activites = []
+        for stage in stages[:6]:
+            class Act:
+                pass
+            a = Act()
+            a.bg = '#EEF2FF'
+            a.fg = '#4F46E5'
+            a.icon_svg = (
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" '
+                'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
+                'stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/>'
+                '<path d="M2 20a7 7 0 0 1 14 0"/></svg>'
+            )
+            nom_etudiant = stage.etudiant_id.name if stage.etudiant_id else 'Un stagiaire'
+            a.texte_html = (
+                f'<strong>{nom_etudiant}</strong> — stage démarré '
+                f'chez <em>{encadreur.entreprise_id.nom or ""}</em>'
+            )
+            a.date_relative = self._date_relative(stage.date_debut)
+            activites.append(a)
+
+        return request.render('iit_gestion_stages.portal_encadreur_dashboard', {
+            'encadreur':            encadreur,
+            'annee_academique':     annee_academique,
+            'nb_stagiaires':        nb_stagiaires,
+            'nb_evals_a_completer': nb_evals_a_completer,
+            'nb_presences_mois':    nb_stagiaires,
+            'nb_jours_ouvres':      22,
+            'nb_messages_non_lus':  0,
+            'nb_msgs_academique':   0,
+            'stagiaires':           stagiaires,
+            'activites':            activites,
+            'evals_en_attente':     evals_en_attente,
+        })
+
+    @http.route('/iit/encadreur/stagiaire/<int:stage_id>/valider-presence',
+                type='http', auth='user', methods=['POST'])
+    def encadreur_valider_presence(self, stage_id, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+        stage = request.env['iit.stage'].sudo().browse(stage_id)
+        if stage.exists() and stage.encadreur_entreprise_id.id == encadreur.id:
+            if stage.statut == 'planifie':
+                stage.write({'statut': 'en_cours'})
+        return request.redirect('/iit/encadreur')
+
+    @http.route('/iit/encadreur/evaluation/<int:stage_id>', type='http', auth='user')
+    def encadreur_evaluation(self, stage_id, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+        stage = request.env['iit.stage'].sudo().browse(stage_id)
+        if not stage.exists() or stage.encadreur_entreprise_id.id != encadreur.id:
+            return request.redirect('/iit/encadreur')
+
+        evaluation = request.env['iit.evaluation'].sudo().search([
+            ('stage_id', '=', stage.id),
+            ('type_evaluation', '=', 'professionnelle'),
+        ], limit=1)
+        if not evaluation:
+            evaluation = request.env['iit.evaluation'].sudo().create({
+                'stage_id': stage.id,
+                'type_evaluation': 'professionnelle',
+                'evaluateur_encadreur_id': encadreur.id,
+                'statut': 'brouillon',
+            })
+
+        stagiaire = self._build_stagiaire_ctx(stage)
+
+        class Crit:
+            def __init__(self, label, hint, field_name):
+                self.label = label
+                self.hint = hint
+                self.field_name = field_name
+
+        criteres_techniques = [
+            Crit('Maîtrise des outils', 'Logiciels, environnements et technologies utilisés', 'note_outils'),
+            Crit('Qualité du travail', 'Précision, soin et rigueur des livrables produits', 'note_qualite'),
+            Crit('Autonomie', 'Capacité à travailler sans supervision constante', 'note_autonomie'),
+            Crit('Résolution de problèmes', 'Analyse et traitement des difficultés rencontrées', 'note_resolution'),
+        ]
+        criteres_comportementaux = [
+            Crit('Ponctualité / Assiduité', 'Respect des horaires et présence régulière', 'note_ponctualite'),
+            Crit('Respect des délais', 'Livraison dans les temps impartis', 'note_delais'),
+            Crit('Intégration dans l\'équipe', 'Adaptation à la culture et aux collègues', 'note_integration'),
+            Crit('Communication', 'Clarté à l\'oral et à l\'écrit, écoute active', 'note_communication'),
+        ]
+
+        return request.render('iit_gestion_stages.portal_encadreur_evaluation', {
+            'encadreur':               encadreur,
+            'stagiaire':               stagiaire,
+            'evaluation':              evaluation,
+            'criteres_techniques':     criteres_techniques,
+            'criteres_comportementaux': criteres_comportementaux,
+            'success':                 kw.get('success'),
+            'error':                   kw.get('error'),
+        })
+
+    @http.route('/iit/encadreur/parametres', type='http', auth='user', methods=['GET', 'POST'])
+    def encadreur_parametres(self, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+
+        error = None
+        success = False
+
+        if request.httprequest.method == 'POST':
+            nom = kw.get('nom', '').strip()
+            prenom = kw.get('prenom', '').strip()
+            poste = kw.get('poste', '').strip()
+            email = kw.get('email', '').strip()
+            password = kw.get('password', '').strip()
+            password_confirm = kw.get('password_confirm', '').strip()
+
+            if not nom or not prenom or not poste:
+                error = 'Le nom, le prénom et le poste sont obligatoires.'
+            elif password and password != password_confirm:
+                error = 'Les mots de passe ne correspondent pas.'
+            else:
+                vals = {
+                    'nom':       nom,
+                    'prenom':    prenom,
+                    'poste':     poste,
+                    'telephone': kw.get('telephone', '').strip(),
+                }
+                if email:
+                    vals['email'] = email
+                if password:
+                    vals['password'] = password
+                encadreur.sudo().write(vals)
+                success = True
+
+        return request.render('iit_gestion_stages.portal_encadreur_parametres', {
+            'encadreur': encadreur,
+            'success':   success,
+            'error':     error,
+        })
+
+    @http.route('/iit/encadreur/evaluation/<int:stage_id>/soumettre',
+                type='http', auth='user', methods=['POST'])
+    def encadreur_evaluation_soumettre(self, stage_id, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+        stage = request.env['iit.stage'].sudo().browse(stage_id)
+        if not stage.exists() or stage.encadreur_entreprise_id.id != encadreur.id:
+            return request.redirect('/iit/encadreur')
+
+        evaluation = request.env['iit.evaluation'].sudo().search([
+            ('stage_id', '=', stage.id),
+            ('type_evaluation', '=', 'professionnelle'),
+        ], limit=1)
+        if not evaluation:
+            return request.redirect(f'/iit/encadreur/evaluation/{stage_id}')
+
+        action = kw.get('action', 'brouillon')
+        try:
+            vals = {
+                'note_outils':       int(kw.get('note_outils') or 0),
+                'note_qualite':      int(kw.get('note_qualite') or 0),
+                'note_autonomie':    int(kw.get('note_autonomie') or 0),
+                'note_resolution':   int(kw.get('note_resolution') or 0),
+                'note_ponctualite':  int(kw.get('note_ponctualite') or 0),
+                'note_delais':       int(kw.get('note_delais') or 0),
+                'note_integration':  int(kw.get('note_integration') or 0),
+                'note_communication': int(kw.get('note_communication') or 0),
+                'recommandation':    kw.get('recommandation') or False,
+                'appreciation_texte': (kw.get('appreciation') or '').strip(),
+                'statut':            'soumise' if action == 'soumettre' else 'brouillon',
+            }
+            evaluation.sudo().write(vals)
+        except Exception:
+            pass
+
+        return request.redirect('/iit/encadreur')
 
     # ─── Paramètres enseignant ─────────────────────────────────
 

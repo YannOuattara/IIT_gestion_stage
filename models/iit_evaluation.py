@@ -63,6 +63,31 @@ class IitEvaluation(models.Model):
         string='Commentaires'
     )
 
+    # ==================== NOTES PORTAIL (encadreur entreprise) ====================
+    note_outils = fields.Integer(string='Maîtrise des outils', default=0)
+    note_qualite = fields.Integer(string='Qualité du travail', default=0)
+    note_autonomie = fields.Integer(string='Autonomie', default=0)
+    note_resolution = fields.Integer(string='Résolution de problèmes', default=0)
+    note_ponctualite = fields.Integer(string='Ponctualité / Assiduité', default=0)
+    note_delais = fields.Integer(string='Respect des délais', default=0)
+    note_integration = fields.Integer(string='Intégration dans l\'équipe', default=0)
+    note_communication = fields.Integer(string='Communication', default=0)
+    note_calculee = fields.Float(
+        string='Note calculée /20',
+        compute='_compute_note_calculee',
+        store=True
+    )
+    statut = fields.Selection([
+        ('brouillon', 'Brouillon'),
+        ('soumise', 'Soumise'),
+    ], string='Statut portail', default='brouillon', tracking=True)
+    recommandation = fields.Selection([
+        ('favorable', 'Favorable'),
+        ('reserve', 'Réservé'),
+        ('defavorable', 'Défavorable'),
+    ], string='Recommandation', tracking=True)
+    appreciation_texte = fields.Text(string='Appréciation générale')
+
     # ==================== RELATIONS ====================
     stage_id = fields.Many2one(
         'iit.stage',
@@ -83,6 +108,18 @@ class IitEvaluation(models.Model):
     )
 
     # ==================== MÉTHODES CALCULÉES ====================
+    @api.depends('note_outils', 'note_qualite', 'note_autonomie', 'note_resolution',
+                 'note_ponctualite', 'note_delais', 'note_integration', 'note_communication')
+    def _compute_note_calculee(self):
+        fields_portail = [
+            'note_outils', 'note_qualite', 'note_autonomie', 'note_resolution',
+            'note_ponctualite', 'note_delais', 'note_integration', 'note_communication',
+        ]
+        for rec in self:
+            notes = [getattr(rec, f) for f in fields_portail if getattr(rec, f)]
+            avg5 = sum(notes) / len(notes) if notes else 0
+            rec.note_calculee = round(avg5 * 4, 1)
+
     @api.depends('note_travail', 'note_comportement', 'note_competences')
     def _compute_note_globale(self):
         for rec in self:
