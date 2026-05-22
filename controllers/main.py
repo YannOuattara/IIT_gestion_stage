@@ -166,6 +166,14 @@ class IitPortalController(Home):
                 [('stage_id', '=', stage.id)], limit=1
             )
 
+        evaluation = None
+        if stage:
+            evaluation = request.env['iit.evaluation'].sudo().search([
+                ('stage_id', '=', stage.id),
+                ('type_evaluation', '=', 'professionnelle'),
+                ('statut', '=', 'soumise'),
+            ], limit=1)
+
         # Offres récentes (3 max)
         offres = request.env['iit.offre.stage'].sudo().search(
             [('statut', '=', 'ouverte')],
@@ -186,6 +194,7 @@ class IitPortalController(Home):
             'rapport_intermediaire': rapport_intermediaire,
             'rapport_final':        rapport_final,
             'soutenance':           soutenance,
+            'evaluation':           evaluation,
             'offres':               offres,
             'notifications':        notifications,
         })
@@ -233,6 +242,25 @@ class IitPortalController(Home):
             'error':    error,
         })
 
+    # ─── Mes candidatures ──────────────────────────────────────
+
+    @http.route('/iit/etudiant/candidatures', type='http', auth='user')
+    def etudiant_candidatures(self, **kw):
+        """Liste des candidatures de l'étudiant connecté."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        candidatures = request.env['iit.candidature'].sudo().search(
+            [('etudiant_id', '=', etudiant.id)],
+            order='date_candidature desc'
+        )
+
+        return request.render('iit_gestion_stages.portal_etudiant_candidatures', {
+            'etudiant':      etudiant,
+            'candidatures':  candidatures,
+        })
+
     # ─── Offres de stage ───────────────────────────────────────
 
     @http.route('/iit/offres', type='http', auth='public')
@@ -274,13 +302,22 @@ class IitPortalController(Home):
             step=per_page,
         )
 
+        etudiant = self._get_etudiant()
+        a_stage_actif = False
+        if etudiant:
+            a_stage_actif = bool(request.env['iit.stage'].sudo().search([
+                ('etudiant_id', '=', etudiant.id),
+                ('statut', 'in', ['planifie', 'en_cours']),
+            ], limit=1))
         return request.render('iit_gestion_stages.portal_offres', {
-            'offres':  offres,
-            'pager':   pager,
-            'search':  search,
-            'domaine': domaine,
-            'duree':   duree,
-            'statut':  statut,
+            'offres':        offres,
+            'pager':         pager,
+            'search':        search,
+            'domaine':       domaine,
+            'duree':         duree,
+            'statut':        statut,
+            'etudiant':      etudiant,
+            'a_stage_actif': a_stage_actif,
         })
 
     @http.route('/iit/offres/<int:offre_id>/postuler',
@@ -291,33 +328,51 @@ class IitPortalController(Home):
         if not offre.exists() or offre.statut != 'ouverte':
             return request.redirect('/iit/offres')
 
-        if request.httprequest.method == 'POST':
-            etudiant = self._get_etudiant()
-            if not etudiant:
-                return request.redirect('/web/login')
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
 
-            # Vérifier candidature existante
+        # Bloquer si stage actif (planifié ou en cours)
+        stage_actif = request.env['iit.stage'].sudo().search([
+            ('etudiant_id', '=', etudiant.id),
+            ('statut', 'in', ['planifie', 'en_cours']),
+        ], limit=1)
+        if stage_actif:
+            return request.render('iit_gestion_stages.portal_offres_postuler', {
+                'offre':    offre,
+                'etudiant': etudiant,
+                'error':    "Vous avez un stage en cours. Vous ne pouvez postuler à de nouvelles offres qu'après la fin de votre période de stage.",
+            })
+
+        if request.httprequest.method == 'POST':
+            # Vérifier candidature existante sur cette offre
             existing = request.env['iit.candidature'].sudo().search([
                 ('etudiant_id', '=', etudiant.id),
                 ('offre_id', '=', offre_id),
             ], limit=1)
             if existing:
                 return request.render('iit_gestion_stages.portal_offres_postuler', {
-                    'offre': offre,
-                    'error': 'Vous avez déjà postulé à cette offre.',
+                    'offre':    offre,
+                    'etudiant': etudiant,
+                    'error':    'Vous avez déjà postulé à cette offre.',
                 })
 
             # Création candidature
             vals = {
-                'etudiant_id':       etudiant.id,
-                'offre_id':          offre_id,
-                'lettre_motivation': kw.get('lettre_motivation', ''),
+                'etudiant_id': etudiant.id,
+                'offre_id':    offre_id,
             }
+
+            import base64
+            # Upload lettre de motivation
+            lettre_file = request.httprequest.files.get('lettre_motivation_fichier')
+            if lettre_file and lettre_file.filename:
+                vals['lettre_motivation_fichier'] = base64.b64encode(lettre_file.read())
+                vals['lettre_motivation_nom']     = lettre_file.filename
 
             # Upload CV
             cv_file = request.httprequest.files.get('cv')
             if cv_file and cv_file.filename:
-                import base64
                 vals['cv']     = base64.b64encode(cv_file.read())
                 vals['cv_nom'] = cv_file.filename
 
@@ -325,7 +380,8 @@ class IitPortalController(Home):
             return request.redirect('/iit/etudiant')
 
         return request.render('iit_gestion_stages.portal_offres_postuler', {
-            'offre': offre,
+            'offre':    offre,
+            'etudiant': etudiant,
         })
 
     # ─── Mon dossier de stage ──────────────────────────────────
@@ -343,7 +399,7 @@ class IitPortalController(Home):
         rapport_final        = None
         soutenance           = None
         dossier              = None
-        documents            = []
+        documents            = request.env['iit.document']
 
         if stage:
             demande = request.env['iit.demande.stage'].sudo().search(
@@ -433,6 +489,81 @@ class IitPortalController(Home):
             ('Content-Length',      len(content)),
         ])
 
+    # ─── Téléchargement lettre / CV candidature ────────────────
+
+    @http.route('/iit/candidature/<int:cand_id>/lettre/download',
+                type='http', auth='user')
+    def candidature_lettre_download(self, cand_id, **kw):
+        cand = request.env['iit.candidature'].sudo().browse(cand_id)
+        if not cand.exists() or not cand.lettre_motivation_fichier:
+            return request.redirect('/iit/entreprise/candidatures')
+        import base64
+        content  = base64.b64decode(cand.lettre_motivation_fichier)
+        filename = cand.lettre_motivation_nom or 'lettre_motivation.pdf'
+        return request.make_response(content, headers=[
+            ('Content-Type',        'application/octet-stream'),
+            ('Content-Disposition', f'attachment; filename="{filename}"'),
+            ('Content-Length',      len(content)),
+        ])
+
+    @http.route('/iit/candidature/<int:cand_id>/cv/download',
+                type='http', auth='user')
+    def candidature_cv_download(self, cand_id, **kw):
+        cand = request.env['iit.candidature'].sudo().browse(cand_id)
+        if not cand.exists() or not cand.cv:
+            return request.redirect('/iit/entreprise/candidatures')
+        import base64
+        content  = base64.b64decode(cand.cv)
+        filename = cand.cv_nom or 'cv.pdf'
+        return request.make_response(content, headers=[
+            ('Content-Type',        'application/octet-stream'),
+            ('Content-Disposition', f'attachment; filename="{filename}"'),
+            ('Content-Length',      len(content)),
+        ])
+
+    # ─── Upload document dossier ───────────────────────────────
+
+    @http.route('/iit/dossier/document/uploader',
+                type='http', auth='user', methods=['POST'])
+    def dossier_document_uploader(self, **kw):
+        """Upload d'un document dans le dossier de stage de l'étudiant."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        stage = self._get_stage_actif(etudiant)
+        if not stage:
+            return request.redirect('/iit/dossier?error=pas_de_stage')
+
+        # Récupérer ou créer le dossier
+        dossier = request.env['iit.dossier.stage'].sudo().search(
+            [('stage_id', '=', stage.id)], limit=1
+        )
+        if not dossier:
+            dossier = request.env['iit.dossier.stage'].sudo().create({
+                'stage_id': stage.id,
+            })
+
+        fichier    = request.httprequest.files.get('fichier')
+        type_doc   = kw.get('type_document', 'autre')
+        nom_doc    = kw.get('nom', '')
+
+        if fichier and fichier.filename:
+            import base64
+            data = fichier.read()
+            taille_ko = len(data) // 1024
+
+            request.env['iit.document'].sudo().create({
+                'nom':           nom_doc or fichier.filename,
+                'type_document': type_doc,
+                'dossier_id':    dossier.id,
+                'fichier':       base64.b64encode(data),
+                'fichier_nom':   fichier.filename,
+                'taille':        taille_ko,
+            })
+
+        return request.redirect('/iit/dossier?success=document_depose')
+
     # ─── Dépôt du rapport de stage ─────────────────────────────
 
     @http.route('/iit/rapport/deposer',
@@ -461,6 +592,7 @@ class IitPortalController(Home):
                     'iit_gestion_stages.portal_depot_rapport', {
                         'stage':          stage,
                         'jours_restants': jours_restants,
+                        'etudiant':       etudiant,
                         'error': 'Le titre et le résumé sont obligatoires.',
                         'values': kw,
                         'success': False,
@@ -472,6 +604,7 @@ class IitPortalController(Home):
                     'iit_gestion_stages.portal_depot_rapport', {
                         'stage':          stage,
                         'jours_restants': jours_restants,
+                        'etudiant':       etudiant,
                         'error': "Aucun stage actif trouvé pour votre compte.",
                         'values': kw,
                         'success': False,
@@ -496,6 +629,7 @@ class IitPortalController(Home):
                         'iit_gestion_stages.portal_depot_rapport', {
                             'stage':          stage,
                             'jours_restants': jours_restants,
+                            'etudiant':       etudiant,
                             'error': 'Le fichier dépasse la taille maximale autorisée (10 Mo).',
                             'values': kw,
                             'success': False,
@@ -508,6 +642,7 @@ class IitPortalController(Home):
                     'iit_gestion_stages.portal_depot_rapport', {
                         'stage':          stage,
                         'jours_restants': jours_restants,
+                        'etudiant':       etudiant,
                         'error': 'Veuillez joindre le fichier de votre rapport.',
                         'values': kw,
                         'success': False,
@@ -530,6 +665,7 @@ class IitPortalController(Home):
                 'iit_gestion_stages.portal_depot_rapport', {
                     'stage':          stage,
                     'jours_restants': jours_restants,
+                    'etudiant':       etudiant,
                     'success':        True,
                     'values':         {},
                 }
@@ -538,6 +674,7 @@ class IitPortalController(Home):
         return request.render('iit_gestion_stages.portal_depot_rapport', {
             'stage':          stage,
             'jours_restants': jours_restants,
+            'etudiant':       etudiant,
             'success':        False,
             'error':          None,
             'values':         {},
@@ -654,6 +791,76 @@ class IitPortalController(Home):
             'niveau':           niveau,
             'statut':           statut,
         })
+
+    @http.route('/iit/enseignant/etudiants/<int:etudiant_id>', type='http', auth='user')
+    def enseignant_etudiant_detail(self, etudiant_id, **kw):
+        """Dossier complet d'un étudiant (lecture seule) pour l'enseignant."""
+        enseignant = self._get_enseignant()
+        if not enseignant:
+            return request.redirect('/web/login')
+
+        # Vérifier que cet étudiant est bien suivi par cet enseignant
+        etudiants = self._get_etudiants_enseignant(enseignant)
+        etudiant = etudiants.filtered(lambda e: e.id == etudiant_id)
+        if not etudiant:
+            return request.redirect('/iit/enseignant/etudiants')
+        etudiant = etudiant[0]
+
+        stage = request.env['iit.stage'].sudo().search(
+            [('etudiant_id', '=', etudiant.id)],
+            order='date_debut desc', limit=1
+        )
+
+        dossier = None
+        documents = request.env['iit.document']
+        if stage:
+            dossier = request.env['iit.dossier.stage'].sudo().search(
+                [('stage_id', '=', stage.id)], limit=1
+            )
+            if dossier:
+                documents = dossier.document_ids
+
+        rapports = request.env['iit.rapport.stage'].sudo()
+        if stage:
+            rapports = rapports.search(
+                [('stage_id', '=', stage.id)],
+                order='date_depot desc'
+            )
+
+        evaluation = None
+        if stage:
+            evaluation = request.env['iit.evaluation'].sudo().search([
+                ('stage_id', '=', stage.id),
+                ('type_evaluation', '=', 'professionnelle'),
+                ('statut', '=', 'soumise'),
+            ], limit=1)
+
+        return request.render('iit_gestion_stages.portal_enseignant_etudiant_detail', {
+            'enseignant':  enseignant,
+            'etudiant':    etudiant,
+            'stage':       stage,
+            'dossier':     dossier,
+            'documents':   documents,
+            'rapports':    rapports,
+            'evaluation':  evaluation,
+        })
+
+    @http.route('/iit/enseignant/rapport/<int:rapport_id>/download', type='http', auth='user')
+    def enseignant_rapport_download(self, rapport_id, **kw):
+        """Téléchargement du fichier rapport par l'enseignant."""
+        enseignant = self._get_enseignant()
+        if not enseignant:
+            return request.redirect('/web/login')
+        rapport = request.env['iit.rapport.stage'].sudo().browse(rapport_id)
+        if not rapport.exists() or not rapport.fichier_rapport:
+            return request.redirect('/iit/enseignant/rapports')
+        import base64
+        content = base64.b64decode(rapport.fichier_rapport)
+        filename = rapport.fichier_nom or 'rapport.pdf'
+        return request.make_response(content, headers=[
+            ('Content-Type', 'application/octet-stream'),
+            ('Content-Disposition', f'attachment; filename="{filename}"'),
+        ])
 
     @http.route('/iit/enseignant/rapports', type='http', auth='user')
     def enseignant_rapports(self, search='', type_rapport='', filiere='', statut='', page=1, **kw):
@@ -864,6 +1071,14 @@ class IitPortalController(Home):
         ctx.nb_candidatures = offre.nombre_candidatures
         ctx.statut = statut_tpl
         ctx.date_limite_str = self._format_date(offre.date_limite)
+        ctx.statut_modele = offre.statut
+        ctx.profil = offre.profil or ''
+        ctx.competences = offre.competences or ''
+        ctx.description = offre.description or ''
+        ctx.lieu = offre.lieu or ''
+        ctx.type_stage = offre.type_stage or ''
+        ctx.niveau = offre.niveau or ''
+        ctx.nombre_places = offre.nombre_places
         return ctx
 
     @http.route('/iit/entreprise', type='http', auth='user')
@@ -893,7 +1108,7 @@ class IitPortalController(Home):
 
         nb_stagiaires = request.env['iit.stage'].sudo().search_count(
             [('entreprise_id', '=', entreprise.id),
-             ('statut', '=', 'en_cours')]
+             ('statut', 'in', ['planifie', 'en_cours'])]
         )
         nb_conventions = request.env['iit.convention'].sudo().search_count(
             [('entreprise_id', '=', entreprise.id),
@@ -902,7 +1117,7 @@ class IitPortalController(Home):
 
         # Filières des stagiaires actifs
         stages_actifs = request.env['iit.stage'].sudo().search(
-            [('entreprise_id', '=', entreprise.id), ('statut', '=', 'en_cours')]
+            [('entreprise_id', '=', entreprise.id), ('statut', 'in', ['planifie', 'en_cours'])]
         )
         filieres = list({
             s.etudiant_id.filiere_id.nom
@@ -1033,6 +1248,138 @@ class IitPortalController(Home):
             'success':    success,
         })
 
+    @http.route('/iit/entreprise/offres', type='http', auth='user')
+    def entreprise_offres_list(self, **kw):
+        """Liste des offres publiées par l'entreprise connectée."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+
+        offres_qs = request.env['iit.offre.stage'].sudo().search(
+            [('entreprise_id', '=', entreprise.id)],
+            order='date_publication desc'
+        )
+        offres = [self._build_offre_ctx(o) for o in offres_qs]
+        nb_ouvertes = sum(1 for o in offres_qs if o.statut == 'ouverte')
+        nb_fermees  = sum(1 for o in offres_qs if o.statut != 'ouverte')
+
+        return request.render('iit_gestion_stages.portal_entreprise_offres_list', {
+            'entreprise':       entreprise,
+            'nb_notifications': self._get_nb_notifications_entreprise(),
+            'offres':           offres,
+            'nb_offres':        len(offres_qs),
+            'nb_ouvertes':      nb_ouvertes,
+            'nb_fermees':       nb_fermees,
+            'success':          kw.get('success'),
+            'error':            kw.get('error'),
+        })
+
+    @http.route('/iit/entreprise/offre/<int:offre_id>/action',
+                type='http', auth='user', methods=['POST'])
+    def entreprise_offre_action(self, offre_id, **kw):
+        """Fermer, rouvrir ou supprimer une offre de stage."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        offre = request.env['iit.offre.stage'].sudo().browse(offre_id)
+        if not offre.exists() or offre.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/offres')
+        action = kw.get('action', '')
+        if action == 'fermer':
+            offre.write({'statut': 'fermee'})
+        elif action == 'publier':
+            offre.write({'statut': 'ouverte'})
+        elif action == 'supprimer':
+            # Bloquer si des candidatures existent
+            nb_cand = request.env['iit.candidature'].sudo().search_count(
+                [('offre_id', '=', offre_id)]
+            )
+            if nb_cand:
+                return request.redirect(
+                    f'/iit/entreprise/offres?error=suppression_impossible'
+                )
+            offre.sudo().unlink()
+        return request.redirect('/iit/entreprise/offres')
+
+    @http.route('/iit/entreprise/offre/<int:offre_id>/modifier',
+                type='http', auth='user', methods=['GET', 'POST'])
+    def entreprise_offre_modifier(self, offre_id, **kw):
+        """Voir et modifier une offre de stage existante."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        offre = request.env['iit.offre.stage'].sudo().browse(offre_id)
+        if not offre.exists() or offre.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/offres')
+
+        error = None
+        success = None
+
+        domaines_selection = request.env['iit.offre.stage'].sudo()._fields['domaine'].selection
+        if callable(domaines_selection):
+            domaines_selection = domaines_selection(request.env['iit.offre.stage'].sudo())
+
+        class Dom:
+            pass
+        domaines = []
+        for code, libelle in domaines_selection:
+            d = Dom()
+            d.code = code
+            d.libelle = libelle
+            domaines.append(d)
+
+        if request.httprequest.method == 'POST':
+            titre       = kw.get('titre', '').strip()
+            domaine     = kw.get('domaine', '')
+            date_limite = kw.get('date_limite', '')
+            description = kw.get('description', '').strip()
+            niveau      = kw.get('niveau', '')
+            type_stage  = kw.get('type_stage', 'Présentiel')
+            lieu        = kw.get('lieu', '').strip()
+            gratification = kw.get('gratification', 'sym')
+            profil      = kw.get('profil', '').strip()
+            competences = kw.get('competences', '').strip()
+            nombre_places_str = kw.get('nombre_postes', '1')
+            duree_str   = kw.get('duree', str(offre.duree or 8))
+            action      = kw.get('action', 'enregistrer')
+
+            if not titre or not domaine or not date_limite:
+                error = 'Le titre, le domaine et la date limite sont obligatoires.'
+            else:
+                try:
+                    duree_semaines = max(1, int(duree_str or offre.duree or 8))
+
+                    vals = {
+                        'titre':         titre,
+                        'domaine':       domaine,
+                        'duree':         duree_semaines,
+                        'nombre_places': max(1, int(nombre_places_str or 1)),
+                        'date_limite':   date_limite,
+                        'type_stage':    type_stage,
+                        'gratification': gratification,
+                        'lieu':          lieu,
+                        'profil':        profil,
+                        'competences':   competences,
+                        'description':   description,
+                        'niveau':        niveau,
+                        'statut': 'ouverte' if action == 'publier' else offre.statut,
+                    }
+                    offre.sudo().write(vals)
+                    # Recharger l'offre après écriture
+                    offre = request.env['iit.offre.stage'].sudo().browse(offre_id)
+                    success = "Offre mise à jour avec succès."
+                except Exception as e:
+                    error = f"Erreur lors de la mise à jour : {e}"
+
+        return request.render('iit_gestion_stages.portal_entreprise_offre_modifier', {
+            'entreprise':       entreprise,
+            'nb_notifications': self._get_nb_notifications_entreprise(),
+            'offre':            offre,
+            'domaines':         domaines,
+            'error':            error,
+            'success':          success,
+        })
+
     @http.route('/iit/entreprise/candidatures', type='http', auth='user')
     def entreprise_candidatures(self, tab='all', q='', offre='all',
                                 statut='all', page=1, **kw):
@@ -1107,6 +1454,36 @@ class IitPortalController(Home):
             'pager':             pager,
         })
 
+    @http.route('/iit/entreprise/candidatures/<int:cand_id>',
+                type='http', auth='user')
+    def entreprise_candidature_detail(self, cand_id, **kw):
+        """Page de détail d'une candidature avec formulaire d'acceptation."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        cand = request.env['iit.candidature'].sudo().browse(cand_id)
+        if not cand.exists() or cand.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/candidatures')
+
+        # Mapping erreur lisible
+        error_msgs = {
+            'dates_requises':  'Les dates de début et de fin de stage sont obligatoires.',
+            'dates_invalides': 'La date de fin doit être postérieure à la date de début.',
+            'stage_existe':    'Un stage existe déjà pour cet étudiant sur cette période.',
+        }
+        error = error_msgs.get(kw.get('error', ''), kw.get('error', '') or None)
+        success = kw.get('success')
+
+        cand_ctx = self._build_candidature_ctx(cand)
+        return request.render('iit_gestion_stages.portal_entreprise_candidature_detail', {
+            'entreprise':       entreprise,
+            'nb_notifications': self._get_nb_notifications_entreprise(),
+            'cand':             cand,
+            'cand_ctx':         cand_ctx,
+            'error':            error,
+            'success':          success,
+        })
+
     @http.route('/iit/entreprise/parametres', type='http', auth='user',
                 methods=['GET', 'POST'])
     def entreprise_parametres(self, **kw):
@@ -1145,12 +1522,106 @@ class IitPortalController(Home):
                 entreprise.sudo().write(vals)
                 success = True
 
+        encadreurs = request.env['iit.encadreur.entreprise'].sudo().search(
+            [('entreprise_id', '=', entreprise.id)], order='nom asc'
+        )
         return request.render('iit_gestion_stages.portal_entreprise_parametres', {
             'entreprise':       entreprise,
             'nb_notifications': self._get_nb_notifications_entreprise(),
             'success':          success,
             'error':            error,
+            'encadreurs':       encadreurs,
         })
+
+    @http.route('/iit/entreprise/encadreur/creer', type='http', auth='user', methods=['POST'])
+    def entreprise_encadreur_creer(self, **kw):
+        """Crée un nouvel encadreur entreprise depuis le portail."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        nom     = kw.get('enc_nom', '').strip()
+        prenom  = kw.get('enc_prenom', '').strip()
+        poste   = kw.get('enc_poste', '').strip()
+        email   = kw.get('enc_email', '').strip()
+        tel     = kw.get('enc_telephone', '').strip()
+        pwd     = kw.get('enc_password', '').strip()
+        if nom and prenom and poste:
+            vals = {
+                'nom':          nom,
+                'prenom':       prenom,
+                'poste':        poste,
+                'telephone':    tel,
+                'entreprise_id': entreprise.id,
+            }
+            if email:
+                vals['email'] = email
+            if pwd:
+                vals['password'] = pwd
+            request.env['iit.encadreur.entreprise'].sudo().create(vals)
+        return request.redirect('/iit/entreprise/parametres?success=encadreur_cree')
+
+    @http.route('/iit/entreprise/encadreur/<int:enc_id>/supprimer',
+                type='http', auth='user', methods=['POST'])
+    def entreprise_encadreur_supprimer(self, enc_id, **kw):
+        """Supprime un encadreur entreprise."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        enc = request.env['iit.encadreur.entreprise'].sudo().browse(enc_id)
+        if enc.exists() and enc.entreprise_id.id == entreprise.id:
+            # Vérifier qu'aucun stage actif ne lui est affecté
+            nb_stages = request.env['iit.stage'].sudo().search_count([
+                ('encadreur_entreprise_id', '=', enc_id),
+                ('statut', 'in', ['planifie', 'en_cours']),
+            ])
+            if not nb_stages:
+                enc.sudo().unlink()
+        return request.redirect('/iit/entreprise/parametres')
+
+    @http.route('/iit/entreprise/stagiaires', type='http', auth='user')
+    def entreprise_stagiaires(self, **kw):
+        """Page de gestion des stagiaires en cours et affectation d'encadreurs."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+
+        stages = request.env['iit.stage'].sudo().search(
+            [('entreprise_id', '=', entreprise.id)],
+            order='date_debut desc'
+        )
+        encadreurs = request.env['iit.encadreur.entreprise'].sudo().search(
+            [('entreprise_id', '=', entreprise.id), ('actif', '=', True)],
+            order='nom asc'
+        )
+
+        success = kw.get('success')
+        error   = kw.get('error')
+        if error == 'non_autorise':
+            error = "Vous ne pouvez pas modifier ce stage."
+
+        return request.render('iit_gestion_stages.portal_entreprise_stagiaires', {
+            'entreprise':       entreprise,
+            'nb_notifications': self._get_nb_notifications_entreprise(),
+            'stages':           stages,
+            'encadreurs':       encadreurs,
+            'success':          success,
+            'error':            error,
+        })
+
+    @http.route('/iit/entreprise/stage/<int:stage_id>/affecter',
+                type='http', auth='user', methods=['POST'])
+    def entreprise_stage_affecter(self, stage_id, **kw):
+        """Affecte un encadreur entreprise à un stage."""
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        stage = request.env['iit.stage'].sudo().browse(stage_id)
+        if not stage.exists() or stage.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/stagiaires?error=non_autorise')
+        enc_id_str = kw.get('encadreur_id', '')
+        enc_id = int(enc_id_str) if enc_id_str and enc_id_str.isdigit() else False
+        stage.sudo().write({'encadreur_entreprise_id': enc_id or False})
+        return request.redirect('/iit/entreprise/stagiaires?success=affecte')
 
     @http.route('/iit/entreprise/candidatures/<int:cand_id>/decider',
                 type='http', auth='user', methods=['POST'])
@@ -1164,10 +1635,79 @@ class IitPortalController(Home):
             return request.redirect('/iit/entreprise/candidatures')
 
         decision = kw.get('decision', '')
+
         if decision == 'accepter':
+            date_debut_str = kw.get('date_debut', '').strip()
+            date_fin_str   = kw.get('date_fin', '').strip()
+
+            # Validation des dates
+            if not date_debut_str or not date_fin_str:
+                return request.redirect(
+                    f'/iit/entreprise/candidatures/{cand_id}?error=dates_requises'
+                )
+            try:
+                from datetime import datetime as dt
+                d1 = dt.strptime(date_debut_str, '%Y-%m-%d').date()
+                d2 = dt.strptime(date_fin_str,   '%Y-%m-%d').date()
+                if d2 <= d1:
+                    return request.redirect(
+                        f'/iit/entreprise/candidatures/{cand_id}?error=dates_invalides'
+                    )
+            except ValueError:
+                return request.redirect(
+                    f'/iit/entreprise/candidatures/{cand_id}?error=dates_invalides'
+                )
+
+            # Accepter la candidature
             cand.write({'statut': 'acceptee', 'date_reponse': date.today()})
+
+            # ── Créer le stage ────────────────────────────────────────────
+            annee = self._get_annee_active()
+            sujet = cand.offre_id.titre if cand.offre_id else 'Stage'
+            stage = request.env['iit.stage'].sudo().create({
+                'sujet':               sujet,
+                'etudiant_id':         cand.etudiant_id.id,
+                'entreprise_id':       entreprise.id,
+                'annee_academique_id': annee.id if annee else False,
+                'date_debut':          date_debut_str,
+                'date_fin':            date_fin_str,
+                'statut':              'planifie',
+            })
+
+            # ── Créer le dossier de stage ─────────────────────────────────
+            request.env['iit.dossier.stage'].sudo().create({
+                'stage_id': stage.id,
+                'statut':   'incomplet',
+            })
+
+            # ── Notifier l'étudiant ───────────────────────────────────────
+            if cand.etudiant_id and cand.etudiant_id.user_id:
+                request.env['iit.notification'].sudo().create({
+                    'titre':             f"Candidature acceptée — {sujet}",
+                    'message':           (
+                        f"Votre candidature pour le poste « {sujet} » "
+                        f"chez {entreprise.nom} a été acceptée. "
+                        f"Votre stage débutera le {self._format_date(d1)}."
+                    ),
+                    'destinataire_id':   cand.etudiant_id.user_id.id,
+                    'type_notification': 'succes',
+                })
+
         elif decision == 'refuser':
             cand.write({'statut': 'refusee', 'date_reponse': date.today()})
+
+            # ── Notifier l'étudiant ───────────────────────────────────────
+            if cand.etudiant_id and cand.etudiant_id.user_id:
+                titre_offre = cand.offre_id.titre if cand.offre_id else 'stage'
+                request.env['iit.notification'].sudo().create({
+                    'titre':             f"Candidature non retenue — {titre_offre}",
+                    'message':           (
+                        f"Votre candidature pour le poste « {titre_offre} » "
+                        f"chez {entreprise.nom} n'a pas été retenue."
+                    ),
+                    'destinataire_id':   cand.etudiant_id.user_id.id,
+                    'type_notification': 'avertissement',
+                })
 
         return request.redirect('/iit/entreprise/candidatures')
 

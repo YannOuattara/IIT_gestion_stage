@@ -50,7 +50,7 @@
 .iit-topnav__logo { width:64px; height:56px; background:rgba(0,0,0,0.18); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .iit-topnav__logo-inner { width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.14); border:1.5px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; }
 .iit-topnav__brand { padding:0 20px 0 14px; border-right:1px solid rgba(255,255,255,0.15); margin-right:8px; color:#fff; font-weight:700; font-size:15px; letter-spacing:-0.2px; flex-shrink:0; white-space:nowrap; }
-.iit-topnav__links { display:flex; align-items:center; gap:2px; flex:1; list-style:none; margin:0; padding:0; }
+.iit-topnav__links { display:flex; align-items:center; justify-content:center; gap:2px; flex:1; list-style:none; margin:0; padding:0; }
 .iit-topnav__link { color:rgba(255,255,255,0.72); padding:6px 14px; border-radius:6px; font-size:13px; font-weight:500; text-decoration:none; transition:all 0.15s; white-space:nowrap; }
 .iit-topnav__link:hover    { background:rgba(255,255,255,0.08); color:#fff; }
 .iit-topnav__link--active  { background:rgba(255,255,255,0.15); color:#fff; font-weight:600; }

@@ -72,7 +72,8 @@
   display: flex;
   align-items: center;
   padding: 0 20px 0 0;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
   box-shadow: 0 1px 0 rgba(0,0,0,0.12);
   flex-shrink: 0;
@@ -111,6 +112,7 @@
 .iit-topnav__links {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 2px;
   flex: 1;
   list-style: none;
@@ -269,6 +271,10 @@
   flex-direction: column;
   padding: 12px 0;
   flex-shrink: 0;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
 }
 
 .iit-sidebar__item {
@@ -316,9 +322,16 @@
 /* ════════════════════════════════════════
    MAIN
 ════════════════════════════════════════ */
-.iit-main {
+.iit-main,
+.iit-offres-main,
+.iit-dossier-main,
+.iit-depot-main,
+.iit-parametres-main {
   flex: 1;
-  overflow-y: auto;
+  min-width: 0;
+}
+
+.iit-main {
   padding: 28px 32px;
   display: flex;
   flex-direction: column;

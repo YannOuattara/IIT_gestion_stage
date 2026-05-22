@@ -3,20 +3,10 @@
   <template id="portal_etudiant_parametres" name="IIT Stages — Paramètres étudiant">
     <t t-call="web.layout">
       <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
         <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_depot_rapport.css"/>
       </t>
       <t t-set="additional_title">IIT Stages — Paramètres</t>
-
-      <style>
-        html,body{margin:0;padding:0}
-        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;overflow:visible!important;height:auto!important;background:#f4f2f6;font-family:'Inter',sans-serif}
-        .iit-body{display:flex;overflow:visible!important;align-items:flex-start}
-        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:0;align-self:flex-start;min-height:100vh}
-        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
-        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
-        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
-        .iit-parametres-main{flex:1;overflow:visible!important;padding:28px 32px;display:flex;flex-direction:column;gap:24px}
-      </style>
 
       <div class="iit-wrapper">
 
@@ -32,8 +22,9 @@
 
           <ul class="iit-topnav__links">
             <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
-            <li><a href="/iit/offres" class="iit-topnav__link">Offres de stage</a></li>
-            <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/offres"                class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
+            <li><a href="/iit/dossier"               class="iit-topnav__link">Mon dossier</a></li>
             <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
             <li><a href="/iit/etudiant/parametres" class="iit-topnav__link iit-topnav__link--active">Paramètres</a></li>
           </ul>
@@ -58,7 +49,7 @@
                 <span class="iit-topnav__username">
                   <t t-esc="request.env.user.name"/>
                 </span>
-                <span class="iit-topnav__user-role">Étudiant</span>
+                <span class="iit-topnav__user-role">Étudiant<t t-if="etudiant.filiere_id"> · <t t-esc="etudiant.filiere_id.nom"/></t><t t-if="etudiant.niveau"> · <t t-esc="etudiant.niveau"/></t></span>
               </div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -100,6 +91,11 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                 <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/candidatures" class="iit-sidebar__item" title="Mes candidatures">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
               </svg>
             </a>
             <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">

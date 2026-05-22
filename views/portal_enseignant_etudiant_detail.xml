@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_enseignant_etudiant_detail" name="IIT Stages — Dossier étudiant (Enseignant)">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_enseignant_etudiants.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Dossier étudiant</t>
+
+      <div class="iit-wrapper">
+
+        <!-- TOP NAV -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <div class="iit-topnav__logo-inner">iS</div>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/enseignant"           class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/etudiants"  class="iit-topnav__link iit-topnav__link--active">Mes étudiants</a></li>
+            <li><a href="/iit/enseignant/rapports"   class="iit-topnav__link">Rapports à valider</a></li>
+            <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Enseignant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- BODY -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/enseignant"           class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/etudiants"  class="iit-sidebar__item iit-sidebar__item--active" title="Mes étudiants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87 M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/rapports"   class="iit-sidebar__item" title="Rapports à valider">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-main">
+
+            <!-- Breadcrumb -->
+            <div class="iit-breadcrumb">
+              <a href="/iit/enseignant/etudiants" class="iit-breadcrumb__link">Mes étudiants</a>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+              <span class="iit-breadcrumb__current"><t t-esc="etudiant.name"/></span>
+            </div>
+
+            <!-- En-tête étudiant -->
+            <div class="iit-student-header">
+              <div class="iit-student-header__avatar">
+                <t t-esc="etudiant.name[:2].upper()"/>
+              </div>
+              <div>
+                <h1 class="iit-student-header__name"><t t-esc="etudiant.name"/></h1>
+                <div class="iit-student-header__meta">
+                  <t t-esc="etudiant.matricule or ''"/>
+                  <t t-if="etudiant.filiere_id"> · <t t-esc="etudiant.filiere_id.nom"/></t>
+                  <t t-if="etudiant.niveau"> · <t t-esc="etudiant.niveau"/></t>
+                </div>
+              </div>
+            </div>
+
+            <!-- ═══ SECTION 1 : INFOS STAGE ═══ -->
+            <div class="iit-card" style="margin-bottom:20px;">
+              <div class="iit-card__header">
+                <h3 class="iit-card__title">Informations du stage</h3>
+                <t t-if="stage">
+                  <t t-if="stage.statut == 'planifie'">
+                    <span style="background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">Planifié</span>
+                  </t>
+                  <t t-elif="stage.statut == 'en_cours'">
+                    <span style="background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">En cours</span>
+                  </t>
+                  <t t-elif="stage.statut == 'termine'">
+                    <span style="background:#e8f0fe;color:#1a56db;border:1px solid #b8d0fc;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">Terminé</span>
+                  </t>
+                  <t t-elif="stage.statut == 'valide'">
+                    <span style="background:#f0ebff;color:#6200ea;border:1px solid #d0b8ff;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">Validé ✓</span>
+                  </t>
+                </t>
+              </div>
+
+              <t t-if="stage">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:8px;">
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#9b8ab0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Sujet</div>
+                    <div style="font-size:14px;color:#2d1b4e;font-weight:500;"><t t-esc="stage.sujet"/></div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#9b8ab0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Entreprise</div>
+                    <div style="font-size:14px;color:#2d1b4e;font-weight:500;"><t t-esc="stage.entreprise_id.nom if stage.entreprise_id else '—'"/></div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#9b8ab0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Période</div>
+                    <div style="font-size:14px;color:#2d1b4e;">
+                      <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                      <span style="color:#9b8ab0;font-size:12px;"> (<t t-esc="stage.duree_jours"/> jours)</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#9b8ab0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Encadreur entreprise</div>
+                    <div style="font-size:14px;color:#2d1b4e;">
+                      <t t-if="stage.encadreur_entreprise_id">
+                        <t t-esc="stage.encadreur_entreprise_id.prenom"/> <t t-esc="stage.encadreur_entreprise_id.nom"/>
+                        <span style="color:#9b8ab0;font-size:12px;"> · <t t-esc="stage.encadreur_entreprise_id.poste or ''"/></span>
+                      </t>
+                      <t t-else=""><span style="color:#b0a4c0;">Non affecté</span></t>
+                    </div>
+                  </div>
+                </div>
+              </t>
+              <t t-else="">
+                <p style="color:#b0a4c0;font-size:14px;padding:8px 0;">Aucun stage enregistré pour cet étudiant.</p>
+              </t>
+            </div>
+
+            <!-- ═══ SECTION 2 : DOCUMENTS ═══ -->
+            <div class="iit-card" style="margin-bottom:20px;">
+              <div class="iit-card__header">
+                <h3 class="iit-card__title">Documents du dossier</h3>
+                <span style="font-size:12px;color:#9b8ab0;"><t t-esc="len(documents)"/> document(s)</span>
+              </div>
+
+              <t t-if="documents">
+                <table style="width:100%;border-collapse:collapse;">
+                  <thead>
+                    <tr style="border-bottom:2px solid #f0ecf4;">
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Type</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Nom du fichier</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Date</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Statut</th>
+                      <th style="text-align:right;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Fichier</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="documents" t-as="doc">
+                      <tr style="border-bottom:1px solid #f5f2fb;">
+                        <td style="padding:10px 12px;font-size:13px;color:#2d1b4e;font-weight:500;">
+                          <t t-if="doc.type_document == 'demande_stage'">Demande de stage</t>
+                          <t t-elif="doc.type_document == 'convention'">Convention</t>
+                          <t t-elif="doc.type_document == 'rapport_intermediaire'">Rapport intermédiaire</t>
+                          <t t-elif="doc.type_document == 'rapport_final'">Rapport final</t>
+                          <t t-else="">Autre</t>
+                        </td>
+                        <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
+                          <t t-esc="doc.fichier_nom or '—'"/>
+                        </td>
+                        <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
+                          <t t-esc="doc.date_depot if doc.date_depot else '—'"/>
+                        </td>
+                        <td style="padding:10px 12px;">
+                          <t t-if="doc.statut == 'valide'">
+                            <span style="background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Validé</span>
+                          </t>
+                          <t t-elif="doc.statut == 'rejete'">
+                            <span style="background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Rejeté</span>
+                          </t>
+                          <t t-else="">
+                            <span style="background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Déposé</span>
+                          </t>
+                        </td>
+                        <td style="padding:10px 12px;text-align:right;">
+                          <t t-if="doc.fichier">
+                            <a t-attf-href="/iit/document/#{doc.id}/download"
+                               style="display:inline-flex;align-items:center;gap:4px;color:#7c4dff;font-size:12px;font-weight:600;text-decoration:none;">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                              </svg>
+                              Télécharger
+                            </a>
+                          </t>
+                        </td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </t>
+              <t t-else="">
+                <p style="color:#b0a4c0;font-size:14px;padding:8px 0;">Aucun document déposé.</p>
+              </t>
+            </div>
+
+            <!-- ═══ SECTION 3 : RAPPORTS ═══ -->
+            <div class="iit-card" style="margin-bottom:20px;">
+              <div class="iit-card__header">
+                <h3 class="iit-card__title">Rapports de stage</h3>
+                <span style="font-size:12px;color:#9b8ab0;"><t t-esc="len(rapports)"/> rapport(s)</span>
+              </div>
+
+              <t t-if="rapports">
+                <table style="width:100%;border-collapse:collapse;">
+                  <thead>
+                    <tr style="border-bottom:2px solid #f0ecf4;">
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Type</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Titre</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Date de dépôt</th>
+                      <th style="text-align:left;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Statut</th>
+                      <th style="text-align:right;padding:8px 12px;font-size:11px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="rapports" t-as="rapport">
+                      <tr style="border-bottom:1px solid #f5f2fb;">
+                        <td style="padding:10px 12px;">
+                          <span style="background:#f0ecf4;color:#5a4a6e;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:600;">
+                            <t t-if="rapport.type_rapport == 'intermediaire'">Intermédiaire</t>
+                            <t t-else="">Final</t>
+                          </span>
+                        </td>
+                        <td style="padding:10px 12px;font-size:13px;color:#2d1b4e;font-weight:500;">
+                          <t t-esc="rapport.titre or '—'"/>
+                        </td>
+                        <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
+                          <t t-esc="rapport.date_depot or '—'"/>
+                        </td>
+                        <td style="padding:10px 12px;">
+                          <t t-if="rapport.statut == 'valide'">
+                            <span style="background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Validé</span>
+                          </t>
+                          <t t-elif="rapport.statut == 'rejete'">
+                            <span style="background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Rejeté</span>
+                          </t>
+                          <t t-elif="rapport.statut == 'en_cours_correction'">
+                            <span style="background:#e8f0fe;color:#1a56db;border:1px solid #b8d0fc;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">En révision</span>
+                          </t>
+                          <t t-else="">
+                            <span style="background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600;">Déposé</span>
+                          </t>
+                        </td>
+                        <td style="padding:10px 12px;text-align:right;">
+                          <div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;">
+                            <t t-if="rapport.fichier_rapport">
+                              <a t-attf-href="/iit/enseignant/rapport/#{rapport.id}/download"
+                                 style="display:inline-flex;align-items:center;gap:4px;color:#7c4dff;font-size:12px;font-weight:600;text-decoration:none;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                  <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                  <polyline points="7 10 12 15 17 10"/>
+                                  <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Télécharger
+                              </a>
+                            </t>
+                            <t t-if="rapport.statut in ['depose', 'en_cours_correction']">
+                              <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}"
+                                 style="display:inline-flex;align-items:center;gap:4px;background:#7c4dff;color:#fff;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:600;text-decoration:none;">
+                                Traiter
+                              </a>
+                            </t>
+                          </div>
+                        </td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </t>
+              <t t-else="">
+                <p style="color:#b0a4c0;font-size:14px;padding:8px 0;">Aucun rapport déposé.</p>
+              </t>
+            </div>
+
+            <!-- ═══ SECTION 4 : ÉVALUATION ENCADREUR ═══ -->
+            <t t-if="evaluation">
+              <div class="iit-card" style="margin-bottom:20px;">
+                <div class="iit-card__header">
+                  <h3 class="iit-card__title">Évaluation professionnelle</h3>
+                  <span style="font-size:12px;color:#9b8ab0;">
+                    Soumise par
+                    <t t-if="evaluation.evaluateur_encadreur_id">
+                      <t t-esc="evaluation.evaluateur_encadreur_id.prenom"/>
+                      <t t-esc="evaluation.evaluateur_encadreur_id.nom"/>
+                    </t>
+                  </span>
+                </div>
+
+                <!-- Note + recommandation -->
+                <div style="display:flex;align-items:center;gap:20px;padding:16px 0 12px;border-bottom:1px solid #f0ecf4;margin-bottom:16px;">
+                  <div style="text-align:center;min-width:80px;">
+                    <div style="font-size:32px;font-weight:800;color:#7c4dff;">
+                      <t t-esc="'%.1f' % evaluation.note_calculee"/>
+                    </div>
+                    <div style="font-size:11px;color:#9b8ab0;font-weight:600;">/ 20</div>
+                  </div>
+                  <div>
+                    <t t-if="evaluation.recommandation == 'favorable'">
+                      <span style="background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">✓ Recommandation favorable</span>
+                    </t>
+                    <t t-elif="evaluation.recommandation == 'reserve'">
+                      <span style="background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">~ Recommandation réservée</span>
+                    </t>
+                    <t t-elif="evaluation.recommandation == 'defavorable'">
+                      <span style="background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">✗ Recommandation défavorable</span>
+                    </t>
+                    <t t-if="evaluation.appreciation_texte">
+                      <p style="margin:8px 0 0;font-size:13px;color:#5a4a6e;font-style:italic;">
+                        « <t t-esc="evaluation.appreciation_texte"/> »
+                      </p>
+                    </t>
+                  </div>
+                </div>
+
+                <!-- 8 critères -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <t t-foreach="[
+                    ('Maîtrise des outils',       evaluation.note_outils),
+                    ('Qualité du travail',         evaluation.note_qualite),
+                    ('Autonomie',                  evaluation.note_autonomie),
+                    ('Résolution de problèmes',    evaluation.note_resolution),
+                    ('Ponctualité / Assiduité',    evaluation.note_ponctualite),
+                    ('Respect des délais',         evaluation.note_delais),
+                    ('Intégration dans l\'équipe', evaluation.note_integration),
+                    ('Communication',              evaluation.note_communication),
+                  ]" t-as="critere">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#faf8fd;border-radius:8px;gap:8px;">
+                      <span style="font-size:12px;color:#5a4a6e;"><t t-esc="critere[0]"/></span>
+                      <div style="display:flex;align-items:center;gap:3px;">
+                        <t t-foreach="[1,2,3,4,5]" t-as="star">
+                          <span t-attf-style="width:10px;height:10px;border-radius:50%;background:#{star &lt;= critere[1] and '#7c4dff' or '#e0d8ec'};display:inline-block;"/>
+                        </t>
+                        <span style="font-size:11px;color:#9b8ab0;margin-left:4px;"><t t-esc="critere[1]"/>/5</span>
+                      </div>
+                    </div>
+                  </t>
+                </div>
+
+                <t t-if="evaluation.commentaires">
+                  <div style="margin-top:14px;padding:12px;background:#faf8fd;border-radius:8px;border-left:3px solid #7c4dff;">
+                    <div style="font-size:11px;font-weight:600;color:#7c4dff;margin-bottom:4px;">COMMENTAIRES</div>
+                    <p style="font-size:13px;color:#5a4a6e;margin:0;"><t t-esc="evaluation.commentaires"/></p>
+                  </div>
+                </t>
+              </div>
+            </t>
+            <t t-else="">
+              <div class="iit-card" style="margin-bottom:20px;">
+                <div class="iit-card__header">
+                  <h3 class="iit-card__title">Évaluation professionnelle</h3>
+                </div>
+                <p style="color:#b0a4c0;font-size:14px;padding:8px 0;">Aucune évaluation soumise par l'encadreur entreprise.</p>
+              </div>
+            </t>
+
+            <!-- Footer -->
+            <div class="iit-footer">
+              IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+</odoo>

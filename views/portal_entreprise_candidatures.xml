@@ -34,9 +34,9 @@
                 <div class="iit-brand-title">IIT Stages</div>
                 <nav class="iit-nav-links">
                     <a href="/iit/entreprise">Tableau de bord</a>
-                    <a href="/iit/entreprise/offre">Mes offres</a>
+                    <a href="/iit/entreprise/offres">Mes offres</a>
                     <a href="/iit/entreprise/candidatures" class="active">Candidatures</a>
-                    <a href="#">Conventions</a>
+                    <a href="/iit/entreprise/stagiaires">Stagiaires</a>
                     <a href="/iit/entreprise/parametres">Paramètres</a>
                 </nav>
                 <div class="iit-nav-right">
@@ -90,7 +90,7 @@
                             <rect x="3" y="16" width="7" height="5" rx="1.5"/>
                         </svg>
                     </a>
-                    <a href="/iit/entreprise/offre" class="iit-side-btn" title="Mes offres">
+                    <a href="/iit/entreprise/offres" class="iit-side-btn" title="Mes offres">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="7" width="18" height="13" rx="2"/>
                             <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
@@ -105,10 +105,12 @@
                             <path d="M16 20a6 6 0 0 1 6-6"/>
                         </svg>
                     </a>
-                    <a href="#" class="iit-side-btn" title="Conventions">
+                    <a href="/iit/entreprise/stagiaires" class="iit-side-btn" title="Stagiaires">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-                            <path d="M14 3v5h5"/>
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                         </svg>
                     </a>
                     <a href="/iit/entreprise/parametres" class="iit-side-btn" title="Paramètres">
@@ -221,7 +223,7 @@
                                             </td>
                                             <td>
                                                 <div class="o-t"><t t-esc="cand.offre_id.titre"/></div>
-                                                <div class="o-s">Stage <t t-esc="cand.offre_id.duree_mois"/> mois</div>
+                                                <div class="o-s">Stage <t t-esc="cand.offre_id.duree"/> semaines</div>
                                             </td>
                                             <td>
                                                 <span class="iit-dom-tag"
@@ -259,39 +261,30 @@
                                                         Voir
                                                     </a>
 
-                                                    <!-- Accepter (si non traité) -->
-                                                    <t t-if="cand.statut not in ['accepted', 'refused']">
-                                                        <form t-attf-action="/iit/entreprise/candidatures/#{cand.id}/decider"
-                                                              method="post" style="display:inline">
-                                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                                            <input type="hidden" name="decision" value="accepter"/>
-                                                            <button type="submit" class="iit-btn-sm iit-btn-accept">
-                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                                                    <polyline points="20 6 9 17 4 12"/>
-                                                                </svg>
-                                                                Accepter
-                                                            </button>
-                                                        </form>
-
-                                                        <form t-attf-action="/iit/entreprise/candidatures/#{cand.id}/decider"
-                                                              method="post" style="display:inline">
-                                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                                            <input type="hidden" name="decision" value="refuser"/>
-                                                            <button type="submit" class="iit-btn-sm iit-btn-refuse">
-                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                                                    <line x1="18" y1="6" x2="6" y2="18"/>
-                                                                    <line x1="6" y1="6" x2="18" y2="18"/>
-                                                                </svg>
-                                                                Refuser
-                                                            </button>
-                                                        </form>
+                                                    <!-- Traiter -->
+                                                    <t t-if="cand.statut in ['accepted', 'refused']">
+                                                        <span class="iit-btn-sm" style="background:#f0ecf4;color:#b0a4b8;cursor:not-allowed;display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;">
+                                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                                <polyline points="20 6 9 17 4 12"/>
+                                                            </svg>
+                                                            Traiter
+                                                        </span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <a t-attf-href="/iit/entreprise/candidatures/#{cand.id}"
+                                                           class="iit-btn-sm iit-btn-accept">
+                                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                                <polyline points="20 6 9 17 4 12"/>
+                                                            </svg>
+                                                            Traiter
+                                                        </a>
                                                     </t>
 
-                                                    <!-- Voir convention si accepté -->
-                                                    <t t-if="cand.statut == 'accepted'">
+                                                    <!-- Voir dossier si décidé -->
+                                                    <t t-if="cand.statut in ['accepted', 'refused']">
                                                         <a t-attf-href="/iit/entreprise/candidatures/#{cand.id}"
                                                            class="iit-btn-sm iit-btn-see">
-                                                            Voir convention
+                                                            Voir dossier
                                                         </a>
                                                     </t>
                                                 </div>

@@ -42,59 +42,7 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* ════════════════════════════════════════
-   LAYOUT
-════════════════════════════════════════ */
-.iit-wrapper {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background: var(--iit-bg);
-  font-family: 'Inter', sans-serif;
-}
-
-.iit-body {
-  display: flex;
-  flex: 1;
-  align-items: flex-start;
-}
-
-/* ════════════════════════════════════════
-   SIDEBAR
-════════════════════════════════════════ */
-.iit-sidebar {
-  width: 64px;
-  background: var(--iit-white);
-  border-right: 1px solid #ede8f1;
-  display: flex;
-  flex-direction: column;
-  padding: 12px 0;
-  flex-shrink: 0;
-}
-
-.iit-sidebar__item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 0;
-  margin: 1px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #9b8fa4;
-  text-decoration: none;
-  transition: all 0.15s;
-  position: relative;
-}
-
-.iit-sidebar__item:hover {
-  background: #f8f5fa;
-  color: var(--iit-primary);
-}
-
-.iit-sidebar__item--active {
-  background: rgba(113,75,103,0.12);
-  color: var(--iit-primary);
-}
+/* Layout et sidebar : définis dans portal_etudiant_dashboard.css (partagé) */
 
 /* ════════════════════════════════════════
    TOP NAV (identique dashboard)
@@ -735,6 +683,7 @@
   cursor: pointer;
   transition: all 0.15s;
   color: var(--iit-text-muted);
+  user-select: none;
 }
 
 .iit-upload-zone:hover { border-color: var(--iit-primary); background: var(--iit-primary-light); }

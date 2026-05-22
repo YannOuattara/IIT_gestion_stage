@@ -205,6 +205,7 @@
                       <th class="iit-table__th">Entreprise</th>
                       <th class="iit-table__th">Statut du stage</th>
                       <th class="iit-table__th">Rapport</th>
+                      <th class="iit-table__th">Évaluation</th>
                       <th class="iit-table__th iit-table__th--right">Actions</th>
                     </tr>
                   </thead>
@@ -216,7 +217,7 @@
                           <!-- Avatar -->
                           <td class="iit-table__td iit-table__td--pl">
                             <div class="iit-avatar"
-                                 t-attf-style="background:#{etudiant.couleur or '#714B67'}2e; border-color:#{etudiant.couleur or '#714B67'}66; color:#{etudiant.couleur or '#714B67'};">
+                                 style="background:#714B672e;border-color:#714B6766;color:#714B67;">
                               <t t-esc="etudiant.name[:2].upper()"/>
                             </div>
                           </td>
@@ -307,6 +308,21 @@
                               </t>
                               <t t-else="">
                                 <span class="iit-report-badge iit-report-badge--non-depose">Non déposé</span>
+                              </t>
+                            </t>
+                          </td>
+
+                          <!-- Évaluation professionnelle -->
+                          <td class="iit-table__td">
+                            <t t-if="etudiant.stage_actif_id">
+                              <t t-set="eval_pro" t-value="etudiant.stage_actif_id.evaluation_ids.filtered(lambda e: e.type_evaluation == 'professionnelle' and e.statut == 'soumise')"/>
+                              <t t-if="eval_pro">
+                                <span style="display:inline-flex;align-items:center;gap:4px;background:#f0ebff;color:#6200ea;border:1px solid #d0b8ff;border-radius:12px;padding:3px 10px;font-size:11px;font-weight:600;">
+                                  <t t-esc="'%.1f' % eval_pro[0].note_calculee"/>/20
+                                </span>
+                              </t>
+                              <t t-else="">
+                                <span style="font-size:12px;color:#b0a4c0;">En attente</span>
                               </t>
                             </t>
                           </td>

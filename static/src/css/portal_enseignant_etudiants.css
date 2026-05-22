@@ -46,7 +46,7 @@
 .iit-topnav__logo { width:64px; height:56px; background:rgba(0,0,0,0.18); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .iit-topnav__logo-inner { width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.14); border:1.5px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; letter-spacing:-0.3px; }
 .iit-topnav__brand { padding:0 20px 0 14px; border-right:1px solid rgba(255,255,255,0.15); margin-right:8px; color:#fff; font-weight:700; font-size:15px; letter-spacing:-0.2px; flex-shrink:0; white-space:nowrap; }
-.iit-topnav__links { display:flex; align-items:center; gap:2px; flex:1; list-style:none; margin:0; padding:0; }
+.iit-topnav__links { display:flex; align-items:center; justify-content:center; gap:2px; flex:1; list-style:none; margin:0; padding:0; }
 .iit-topnav__link { color:rgba(255,255,255,0.72); padding:6px 14px; border-radius:6px; font-size:13px; font-weight:500; text-decoration:none; transition:all 0.15s; white-space:nowrap; display:inline-block; }
 .iit-topnav__link:hover    { background:rgba(255,255,255,0.08); color:#fff; }
 .iit-topnav__link--active  { background:rgba(255,255,255,0.15); color:#fff; font-weight:600; }
@@ -203,6 +203,21 @@
 .iit-btn--primary:hover { background:var(--iit-primary-dark); transform:translateY(-1px); box-shadow:0 3px 10px rgba(113,75,103,0.4); color:#fff; }
 .iit-btn--outline { background:var(--iit-white); color:var(--iit-primary); border:1.5px solid rgba(113,75,103,0.3); }
 .iit-btn--outline:hover { border-color:var(--iit-primary); background:var(--iit-primary-light); color:var(--iit-primary); }
+
+/* ════════════════════════════════════════
+   CARDS (page détail étudiant)
+════════════════════════════════════════ */
+.iit-card { background:var(--iit-white); border-radius:12px; border:1px solid var(--iit-border); box-shadow:0 1px 4px rgba(0,0,0,0.05); padding:20px 24px; animation:iit-fadeIn 0.25s ease; }
+.iit-card__header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid #f0ecf4; }
+.iit-card__title { font-size:15px; font-weight:700; color:var(--iit-text); letter-spacing:-0.2px; margin:0; }
+
+/* ════════════════════════════════════════
+   EN-TÊTE ÉTUDIANT (page détail)
+════════════════════════════════════════ */
+.iit-student-header { display:flex; align-items:center; gap:16px; animation:iit-fadeIn 0.2s ease; }
+.iit-student-header__avatar { width:56px; height:56px; border-radius:50%; background:#714B672e; border:2px solid #714B6766; color:#714B67; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700; flex-shrink:0; }
+.iit-student-header__name { font-size:22px; font-weight:700; color:var(--iit-text); margin:0 0 4px; letter-spacing:-0.3px; }
+.iit-student-header__meta { font-size:13px; color:var(--iit-text-muted); }
 
 /* ════════════════════════════════════════
    FOOTER

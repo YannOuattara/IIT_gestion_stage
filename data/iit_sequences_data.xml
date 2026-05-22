@@ -9,5 +9,23 @@
             <field name="number_increment">1</field>
             <field name="number_next">1</field>
         </record>
+
+        <record id="seq_iit_candidature" model="ir.sequence">
+            <field name="name">Séquence Candidature IIT</field>
+            <field name="code">iit.candidature</field>
+            <field name="prefix">CAND/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="seq_iit_stage" model="ir.sequence">
+            <field name="name">Séquence Stage IIT</field>
+            <field name="code">iit.stage</field>
+            <field name="prefix">STG/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
     </data>
 </odoo>

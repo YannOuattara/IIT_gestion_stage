@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+from datetime import timedelta
+
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
@@ -26,6 +28,13 @@ class IitCandidature(models.Model):
     lettre_motivation = fields.Text(
         string='Lettre de motivation',
         tracking=True
+    )
+    lettre_motivation_fichier = fields.Binary(
+        string='Lettre de motivation (fichier)',
+        attachment=True
+    )
+    lettre_motivation_nom = fields.Char(
+        string='Nom de la lettre de motivation'
     )
     cv = fields.Binary(
         string='CV',
@@ -102,6 +111,34 @@ class IitCandidature(models.Model):
             'statut': 'acceptee',
             'date_reponse': fields.Date.today(),
         })
+
+        # Créer automatiquement le stage si pas déjà existant
+        stage_existant = self.env['iit.stage'].search([
+            ('etudiant_id', '=', self.etudiant_id.id),
+            ('entreprise_id', '=', self.entreprise_id.id),
+            ('sujet', '=', self.offre_id.titre or 'Stage'),
+        ], limit=1)
+        if not stage_existant:
+            duree_semaines = self.offre_id.duree or 8
+            date_debut = fields.Date.today()
+            date_fin = date_debut + timedelta(weeks=duree_semaines)
+            annee = self.env['iit.annee.academique'].search(
+                [('est_active', '=', True)], limit=1
+            )
+            stage = self.env['iit.stage'].create({
+                'sujet': self.offre_id.titre or 'Stage',
+                'etudiant_id': self.etudiant_id.id,
+                'entreprise_id': self.entreprise_id.id,
+                'annee_academique_id': annee.id if annee else False,
+                'date_debut': date_debut,
+                'date_fin': date_fin,
+                'statut': 'planifie',
+            })
+            # Créer le dossier de stage associé
+            self.env['iit.dossier.stage'].create({
+                'stage_id': stage.id,
+                'statut': 'incomplet',
+            })
 
     def refuser(self):
         self.ensure_one()

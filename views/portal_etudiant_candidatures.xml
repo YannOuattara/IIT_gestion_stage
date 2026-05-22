@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_etudiant_candidatures" name="IIT Stages — Mes candidatures">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Mes candidatures</t>
+
+      <div class="iit-wrapper">
+
+        <!-- ═══════════════════════════════════════
+             TOP NAV
+        ═══════════════════════════════════════ -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                 alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant"              class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"                class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link iit-topnav__link--active">Mes candidatures</a></li>
+            <li><a href="/iit/dossier"               class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer"       class="iit-topnav__link">Mes rapports</a></li>
+            <li><a href="/iit/etudiant/parametres"   class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant<t t-if="etudiant.filiere_id"> · <t t-esc="etudiant.filiere_id.nom"/></t><t t-if="etudiant.niveau"> · <t t-esc="etudiant.niveau"/></t></span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- ═══════════════════════════════════════
+             BODY : SIDEBAR + MAIN
+        ═══════════════════════════════════════ -->
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/offres" class="iit-sidebar__item" title="Offres de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/candidatures" class="iit-sidebar__item iit-sidebar__item--active" title="Mes candidatures">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"/>
+                <path d="M22 2L15 22 11 13 2 9l20-7z"/>
+              </svg>
+            </a>
+            <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </a>
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item" title="Mes rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN CONTENT -->
+          <main class="iit-main">
+
+            <div class="iit-page-header">
+              <h1 class="iit-page-header__title">Mes candidatures</h1>
+              <p class="iit-page-header__sub">Suivez l'état de vos candidatures aux offres de stage</p>
+            </div>
+
+            <!-- Compteurs -->
+            <div class="iit-metrics" style="margin-bottom:24px;">
+              <div class="iit-metric-card">
+                <div class="iit-metric-card__top">
+                  <div>
+                    <div class="iit-metric-card__label">Total</div>
+                    <div class="iit-metric-card__value"><t t-esc="len(candidatures)"/></div>
+                  </div>
+                  <div class="iit-metric-card__icon iit-metric-card__icon--primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="iit-metric-card">
+                <div class="iit-metric-card__top">
+                  <div>
+                    <div class="iit-metric-card__label">En attente</div>
+                    <div class="iit-metric-card__value">
+                      <t t-esc="len(candidatures.filtered(lambda c: c.statut in ['soumise', 'en_cours']))"/>
+                    </div>
+                  </div>
+                  <div class="iit-metric-card__icon iit-metric-card__icon--orange">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="iit-metric-card">
+                <div class="iit-metric-card__top">
+                  <div>
+                    <div class="iit-metric-card__label">Acceptées</div>
+                    <div class="iit-metric-card__value">
+                      <t t-esc="len(candidatures.filtered(lambda c: c.statut == 'acceptee'))"/>
+                    </div>
+                  </div>
+                  <div class="iit-metric-card__icon iit-metric-card__icon--primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="iit-metric-card">
+                <div class="iit-metric-card__top">
+                  <div>
+                    <div class="iit-metric-card__label">Refusées</div>
+                    <div class="iit-metric-card__value">
+                      <t t-esc="len(candidatures.filtered(lambda c: c.statut in ['refusee', 'annulee']))"/>
+                    </div>
+                  </div>
+                  <div class="iit-metric-card__icon iit-metric-card__icon--orange">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Liste des candidatures -->
+            <div class="iit-card">
+              <div class="iit-card__header">
+                <h3 class="iit-card__title">Historique des candidatures</h3>
+                <a href="/iit/offres" class="iit-btn iit-btn--primary" style="font-size:13px;padding:6px 16px;">
+                  + Nouvelle candidature
+                </a>
+              </div>
+
+              <t t-if="candidatures">
+                <table style="width:100%;border-collapse:collapse;">
+                  <thead>
+                    <tr style="border-bottom:2px solid var(--iit-border,#e8e0f0);">
+                      <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Offre</th>
+                      <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Entreprise</th>
+                      <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Date</th>
+                      <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Réponse</th>
+                      <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#7c6d91;text-transform:uppercase;letter-spacing:.05em;">Statut</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="candidatures" t-as="cand">
+                      <tr style="border-bottom:1px solid #f0ecf4;transition:background .15s;"
+                          onmouseover="this.style.background='#faf8fd'"
+                          onmouseout="this.style.background=''">
+                        <td style="padding:14px 12px;">
+                          <div style="font-weight:600;color:#2d1b4e;font-size:14px;">
+                            <t t-esc="cand.offre_id.titre or '—'"/>
+                          </div>
+                          <div style="font-size:12px;color:#9b8ab0;margin-top:2px;">
+                            <t t-esc="cand.reference"/>
+                          </div>
+                        </td>
+                        <td style="padding:14px 12px;">
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#7c4dff,#b085f5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0;">
+                              <t t-esc="(cand.entreprise_id.nom or '??')[:2].upper()"/>
+                            </div>
+                            <span style="font-size:14px;color:#2d1b4e;">
+                              <t t-esc="cand.entreprise_id.nom or '—'"/>
+                            </span>
+                          </div>
+                        </td>
+                        <td style="padding:14px 12px;font-size:13px;color:#5a4a6e;">
+                          <t t-esc="cand.date_candidature"/>
+                        </td>
+                        <td style="padding:14px 12px;font-size:13px;color:#5a4a6e;">
+                          <t t-if="cand.date_reponse">
+                            <t t-esc="cand.date_reponse"/>
+                          </t>
+                          <t t-else="">
+                            <span style="color:#b0a4c0;">—</span>
+                          </t>
+                        </td>
+                        <td style="padding:14px 12px;">
+                          <!-- soumise -->
+                          <t t-if="cand.statut == 'soumise'">
+                            <span style="display:inline-flex;align-items:center;gap:5px;background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                              </svg>
+                              En attente
+                            </span>
+                          </t>
+                          <!-- en_cours -->
+                          <t t-elif="cand.statut == 'en_cours'">
+                            <span style="display:inline-flex;align-items:center;gap:5px;background:#e8f0fe;color:#1a56db;border:1px solid #b8d0fc;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                              </svg>
+                              En traitement
+                            </span>
+                          </t>
+                          <!-- acceptee -->
+                          <t t-elif="cand.statut == 'acceptee'">
+                            <span style="display:inline-flex;align-items:center;gap:5px;background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                              </svg>
+                              Acceptée
+                            </span>
+                          </t>
+                          <!-- refusee -->
+                          <t t-elif="cand.statut == 'refusee'">
+                            <span style="display:inline-flex;align-items:center;gap:5px;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                              </svg>
+                              Refusée
+                            </span>
+                          </t>
+                          <!-- annulee -->
+                          <t t-else="">
+                            <span style="display:inline-flex;align-items:center;gap:5px;background:#f5f5f5;color:#888;border:1px solid #ddd;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;">
+                              Annulée
+                            </span>
+                          </t>
+                        </td>
+                      </tr>
+                      <!-- Motif de refus si présent -->
+                      <t t-if="cand.statut == 'refusee' and cand.motif_refus">
+                        <tr style="background:#fffaf9;">
+                          <td colspan="5" style="padding:8px 12px 14px 56px;">
+                            <div style="font-size:12px;color:#9b5050;background:#fdecea;border-left:3px solid #c0392b;padding:8px 12px;border-radius:0 6px 6px 0;">
+                              <strong>Motif :</strong> <t t-esc="cand.motif_refus"/>
+                            </div>
+                          </td>
+                        </tr>
+                      </t>
+                    </t>
+                  </tbody>
+                </table>
+              </t>
+
+              <t t-else="">
+                <div style="text-align:center;padding:48px 24px;color:#b0a4c0;">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 16px;display:block;opacity:.4;">
+                    <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
+                  </svg>
+                  <p style="font-size:15px;margin:0 0 12px;">Vous n'avez encore postulé à aucune offre.</p>
+                  <a href="/iit/offres" class="iit-btn iit-btn--primary">Voir les offres disponibles</a>
+                </div>
+              </t>
+            </div>
+
+            <!-- Footer -->
+            <div class="iit-footer">
+              IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+</odoo>

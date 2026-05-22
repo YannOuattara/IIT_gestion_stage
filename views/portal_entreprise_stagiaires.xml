@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_entreprise_stagiaires" name="IIT - Mes stagiaires">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_entreprise_dashboard.css"/>
+                <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_entreprise_candidatures.css"/>
+                <style>
+                    .iit-corp-tile{position:relative!important}
+                    .iit-corp-dropdown{
+                        position:absolute;top:calc(100% + 8px);right:0;
+                        background:#fff;border:1px solid #e8e2ec;
+                        border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.15);
+                        min-width:180px;z-index:9999;overflow:hidden;
+                    }
+                    .iit-corp-dropdown__item{
+                        display:flex;align-items:center;gap:9px;
+                        padding:11px 15px;font-size:13px;color:#3d3444;
+                        text-decoration:none;transition:background .12s;white-space:nowrap;
+                    }
+                    .iit-corp-dropdown__item:hover{background:#f3edf1;color:#714B67}
+                    .iit-corp-dropdown__item--danger{color:#dc2626}
+                    .iit-corp-dropdown__item--danger:hover{background:#fee2e2;color:#dc2626}
+                    .iit-corp-dropdown__sep{height:1px;background:#e8e2ec;margin:3px 0}
+                    .iit-stage-statut{
+                        display:inline-block;padding:3px 10px;border-radius:20px;
+                        font-size:11.5px;font-weight:600;
+                    }
+                    .iit-s-planifie{background:#fef9c3;color:#92400e}
+                    .iit-s-en_cours{background:#dcfce7;color:#16a34a}
+                    .iit-s-termine{background:#e0e7ff;color:#3730a3}
+                    .iit-s-valide{background:#d1fae5;color:#065f46}
+                    .iit-s-abandonne{background:#fee2e2;color:#dc2626}
+                    .iit-enc-select{
+                        padding:6px 10px;border:1px solid #ddd5e8;border-radius:8px;
+                        font-size:13px;color:#3d3444;background:#fff;cursor:pointer;
+                        min-width:180px;
+                    }
+                    .iit-enc-select:focus{outline:none;border-color:#714B67}
+                    .iit-assign-btn{
+                        padding:6px 14px;background:#714B67;color:#fff;
+                        border:none;border-radius:8px;font-size:12.5px;font-weight:600;
+                        cursor:pointer;transition:.12s;
+                    }
+                    .iit-assign-btn:hover{background:#5d3a55}
+                    .iit-no-enc{color:#9b8fa4;font-size:12.5px;font-style:italic}
+                </style>
+            </t>
+            <t t-set="body_classname" t-value="'iit-portal'"/>
+
+            <header class="iit-topnav">
+                <div class="iit-logo-block"><div class="iit-logo-mark">IIT</div></div>
+                <div class="iit-brand-title">IIT Stages</div>
+                <nav class="iit-nav-links">
+                    <a href="/iit/entreprise">Tableau de bord</a>
+                    <a href="/iit/entreprise/offres">Mes offres</a>
+                    <a href="/iit/entreprise/candidatures">Candidatures</a>
+                    <a href="/iit/entreprise/stagiaires" class="active">Stagiaires</a>
+                    <a href="/iit/entreprise/parametres">Paramètres</a>
+                </nav>
+                <div class="iit-nav-right">
+                    <div class="iit-bell">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                            <path d="M10 21a2 2 0 0 0 4 0"/>
+                        </svg>
+                        <t t-if="nb_notifications">
+                            <span class="iit-notif-count"><t t-esc="nb_notifications"/></span>
+                        </t>
+                    </div>
+                    <div class="iit-corp-tile" id="iitCorpTile">
+                        <div class="iit-corp-init">
+                            <t t-esc="entreprise.nom[:3].upper() if entreprise else 'ENT'"/>
+                        </div>
+                        <div class="iit-corp-meta">
+                            <div class="n"><t t-esc="entreprise.nom if entreprise else 'Entreprise'"/></div>
+                            <div class="s">Entreprise</div>
+                        </div>
+                        <div class="iit-corp-dropdown" id="iitCorpDropdown" style="display:none">
+                            <a href="/iit/entreprise/parametres" class="iit-corp-dropdown__item">Paramètres</a>
+                            <div class="iit-corp-dropdown__sep"/>
+                            <a href="/web/session/logout" class="iit-corp-dropdown__item iit-corp-dropdown__item--danger">Déconnexion</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="iit-body">
+                <aside class="iit-sidebar">
+                    <a href="/iit/entreprise" class="iit-side-btn" title="Tableau de bord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+                            <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+                            <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/offres" class="iit-side-btn" title="Mes offres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="13" rx="2"/>
+                            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+                            <path d="M3 12h18"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/candidatures" class="iit-side-btn" title="Candidatures">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="8" r="3.5"/>
+                            <path d="M2 20a7 7 0 0 1 14 0"/>
+                            <circle cx="17.5" cy="9" r="2.8"/>
+                            <path d="M16 20a6 6 0 0 1 6-6"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/stagiaires" class="iit-side-btn active" title="Stagiaires">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </a>
+                    <a href="/iit/entreprise/parametres" class="iit-side-btn" title="Paramètres">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                    </a>
+                </aside>
+
+                <main class="iit-main">
+                    <div class="iit-page-h-row fadeIn">
+                        <div>
+                            <h1>Mes stagiaires
+                                <span class="iit-count-pill"><t t-esc="len(stages)"/> stage(s)</span>
+                            </h1>
+                            <div class="sub">Suivez vos stagiaires et affectez-leur un encadreur entreprise</div>
+                        </div>
+                        <a href="/iit/entreprise/parametres" class="iit-btn-primary-sm" style="align-self:center;font-size:12.5px">
+                            Gérer les encadreurs →
+                        </a>
+                    </div>
+
+                    <t t-if="success">
+                        <div class="iit-alert iit-alert-success" style="margin-bottom:16px">
+                            Encadreur affecté avec succès.
+                        </div>
+                    </t>
+                    <t t-if="error">
+                        <div class="iit-alert iit-alert-error" style="margin-bottom:16px">
+                            <t t-esc="error"/>
+                        </div>
+                    </t>
+
+                    <t t-if="not encadreurs">
+                        <div class="iit-alert" style="background:#fef9c3;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13.5px">
+                            <strong>Aucun encadreur enregistré.</strong>
+                            Avant d'affecter un encadreur, créez-en un depuis
+                            <a href="/iit/entreprise/parametres" style="color:#714B67;font-weight:600">Paramètres → Équipe d'encadrement</a>.
+                        </div>
+                    </t>
+
+                    <t t-if="stages">
+                        <div class="card slideIn">
+                            <div class="iit-table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Étudiant</th>
+                                            <th>Sujet du stage</th>
+                                            <th>Période</th>
+                                            <th>Statut</th>
+                                            <th>Encadreur entreprise</th>
+                                            <th class="right">Affecter</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="stages" t-as="stage">
+                                            <tr>
+                                                <td>
+                                                    <div style="font-weight:600;color:#3d3444">
+                                                        <t t-esc="stage.etudiant_id.name if stage.etudiant_id else '—'"/>
+                                                    </div>
+                                                    <div style="font-size:12px;color:#9b8fa4">
+                                                        <t t-esc="stage.etudiant_id.filiere_id.nom if stage.etudiant_id and stage.etudiant_id.filiere_id else ''"/>
+                                                    </div>
+                                                </td>
+                                                <td style="color:#3d3444"><t t-esc="stage.sujet"/></td>
+                                                <td style="font-size:12.5px;color:#6b7280">
+                                                    <t t-esc="str(stage.date_debut)"/> →<br/>
+                                                    <t t-esc="str(stage.date_fin)"/>
+                                                </td>
+                                                <td>
+                                                    <t t-if="stage.statut == 'planifie'">
+                                                        <span class="iit-stage-statut iit-s-planifie">Planifié</span>
+                                                    </t>
+                                                    <t t-elif="stage.statut == 'en_cours'">
+                                                        <span class="iit-stage-statut iit-s-en_cours">En cours</span>
+                                                    </t>
+                                                    <t t-elif="stage.statut == 'termine'">
+                                                        <span class="iit-stage-statut iit-s-termine">Terminé</span>
+                                                    </t>
+                                                    <t t-elif="stage.statut == 'valide'">
+                                                        <span class="iit-stage-statut iit-s-valide">Validé</span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="iit-stage-statut iit-s-abandonne">Abandonné</span>
+                                                    </t>
+                                                </td>
+                                                <td>
+                                                    <t t-if="stage.encadreur_entreprise_id">
+                                                        <div style="font-weight:600;color:#3d3444;font-size:13px">
+                                                            <t t-esc="stage.encadreur_entreprise_id.name"/>
+                                                        </div>
+                                                        <div style="font-size:11.5px;color:#9b8fa4">
+                                                            <t t-esc="stage.encadreur_entreprise_id.poste"/>
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="iit-no-enc">Non affecté</span>
+                                                    </t>
+                                                </td>
+                                                <td>
+                                                    <t t-if="stage.encadreur_entreprise_id">
+                                                        <!-- Encadreur déjà affecté → grisé -->
+                                                        <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;">
+                                                            <select class="iit-enc-select" disabled="disabled" style="opacity:0.5;cursor:not-allowed;">
+                                                                <option>
+                                                                    <t t-esc="stage.encadreur_entreprise_id.name"/> (<t t-esc="stage.encadreur_entreprise_id.poste"/>)
+                                                                </option>
+                                                            </select>
+                                                            <button type="button" class="iit-assign-btn" disabled="disabled"
+                                                                    style="background:#f0ecf4;color:#b0a4b8;cursor:not-allowed;border:none;">
+                                                                Affecté
+                                                            </button>
+                                                        </div>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <!-- Pas encore affecté → formulaire actif -->
+                                                        <form t-attf-action="/iit/entreprise/stage/#{stage.id}/affecter"
+                                                              method="post" style="display:flex;gap:8px;align-items:center;justify-content:flex-end">
+                                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                            <select name="encadreur_id" class="iit-enc-select">
+                                                                <option value="">— Aucun —</option>
+                                                                <t t-foreach="encadreurs" t-as="enc">
+                                                                    <option t-att-value="enc.id">
+                                                                        <t t-esc="enc.name"/> (<t t-esc="enc.poste"/>)
+                                                                    </option>
+                                                                </t>
+                                                            </select>
+                                                            <button type="submit" class="iit-assign-btn">Affecter</button>
+                                                        </form>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="iit-empty-state">
+                            <div class="iit-empty-ico">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="iit-empty-title">Aucun stagiaire</div>
+                            <div class="iit-empty-sub">Les stagiaires apparaissent ici une fois une candidature acceptée.</div>
+                            <a href="/iit/entreprise/candidatures" class="iit-btn-primary-sm" style="margin-top:12px">Voir les candidatures →</a>
+                        </div>
+                    </t>
+                </main>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    var tile = document.getElementById('iitCorpTile');
+                    var drop = document.getElementById('iitCorpDropdown');
+                    if (tile &amp;&amp; drop) {
+                        tile.addEventListener('click', function (e) {
+                            drop.style.display = drop.style.display === 'block' ? 'none' : 'block';
+                            e.stopPropagation();
+                        });
+                        document.addEventListener('click', function () { drop.style.display = 'none'; });
+                    }
+                });
+            </script>
+        </t>
+    </template>
+</odoo>

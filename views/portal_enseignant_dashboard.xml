@@ -205,7 +205,7 @@
                            t-att-data-nom="etudiant.name.lower()"
                            t-att-data-filiere="etudiant.filiere_id.nom.lower() if etudiant.filiere_id else ''">
                         <div class="iit-student-row__avatar"
-                             t-attf-style="background: #{etudiant.couleur or '#714B67'}18; border-color: #{etudiant.couleur or '#714B67'}40; color: #{etudiant.couleur or '#714B67'};">
+                             style="background:#71486718;border-color:#71486740;color:#714B67;">
                           <t t-esc="etudiant.name[:2].upper()"/>
                         </div>
                         <div class="iit-student-row__info">

@@ -41,19 +41,19 @@
       <div class="iit-wrapper">
 
         <!-- TOP NAV -->
-        <nav class="iit-topnav">
+        <header class="iit-topnav">
           <div class="iit-logo-block">
             <div class="iit-logo-mark">IIT</div>
           </div>
           <div class="iit-brand-title">IIT Stages</div>
 
-          <div class="iit-nav-links" style="flex:1;display:flex;justify-content:center;gap:4px;">
-            <a href="/iit/entreprise" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Tableau de bord</a>
-            <a href="/iit/entreprise/offre" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Mes offres</a>
-            <a href="/iit/entreprise/candidatures" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Candidatures</a>
-            <a href="#" style="color:rgba(255,255,255,.78);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;">Conventions</a>
-            <a href="/iit/entreprise/parametres" style="color:#fff;background:rgba(255,255,255,.15);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:7px;">Paramètres</a>
-          </div>
+          <nav class="iit-nav-links">
+            <a href="/iit/entreprise">Tableau de bord</a>
+            <a href="/iit/entreprise/offres">Mes offres</a>
+            <a href="/iit/entreprise/candidatures">Candidatures</a>
+            <a href="/iit/entreprise/stagiaires">Stagiaires</a>
+            <a href="/iit/entreprise/parametres" class="active">Paramètres</a>
+          </nav>
 
           <div class="iit-nav-right">
             <div class="iit-bell">
@@ -93,7 +93,7 @@
               </div>
             </div>
           </div>
-        </nav>
+        </header>
 
         <!-- BODY -->
         <div class="iit-body">
@@ -108,7 +108,7 @@
                 <rect x="3" y="16" width="7" height="5" rx="1.5"/>
               </svg>
             </a>
-            <a href="/iit/entreprise/offre" class="iit-side-btn" title="Mes offres">
+            <a href="/iit/entreprise/offres" class="iit-side-btn" title="Mes offres">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="7" width="18" height="13" rx="2"/>
                 <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
@@ -123,10 +123,12 @@
                 <path d="M16 20a6 6 0 0 1 6-6"/>
               </svg>
             </a>
-            <a href="#" class="iit-side-btn" title="Conventions">
+            <a href="/iit/entreprise/stagiaires" class="iit-side-btn" title="Stagiaires">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 3v5h5"/>
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
             </a>
             <a href="/iit/entreprise/parametres" class="iit-side-btn active" title="Paramètres">
@@ -368,6 +370,113 @@
               </div>
 
             </form>
+
+            <!-- ═══ Section Encadreurs ═══ -->
+            <div class="iit-card" style="padding:32px;">
+
+              <div class="iit-section-header" style="margin-bottom:24px;">
+                <div class="iit-section-header__bar"/>
+                <div>
+                  <div class="iit-section-header__title-row">
+                    <span class="iit-section-header__num">4</span>
+                    <h3 class="iit-section-header__title">Équipe d'encadrement</h3>
+                  </div>
+                  <p class="iit-section-header__sub">Gérez les encadreurs de votre entreprise qui suivront les stagiaires.</p>
+                </div>
+              </div>
+
+              <t t-if="success == 'encadreur_cree'">
+                <div class="iit-alert iit-alert--success" style="margin-bottom:16px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Encadreur ajouté avec succès.</span>
+                </div>
+              </t>
+
+              <!-- Liste des encadreurs existants -->
+              <t t-if="encadreurs">
+                <div style="margin-bottom:24px;overflow-x:auto">
+                  <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                    <thead>
+                      <tr style="background:#f8f5fb">
+                        <th style="padding:10px 14px;text-align:left;color:#9b8fa4;font-weight:600;border-bottom:1px solid #ede8f1">Nom</th>
+                        <th style="padding:10px 14px;text-align:left;color:#9b8fa4;font-weight:600;border-bottom:1px solid #ede8f1">Poste</th>
+                        <th style="padding:10px 14px;text-align:left;color:#9b8fa4;font-weight:600;border-bottom:1px solid #ede8f1">Email</th>
+                        <th style="padding:10px 14px;text-align:left;color:#9b8fa4;font-weight:600;border-bottom:1px solid #ede8f1">Téléphone</th>
+                        <th style="padding:10px 14px;text-align:right;color:#9b8fa4;font-weight:600;border-bottom:1px solid #ede8f1">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <t t-foreach="encadreurs" t-as="enc">
+                        <tr style="border-bottom:1px solid #f3eef7">
+                          <td style="padding:11px 14px;color:#3d3444;font-weight:500">
+                            <t t-esc="enc.name"/>
+                          </td>
+                          <td style="padding:11px 14px;color:#6b7280"><t t-esc="enc.poste"/></td>
+                          <td style="padding:11px 14px;color:#6b7280"><t t-esc="enc.email or '—'"/></td>
+                          <td style="padding:11px 14px;color:#6b7280"><t t-esc="enc.telephone or '—'"/></td>
+                          <td style="padding:11px 14px;text-align:right">
+                            <form t-attf-action="/iit/entreprise/encadreur/#{enc.id}/supprimer"
+                                  method="post" style="display:inline"
+                                  onsubmit="return confirm('Supprimer cet encadreur ?')">
+                              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                              <button type="submit" style="background:none;border:none;cursor:pointer;color:#dc2626;font-size:12px;padding:4px 8px;border-radius:6px;background:#fee2e2">
+                                Supprimer
+                              </button>
+                            </form>
+                          </td>
+                        </tr>
+                      </t>
+                    </tbody>
+                  </table>
+                </div>
+              </t>
+              <t t-else="">
+                <p style="color:#9b8fa4;font-size:13.5px;margin-bottom:20px">Aucun encadreur enregistré pour l'instant.</p>
+              </t>
+
+              <!-- Formulaire d'ajout -->
+              <div style="background:#f8f5fb;border-radius:12px;padding:22px;border:1px solid #ede8f1">
+                <h4 style="margin:0 0 16px;font-size:14px;color:#3d3444;font-weight:600">Ajouter un encadreur</h4>
+                <form method="post" action="/iit/entreprise/encadreur/creer">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Nom <span style="color:#e03">*</span></label>
+                      <input type="text" name="enc_nom" class="iit-form-input" placeholder="Dupont" required="required"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Prénom <span style="color:#e03">*</span></label>
+                      <input type="text" name="enc_prenom" class="iit-form-input" placeholder="Jean" required="required"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Poste <span style="color:#e03">*</span></label>
+                      <input type="text" name="enc_poste" class="iit-form-input" placeholder="Chef de projet" required="required"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Téléphone</label>
+                      <input type="tel" name="enc_telephone" class="iit-form-input" placeholder="+225 07 00 00 00 00"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Email (accès portail)</label>
+                      <input type="email" name="enc_email" class="iit-form-input" placeholder="jean.dupont@entreprise.com"/>
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12px;font-weight:600;color:#6b7280;margin-bottom:4px">Mot de passe portail</label>
+                      <input type="password" name="enc_password" class="iit-form-input" placeholder="Laisser vide si pas d'accès portail"/>
+                    </div>
+                  </div>
+                  <div style="text-align:right">
+                    <button type="submit" class="iit-btn iit-btn--primary" style="font-size:13px">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                      </svg>
+                      Ajouter l'encadreur
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+            </div>
 
             <div class="iit-footer">
               IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam

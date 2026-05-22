@@ -51,13 +51,20 @@
                             </group>
                         </group>
                         <group string="Lettre de motivation">
+                            <field name="lettre_motivation_fichier"
+                                filename="lettre_motivation_nom"
+                                widget="binary"
+                                string="Fichier (PDF/DOC)"
+                            />
+                            <field name="lettre_motivation_nom" string="Nom du fichier"/>
                             <field name="lettre_motivation"
                                 nolabel="1"
-                                placeholder="Lettre de motivation..."
+                                placeholder="Ou saisir la lettre ici..."
+                                invisible="lettre_motivation_fichier != False"
                             />
                         </group>
                         <group string="CV">
-                            <field name="cv" filename="cv_nom"/>
+                            <field name="cv" filename="cv_nom" widget="binary"/>
                             <field name="cv_nom"/>
                         </group>
                     </sheet>

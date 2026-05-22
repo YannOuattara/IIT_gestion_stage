@@ -3,20 +3,10 @@
   <template id="portal_dossier" name="IIT Stages — Mon dossier de stage">
     <t t-call="web.layout">
       <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
         <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_dossier.css"/>
       </t>
       <t t-set="additional_title">IIT Stages — Mon dossier de stage</t>
-
-      <style>
-        html,body{margin:0;padding:0}
-        .iit-wrapper{display:flex;flex-direction:column;min-height:100vh;overflow:visible!important;height:auto!important;background:#f4f2f6;font-family:'Inter',sans-serif}
-        .iit-body{display:flex;overflow:visible!important;align-items:flex-start}
-        .iit-sidebar{width:64px;background:#fff;border-right:1px solid #ede8f1;display:flex;flex-direction:column;padding:12px 0;flex-shrink:0;position:sticky;top:0;align-self:flex-start;min-height:100vh}
-        .iit-sidebar__item{display:flex;align-items:center;justify-content:center;padding:9px 0;margin:1px 8px;border-radius:8px;color:#9b8fa4;text-decoration:none;transition:all .15s}
-        .iit-sidebar__item:hover{background:#f8f5fa;color:#714B67}
-        .iit-sidebar__item--active{background:rgba(113,75,103,.12);color:#714B67}
-        .iit-dossier-main{flex:1;overflow:visible!important;padding:28px 36px;display:flex;flex-direction:column;gap:22px}
-      </style>
 
       <div class="iit-wrapper">
 
@@ -49,7 +39,7 @@
               </div>
               <div class="iit-topnav__user-info">
                 <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
-                <span class="iit-topnav__user-role">Étudiant</span>
+                <span class="iit-topnav__user-role">Étudiant<t t-if="etudiant.filiere_id"> · <t t-esc="etudiant.filiere_id.nom"/></t><t t-if="etudiant.niveau"> · <t t-esc="etudiant.niveau"/></t></span>
               </div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 9l6 6 6-6"/>
@@ -91,6 +81,11 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                 <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/candidatures" class="iit-sidebar__item" title="Mes candidatures">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
               </svg>
             </a>
             <a href="/iit/dossier" class="iit-sidebar__item iit-sidebar__item--active" title="Mon dossier">
@@ -526,49 +521,76 @@
               <!-- Documents -->
               <div class="iit-card">
                 <div class="iit-card__header">
-                  <h3 class="iit-card__title">Documents</h3>
+                  <h3 class="iit-card__title">Documents du dossier</h3>
                   <span class="iit-card__subtitle">
-                    <t t-esc="len(documents)"/> fichier<t t-if="len(documents) != 1">s</t>
+                    <t t-esc="len(documents)"/> déposé<t t-if="len(documents) != 1">s</t>
                   </span>
                 </div>
+
+                <!-- Message succès -->
+                <t t-if="request.params.get('success') == 'document_depose'">
+                  <div style="background:#e8f7ef;border:1px solid #c8ead8;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:#2e7d5e;">
+                    ✓ Document déposé avec succès.
+                  </div>
+                </t>
+                <t t-if="request.params.get('error') == 'pas_de_stage'">
+                  <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:#dc2626;">
+                    Aucun stage actif trouvé.
+                  </div>
+                </t>
+
                 <div class="iit-doc-list">
-                  <t t-if="documents">
-                    <t t-foreach="documents" t-as="doc">
-                      <div class="iit-doc-row">
-                        <!-- Icône fichier -->
-                        <div t-attf-class="iit-doc-row__icon #{doc.statut == 'valide' and 'iit-doc-row__icon--valid' or 'iit-doc-row__icon--pending'}">
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                          </svg>
-                          <div class="iit-doc-row__icon-label">PDF</div>
-                        </div>
 
-                        <!-- Infos doc -->
-                        <div class="iit-doc-row__info">
-                          <div class="iit-doc-row__name"><t t-esc="doc.nom"/></div>
-                          <div class="iit-doc-row__meta">
-                            <t t-if="doc.statut == 'valide'">
-                              <span class="iit-badge iit-badge--green iit-badge--xs">Validé</span>
-                            </t>
-                            <t t-elif="doc.statut == 'depose'">
-                              <span class="iit-badge iit-badge--blue iit-badge--xs">Déposé</span>
-                            </t>
-                            <t t-else="">
-                              <span class="iit-badge iit-badge--orange iit-badge--xs">À déposer</span>
-                            </t>
-                            <t t-if="doc.taille">
-                              <span class="iit-doc-row__size"><t t-esc="doc.taille"/></span>
-                            </t>
-                          </div>
-                        </div>
+                  <!-- Pour chaque type de document requis -->
+                  <t t-foreach="[
+                      ('demande_stage',        'Demande de stage'),
+                      ('convention',           'Convention de stage'),
+                      ('rapport_intermediaire','Rapport intermédiaire'),
+                      ('rapport_final',        'Rapport final'),
+                    ]" t-as="type_info">
 
-                        <!-- Action -->
-                        <t t-if="doc.statut in ['valide', 'depose'] and doc.fichier">
-                          <a t-attf-href="/iit/document/#{doc.id}/download"
+                    <!-- Chercher si ce type existe déjà -->
+                    <t t-set="doc_existant" t-value="documents.filtered(lambda d: d.type_document == type_info[0])[:1]"/>
+
+                    <div class="iit-doc-row" style="flex-wrap:wrap;gap:8px;">
+                      <!-- Icône -->
+                      <div t-attf-class="iit-doc-row__icon #{doc_existant and doc_existant.statut == 'valide' and 'iit-doc-row__icon--valid' or doc_existant and 'iit-doc-row__icon--pending' or 'iit-doc-row__icon--pending'}">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                          <polyline points="14 2 14 8 20 8"/>
+                          <line x1="16" y1="13" x2="8" y2="13"/>
+                          <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                        <div class="iit-doc-row__icon-label">PDF</div>
+                      </div>
+
+                      <!-- Infos -->
+                      <div class="iit-doc-row__info">
+                        <div class="iit-doc-row__name"><t t-esc="type_info[1]"/></div>
+                        <div class="iit-doc-row__meta">
+                          <t t-if="doc_existant and doc_existant.statut == 'valide'">
+                            <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
+                          </t>
+                          <t t-elif="doc_existant and doc_existant.statut == 'rejete'">
+                            <span class="iit-badge iit-badge--xs" style="background:#fee2e2;color:#dc2626;">Rejeté</span>
+                          </t>
+                          <t t-elif="doc_existant">
+                            <span class="iit-badge iit-badge--blue iit-badge--xs">Déposé — en attente</span>
+                          </t>
+                          <t t-else="">
+                            <span class="iit-badge iit-badge--orange iit-badge--xs">À déposer</span>
+                          </t>
+                          <t t-if="doc_existant and doc_existant.taille">
+                            <span class="iit-doc-row__size"><t t-esc="doc_existant.taille"/> Ko</span>
+                          </t>
+                        </div>
+                      </div>
+
+                      <!-- Actions -->
+                      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+                        <!-- Télécharger si déposé -->
+                        <t t-if="doc_existant and doc_existant.fichier">
+                          <a t-attf-href="/iit/document/#{doc_existant.id}/download"
                              class="iit-doc-row__action iit-doc-row__action--download"
                              title="Télécharger">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -578,23 +600,87 @@
                             </svg>
                           </a>
                         </t>
-                        <t t-else="">
-                          <a href="/iit/rapport/deposer"
-                             class="iit-doc-row__action iit-doc-row__action--upload">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                              <polyline points="17 8 12 3 7 8"/>
-                              <line x1="12" y1="3" x2="12" y2="15"/>
-                            </svg>
-                            Uploader
-                          </a>
+
+                        <!-- Upload si pas validé -->
+                        <t t-if="not doc_existant or doc_existant.statut in ['rejete']">
+                          <form method="post" action="/iit/dossier/document/uploader"
+                                enctype="multipart/form-data"
+                                style="display:inline;">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="type_document" t-att-value="type_info[0]"/>
+                            <input type="hidden" name="nom" t-att-value="type_info[1]"/>
+                            <label t-attf-for="file_#{type_info[0]}"
+                                   class="iit-doc-row__action iit-doc-row__action--upload"
+                                   style="cursor:pointer;">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                              </svg>
+                              Déposer
+                            </label>
+                            <input t-attf-id="file_#{type_info[0]}" type="file" name="fichier"
+                                   accept=".pdf,.doc,.docx"
+                                   style="display:none;"
+                                   onchange="this.form.submit()"/>
+                          </form>
                         </t>
                       </div>
-                    </t>
+                    </div>
                   </t>
-                  <t t-else="">
-                    <p class="iit-empty">Aucun document dans votre dossier.</p>
+
+                  <!-- Autres documents déposés (type=autre) -->
+                  <t t-foreach="documents.filtered(lambda d: d.type_document == 'autre')" t-as="doc">
+                    <div class="iit-doc-row">
+                      <div class="iit-doc-row__icon iit-doc-row__icon--valid">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                          <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <div class="iit-doc-row__icon-label">PDF</div>
+                      </div>
+                      <div class="iit-doc-row__info">
+                        <div class="iit-doc-row__name"><t t-esc="doc.nom"/></div>
+                        <div class="iit-doc-row__meta">
+                          <span class="iit-badge iit-badge--gray iit-badge--xs">Autre</span>
+                        </div>
+                      </div>
+                      <t t-if="doc.fichier">
+                        <a t-attf-href="/iit/document/#{doc.id}/download"
+                           class="iit-doc-row__action iit-doc-row__action--download" title="Télécharger">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                          </svg>
+                        </a>
+                      </t>
+                    </div>
                   </t>
+
+                  <!-- Ajouter un document libre -->
+                  <div style="margin-top:10px;padding-top:10px;border-top:1px solid #f0ecf4;">
+                    <form method="post" action="/iit/dossier/document/uploader"
+                          enctype="multipart/form-data"
+                          style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                      <input type="hidden" name="type_document" value="autre"/>
+                      <input type="text" name="nom" placeholder="Nom du document..."
+                             style="flex:1;min-width:140px;height:34px;border:1.5px solid #e0dce6;border-radius:8px;padding:0 10px;font-size:12.5px;font-family:Inter,sans-serif;outline:none;"
+                             required="required"/>
+                      <label for="file_autre" class="iit-doc-row__action iit-doc-row__action--upload" style="cursor:pointer;height:34px;">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                          <polyline points="17 8 12 3 7 8"/>
+                          <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Ajouter un document
+                      </label>
+                      <input id="file_autre" type="file" name="fichier" accept=".pdf,.doc,.docx"
+                             style="display:none;" onchange="this.form.submit()"/>
+                    </form>
+                  </div>
+
                 </div>
               </div>
 

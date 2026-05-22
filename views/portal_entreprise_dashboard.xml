@@ -34,9 +34,9 @@
                 <div class="iit-brand-title">IIT Stages</div>
                 <nav class="iit-nav-links">
                     <a href="/iit/entreprise" class="active">Tableau de bord</a>
-                    <a href="/iit/entreprise/offre">Mes offres</a>
+                    <a href="/iit/entreprise/offres">Mes offres</a>
                     <a href="/iit/entreprise/candidatures">Candidatures</a>
-                    <a href="#">Conventions</a>
+                    <a href="/iit/entreprise/stagiaires">Stagiaires</a>
                     <a href="/iit/entreprise/parametres">Paramètres</a>
                 </nav>
                 <div class="iit-nav-right">
@@ -90,7 +90,7 @@
                             <rect x="3" y="16" width="7" height="5" rx="1.5"/>
                         </svg>
                     </a>
-                    <a href="/iit/entreprise/offre" class="iit-side-btn" title="Mes offres">
+                    <a href="/iit/entreprise/offres" class="iit-side-btn" title="Mes offres">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="7" width="18" height="13" rx="2"/>
                             <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
@@ -105,11 +105,12 @@
                             <path d="M16 20a6 6 0 0 1 6-6"/>
                         </svg>
                     </a>
-                    <a href="#" class="iit-side-btn" title="Conventions">
+                    <a href="/iit/entreprise/stagiaires" class="iit-side-btn" title="Stagiaires">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-                            <path d="M14 3v5h5"/>
-                            <line x1="9" y1="13" x2="15" y2="13"/>
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                             <line x1="9" y1="17" x2="13" y2="17"/>
                         </svg>
                     </a>
@@ -214,7 +215,7 @@
                                     </svg>
                                     Nouvelle offre
                                 </a>
-                                <a href="/iit/entreprise/offre" class="iit-link-btn">Voir tout →</a>
+                                <a href="/iit/entreprise/offres" class="iit-link-btn">Voir tout →</a>
                             </div>
                         </div>
                         <div class="iit-table-wrap">
@@ -267,7 +268,7 @@
                                             </td>
                                             <td>
                                                 <div class="iit-row-actions">
-                                                    <a t-attf-href="/iit/entreprise/offre/#{offre.id}" class="iit-icon-btn" title="Voir">
+                                                    <a t-attf-href="/iit/entreprise/offre/#{offre.id}/modifier" class="iit-icon-btn" title="Voir">
                                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
                                                             <circle cx="12" cy="12" r="3"/>
@@ -279,6 +280,21 @@
                                                             <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
                                                         </svg>
                                                     </a>
+                                                    <form t-attf-action="/iit/entreprise/offre/#{offre.id}/action"
+                                                          method="post" style="display:inline"
+                                                          onsubmit="return confirm('Supprimer cette offre définitivement ?')">
+                                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                        <input type="hidden" name="action" value="supprimer"/>
+                                                        <button type="submit" class="iit-icon-btn iit-icon-btn-danger" title="Supprimer"
+                                                                style="background:none;border:none;cursor:pointer;padding:0">
+                                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                                <polyline points="3 6 5 6 21 6"/>
+                                                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                                                                <path d="M10 11v6"/><path d="M14 11v6"/>
+                                                                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                                                            </svg>
+                                                        </button>
+                                                    </form>
                                                 </div>
                                             </td>
                                         </tr>

@@ -26,6 +26,7 @@
               </a>
             </li>
             <li><a href="/iit/offres" class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
             <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
             <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
             <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
@@ -51,7 +52,7 @@
                 <span class="iit-topnav__username">
                   <t t-esc="request.env.user.name"/>
                 </span>
-                <span class="iit-topnav__user-role">Étudiant · GL L3</span>
+                <span class="iit-topnav__user-role">Étudiant<t t-if="etudiant.filiere_id"> · <t t-esc="etudiant.filiere_id.nom"/></t><t t-if="etudiant.niveau"> · <t t-esc="etudiant.niveau"/></t></span>
               </div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -98,6 +99,13 @@
                    stroke-linejoin="round">
                 <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                 <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/candidatures" class="iit-sidebar__item" title="Mes candidatures">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                   stroke-linejoin="round">
+                <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
               </svg>
             </a>
             <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">
@@ -169,7 +177,21 @@
                   </div>
                 </div>
                 <t t-if="stage">
-                  <span class="iit-badge iit-badge--green">En cours</span>
+                  <t t-if="stage.statut == 'planifie'">
+                    <span class="iit-badge iit-badge--orange">Planifié</span>
+                  </t>
+                  <t t-elif="stage.statut == 'en_cours'">
+                    <span class="iit-badge iit-badge--green">En cours</span>
+                  </t>
+                  <t t-elif="stage.statut == 'termine'">
+                    <span class="iit-badge iit-badge--blue">Terminé</span>
+                  </t>
+                  <t t-elif="stage.statut == 'valide'">
+                    <span class="iit-badge" style="background:#f0ebff;color:#6200ea;border:1px solid #d0b8ff;">Validé ✓</span>
+                  </t>
+                  <t t-else="">
+                    <span class="iit-badge" style="background:#f5f5f5;color:#888;">Abandonné</span>
+                  </t>
                 </t>
                 <t t-else="">
                   <span class="iit-badge iit-badge--orange">Non démarré</span>
@@ -227,7 +249,15 @@
                     </svg>
                   </div>
                 </div>
-                <span class="iit-badge iit-badge--orange">En attente</span>
+                <t t-if="rapport_final and rapport_final.statut == 'valide'">
+                  <span class="iit-badge iit-badge--green">Validé</span>
+                </t>
+                <t t-elif="rapport_final and rapport_final.statut in ['depose', 'en_cours_correction']">
+                  <span class="iit-badge iit-badge--blue">En révision</span>
+                </t>
+                <t t-else="">
+                  <span class="iit-badge iit-badge--orange">À déposer</span>
+                </t>
               </div>
 
               <!-- Soutenance -->
@@ -266,6 +296,90 @@
             </div>
             <!-- /Metric cards -->
 
+            <!-- Stepper progression du stage -->
+            <t t-if="stage">
+              <div class="iit-card" style="margin-bottom:20px;">
+                <div class="iit-card__header">
+                  <h3 class="iit-card__title">Progression du stage</h3>
+                  <span style="font-size:12px;color:#9b8ab0;">
+                    <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                  </span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0;padding:20px 8px 8px;">
+
+                  <!-- Étape 1 : Planifié -->
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+                    <div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+                      background:#7c4dff;color:#fff;border:2px solid #7c4dff;">
+                      1
+                    </div>
+                    <div style="margin-top:8px;font-size:12px;font-weight:600;color:#7c4dff;text-align:center;">Planifié</div>
+                  </div>
+
+                  <!-- Ligne 1→2 -->
+                  <t t-if="stage.statut in ['en_cours','termine','valide']">
+                    <div style="flex:1;height:3px;margin-bottom:22px;background:#7c4dff;"/>
+                  </t>
+                  <t t-else="">
+                    <div style="flex:1;height:3px;margin-bottom:22px;background:#e8e0f0;"/>
+                  </t>
+
+                  <!-- Étape 2 : En cours -->
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+                    <div t-attf-style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+                      background:#{stage.statut in ['en_cours','termine','valide'] and '#7c4dff' or '#f0ecf4'};
+                      color:#{stage.statut in ['en_cours','termine','valide'] and '#fff' or '#b0a4c0'};
+                      border:2px solid #{stage.statut in ['en_cours','termine','valide'] and '#7c4dff' or '#e0d8ec'};">
+                      2
+                    </div>
+                    <div t-attf-style="margin-top:8px;font-size:12px;font-weight:600;text-align:center;
+                      color:#{stage.statut in ['en_cours','termine','valide'] and '#7c4dff' or '#b0a4c0'};">
+                      En cours
+                    </div>
+                  </div>
+
+                  <!-- Ligne 2→3 -->
+                  <div t-attf-style="flex:1;height:3px;margin-bottom:22px;
+                    background:#{stage.statut in ['termine','valide'] and '#7c4dff' or '#e8e0f0'};">
+                  </div>
+
+                  <!-- Étape 3 : Terminé -->
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+                    <div t-attf-style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+                      background:#{stage.statut in ['termine','valide'] and '#7c4dff' or '#f0ecf4'};
+                      color:#{stage.statut in ['termine','valide'] and '#fff' or '#b0a4c0'};
+                      border:2px solid #{stage.statut in ['termine','valide'] and '#7c4dff' or '#e0d8ec'};">
+                      3
+                    </div>
+                    <div t-attf-style="margin-top:8px;font-size:12px;font-weight:600;text-align:center;
+                      color:#{stage.statut in ['termine','valide'] and '#7c4dff' or '#b0a4c0'};">
+                      Terminé
+                    </div>
+                  </div>
+
+                  <!-- Ligne 3→4 -->
+                  <div t-attf-style="flex:1;height:3px;margin-bottom:22px;
+                    background:#{stage.statut == 'valide' and '#7c4dff' or '#e8e0f0'};">
+                  </div>
+
+                  <!-- Étape 4 : Validé -->
+                  <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+                    <div t-attf-style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+                      background:#{stage.statut == 'valide' and '#7c4dff' or '#f0ecf4'};
+                      color:#{stage.statut == 'valide' and '#fff' or '#b0a4c0'};
+                      border:2px solid #{stage.statut == 'valide' and '#7c4dff' or '#e0d8ec'};">
+                      ✓
+                    </div>
+                    <div t-attf-style="margin-top:8px;font-size:12px;font-weight:600;text-align:center;
+                      color:#{stage.statut == 'valide' and '#7c4dff' or '#b0a4c0'};">
+                      Validé
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </t>
+
             <!-- Timeline dossier -->
               <div class="iit-card">
                 <div class="iit-card__header">
@@ -273,97 +387,243 @@
                   <a href="/iit/dossier" class="iit-card__action">Voir tout →</a>
                 </div>
                 <div class="iit-timeline">
+
                   <!-- Étape 1 : Convention -->
-                  <div class="iit-timeline__item iit-timeline__item--done">
-                    <div class="iit-timeline__dot-col">
-                      <div class="iit-timeline__dot iit-timeline__dot--done">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                             stroke-linejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
+                  <t t-if="convention">
+                    <div class="iit-timeline__item iit-timeline__item--done">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--done">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line iit-timeline__line--done"/>
                       </div>
-                      <div class="iit-timeline__line iit-timeline__line--done"/>
-                    </div>
-                    <div class="iit-timeline__content iit-timeline__content--done">
-                      <div class="iit-timeline__content-title">Convention signée</div>
-                      <div class="iit-timeline__content-sub">
-                        <t t-if="convention">
-                          Validée le <t t-esc="convention.date_signature_iit"/>
-                        </t>
-                        <t t-else="">En attente de signature</t>
+                      <div class="iit-timeline__content iit-timeline__content--done">
+                        <div class="iit-timeline__content-title">Convention signée</div>
+                        <div class="iit-timeline__content-sub">Signée le <t t-esc="convention.date_signature_iit"/></div>
                       </div>
                     </div>
-                  </div>
+                  </t>
+                  <t t-else="">
+                    <div class="iit-timeline__item iit-timeline__item--pending">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--pending">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line"/>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--pending">
+                        <div class="iit-timeline__content-title">Convention</div>
+                        <div class="iit-timeline__content-sub">En attente de signature</div>
+                      </div>
+                    </div>
+                  </t>
 
                   <!-- Étape 2 : Rapport intermédiaire -->
-                  <div class="iit-timeline__item iit-timeline__item--done">
-                    <div class="iit-timeline__dot-col">
-                      <div class="iit-timeline__dot iit-timeline__dot--done">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                             stroke-linejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
+                  <t t-if="rapport_intermediaire and rapport_intermediaire.statut == 'valide'">
+                    <div class="iit-timeline__item iit-timeline__item--done">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--done">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line iit-timeline__line--done"/>
                       </div>
-                      <div class="iit-timeline__line iit-timeline__line--done"/>
-                    </div>
-                    <div class="iit-timeline__content iit-timeline__content--done">
-                      <div class="iit-timeline__content-title">Rapport intermédiaire validé</div>
-                      <div class="iit-timeline__content-sub">
-                        <t t-if="rapport_intermediaire">
-                          Validé le <t t-esc="rapport_intermediaire.date_depot"/>
-                        </t>
-                        <t t-else="">Non déposé</t>
+                      <div class="iit-timeline__content iit-timeline__content--done">
+                        <div class="iit-timeline__content-title">Rapport intermédiaire validé</div>
+                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_intermediaire.date_depot"/></div>
                       </div>
                     </div>
-                  </div>
+                  </t>
+                  <t t-elif="rapport_intermediaire">
+                    <div class="iit-timeline__item iit-timeline__item--progress">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--progress">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line"/>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--progress">
+                        <div class="iit-timeline__content-title">Rapport intermédiaire</div>
+                        <div class="iit-timeline__content-sub">Déposé — en attente de validation</div>
+                      </div>
+                    </div>
+                  </t>
+                  <t t-else="">
+                    <div class="iit-timeline__item iit-timeline__item--pending">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--pending">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line"/>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--pending">
+                        <div class="iit-timeline__content-title">Rapport intermédiaire</div>
+                        <div class="iit-timeline__content-sub">Non encore déposé</div>
+                      </div>
+                    </div>
+                  </t>
 
                   <!-- Étape 3 : Rapport final -->
-                  <div class="iit-timeline__item iit-timeline__item--progress">
-                    <div class="iit-timeline__dot-col">
-                      <div class="iit-timeline__dot iit-timeline__dot--progress">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                             stroke-linejoin="round">
-                          <circle cx="12" cy="12" r="10"/>
-                          <polyline points="12 6 12 12 16 14"/>
-                        </svg>
+                  <t t-if="rapport_final and rapport_final.statut == 'valide'">
+                    <div class="iit-timeline__item iit-timeline__item--done">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--done">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line iit-timeline__line--done"/>
                       </div>
-                      <div class="iit-timeline__line"/>
-                    </div>
-                    <div class="iit-timeline__content iit-timeline__content--progress">
-                      <div class="iit-timeline__content-title">Rapport final</div>
-                      <div class="iit-timeline__content-sub">
-                        Dépôt avant le
-                        <t t-if="stage"><t t-esc="stage.date_fin"/></t>
+                      <div class="iit-timeline__content iit-timeline__content--done">
+                        <div class="iit-timeline__content-title">Rapport final validé</div>
+                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_final.date_depot"/></div>
                       </div>
                     </div>
-                  </div>
+                  </t>
+                  <t t-elif="rapport_final">
+                    <div class="iit-timeline__item iit-timeline__item--progress">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--progress">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line"/>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--progress">
+                        <div class="iit-timeline__content-title">Rapport final</div>
+                        <div class="iit-timeline__content-sub">Déposé — en attente de validation</div>
+                      </div>
+                    </div>
+                  </t>
+                  <t t-else="">
+                    <div class="iit-timeline__item iit-timeline__item--pending">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--pending">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                          </svg>
+                        </div>
+                        <div class="iit-timeline__line"/>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--pending">
+                        <div class="iit-timeline__content-title">Rapport final</div>
+                        <div class="iit-timeline__content-sub">
+                          Dépôt avant le <t t-if="stage"><t t-esc="stage.date_fin"/></t>
+                        </div>
+                      </div>
+                    </div>
+                  </t>
 
                   <!-- Étape 4 : Soutenance -->
-                  <div class="iit-timeline__item iit-timeline__item--pending">
-                    <div class="iit-timeline__dot-col">
-                      <div class="iit-timeline__dot iit-timeline__dot--pending">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                             stroke-linejoin="round">
-                          <polyline points="9 18 15 12 9 6"/>
-                        </svg>
+                  <t t-if="soutenance">
+                    <div class="iit-timeline__item iit-timeline__item--progress">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--progress">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--progress">
+                        <div class="iit-timeline__content-title">Soutenance</div>
+                        <div class="iit-timeline__content-sub">Planifiée le <t t-esc="soutenance.date_soutenance"/></div>
                       </div>
                     </div>
-                    <div class="iit-timeline__content iit-timeline__content--pending">
-                      <div class="iit-timeline__content-title">Soutenance</div>
-                      <div class="iit-timeline__content-sub">
-                        <t t-if="soutenance">
-                          Planifiée le <t t-esc="soutenance.date_soutenance"/>
-                        </t>
-                        <t t-else="">Non encore planifiée</t>
+                  </t>
+                  <t t-else="">
+                    <div class="iit-timeline__item iit-timeline__item--pending">
+                      <div class="iit-timeline__dot-col">
+                        <div class="iit-timeline__dot iit-timeline__dot--pending">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="iit-timeline__content iit-timeline__content--pending">
+                        <div class="iit-timeline__content-title">Soutenance</div>
+                        <div class="iit-timeline__content-sub">Non encore planifiée</div>
                       </div>
                     </div>
-                  </div>
+                  </t>
+
                 </div>
               </div>
+
+            <!-- Évaluation professionnelle -->
+            <t t-if="evaluation">
+              <div class="iit-card" style="margin-bottom:20px;">
+                <div class="iit-card__header">
+                  <h3 class="iit-card__title">Évaluation professionnelle</h3>
+                  <span style="font-size:12px;color:#9b8ab0;">Soumise par l'encadreur entreprise</span>
+                </div>
+
+                <!-- Note + recommandation -->
+                <div style="display:flex;align-items:center;gap:20px;padding:16px 0 12px;border-bottom:1px solid #f0ecf4;margin-bottom:16px;">
+                  <div style="text-align:center;min-width:80px;">
+                    <div style="font-size:32px;font-weight:800;color:#7c4dff;">
+                      <t t-esc="'%.1f' % evaluation.note_calculee"/>
+                    </div>
+                    <div style="font-size:11px;color:#9b8ab0;font-weight:600;">/ 20</div>
+                  </div>
+                  <div>
+                    <t t-if="evaluation.recommandation == 'favorable'">
+                      <span style="display:inline-flex;align-items:center;gap:5px;background:#e6f9f0;color:#0a7c4a;border:1px solid #a0e4c0;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">
+                        ✓ Recommandation favorable
+                      </span>
+                    </t>
+                    <t t-elif="evaluation.recommandation == 'reserve'">
+                      <span style="display:inline-flex;align-items:center;gap:5px;background:#fff8e6;color:#c87800;border:1px solid #ffe0a0;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">
+                        ~ Recommandation réservée
+                      </span>
+                    </t>
+                    <t t-elif="evaluation.recommandation == 'defavorable'">
+                      <span style="display:inline-flex;align-items:center;gap:5px;background:#fdecea;color:#c0392b;border:1px solid #f5b7b1;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;">
+                        ✗ Recommandation défavorable
+                      </span>
+                    </t>
+                    <t t-if="evaluation.appreciation_texte">
+                      <p style="margin:8px 0 0;font-size:13px;color:#5a4a6e;font-style:italic;">
+                        « <t t-esc="evaluation.appreciation_texte"/> »
+                      </p>
+                    </t>
+                  </div>
+                </div>
+
+                <!-- Critères -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <t t-foreach="[
+                    ('Maîtrise des outils',      evaluation.note_outils),
+                    ('Qualité du travail',        evaluation.note_qualite),
+                    ('Autonomie',                 evaluation.note_autonomie),
+                    ('Résolution de problèmes',   evaluation.note_resolution),
+                    ('Ponctualité / Assiduité',   evaluation.note_ponctualite),
+                    ('Respect des délais',        evaluation.note_delais),
+                    ('Intégration dans l\'équipe', evaluation.note_integration),
+                    ('Communication',             evaluation.note_communication),
+                  ]" t-as="critere">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#faf8fd;border-radius:8px;gap:8px;">
+                      <span style="font-size:12px;color:#5a4a6e;"><t t-esc="critere[0]"/></span>
+                      <div style="display:flex;gap:3px;">
+                        <t t-foreach="[1,2,3,4,5]" t-as="star">
+                          <span t-attf-style="width:10px;height:10px;border-radius:50%;background:#{star &lt;= critere[1] and '#7c4dff' or '#e0d8ec'};display:inline-block;"/>
+                        </t>
+                        <span style="font-size:11px;color:#9b8ab0;margin-left:4px;"><t t-esc="critere[1]"/>/5</span>
+                      </div>
+                    </div>
+                  </t>
+                </div>
+              </div>
+            </t>
 
             <!-- Offres récentes -->
             <div class="iit-card">
