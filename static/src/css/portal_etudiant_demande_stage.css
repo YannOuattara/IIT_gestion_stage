@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════
+   PORTAIL ÉTUDIANT — DEMANDE DE STAGE
+   Lettre officielle IIT
+═══════════════════════════════════════════════════ */
+
+/* ── Tableau liste des demandes ── */
+.iit-table { width:100%; border-collapse:collapse; font-size:13px; }
+.iit-table th { background:#f4f0fb; color:#5a4a6e; font-weight:700; padding:10px 14px; text-align:left; border-bottom:2px solid #e0d8ec; }
+.iit-table td { padding:10px 14px; border-bottom:1px solid #f0ecf4; vertical-align:middle; }
+.iit-table__actions { display:flex; gap:8px; }
+.iit-btn--sm  { font-size:12px; padding:5px 10px; }
+.iit-btn--success { background:#0a7c4a; color:#fff; border:none; border-radius:8px; padding:10px 22px; font-weight:600; cursor:pointer; text-decoration:none; font-size:13px; transition:background .18s; }
+.iit-btn--success:hover { background:#09673d; color:#fff; }
+.iit-notice   { background:#e8f4fd; border:1px solid #a8d4f0; border-radius:8px; padding:10px 16px; font-size:12px; color:#1a5276; margin-bottom:20px; }
+.iit-alert    { padding:12px 18px; border-radius:8px; margin-bottom:16px; font-size:13px; font-weight:600; }
+.iit-alert--success { background:#e6f9f0; color:#0a7c4a; border:1px solid #a0e4c0; }
+.iit-alert--error   { background:#fdecea; color:#c0392b; border:1px solid #f5b7b1; }
+
+/* ════════════════════════════════════════════════
+   LETTRE OFFICIELLE — Conteneur
+════════════════════════════════════════════════ */
+.iit-lettre {
+  background: #fff;
+  border: 1px solid #d0c8e8;
+  border-radius: 4px;
+  padding: 28px 32px 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  margin-bottom: 24px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12.5px;
+  color: #111;
+  position: relative;
+  overflow: hidden;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Filigrane diagonal ── */
+.iit-lettre__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-size: 52px;
+  font-weight: 900;
+  color: rgba(26, 82, 118, 0.06);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  letter-spacing: 2px;
+}
+
+/* Tout le contenu au-dessus du watermark */
+.iit-lettre > *:not(.iit-lettre__watermark) { position: relative; z-index: 1; }
+
+/* ── En-tête ── */
+.iit-lettre__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.iit-lettre__header-left { flex: 1; }
+.iit-lettre__ministere {
+  font-size: 9px;
+  font-weight: 700;
+  color: #1a5276;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 5px;
+}
+.iit-lettre__logos-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.iit-lettre__logo-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 3px solid #1a5276;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 17px;
+  color: #1a5276;
+  flex-shrink: 0;
+}
+.iit-lettre__logos-names { display:flex; flex-direction:column; gap:3px; }
+.iit-lettre__logo-name { font-size:11px; color:#1a5276; font-weight:600; }
+.iit-lettre__logo-name--main { font-size:13px; font-weight:800; text-transform:uppercase; }
+.iit-lettre__header-right { text-align:center; flex-shrink:0; }
+.iit-lettre__armoiries-icon { font-size:36px; line-height:1; }
+.iit-lettre__armoiries-text { font-size:10px; font-weight:700; color:#1a5276; margin-top:4px; text-transform:uppercase; }
+.iit-lettre__armoiries-sub  { font-size:9px; color:#555; font-style:italic; }
+
+/* ── Séparateur ── */
+.iit-lettre__divider { border:none; border-top:3px solid #1a5276; margin:10px 0 0; }
+
+/* ── Corps principal : bande + contenu ── */
+.iit-lettre__main-row { display:flex; min-height:500px; }
+
+/* ── Bande verticale bleue gauche ── */
+.iit-lettre__sidebar-dept {
+  width: 24px;
+  flex-shrink: 0;
+  background: #1a5276;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 0 4px;
+}
+.iit-lettre__sidebar-dept span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 8px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 10px 0;
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Contenu lettre ── */
+.iit-lettre__content { flex:1; padding:14px 0 0 20px; }
+
+/* ── Date ── */
+.iit-lettre__date-bloc {
+  text-align: right;
+  font-size: 12.5px;
+  margin-bottom: 18px;
+  color: #222;
+}
+
+/* ── Destinataire (aligné à droite) ── */
+.iit-lettre__to-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+.iit-lettre__to-fields { width: 58%; display:flex; flex-direction:column; gap:6px; }
+.iit-lettre__to-line   { display:flex; gap:8px; align-items:center; }
+
+/* ── Objet ── */
+.iit-lettre__objet {
+  font-size: 12.5px;
+  margin-bottom: 18px;
+  text-decoration: underline;
+}
+
+/* ── Corps texte (fond légèrement teinté = verrouillé) ── */
+.iit-lettre__text {
+  background: #fafafa;
+  border-left: 3px solid #d0c8e8;
+  padding: 14px 16px;
+  border-radius: 0 4px 4px 0;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: #222;
+  text-align: justify;
+  cursor: default;
+  user-select: none;
+}
+.iit-lettre__text p { margin: 0 0 10px; }
+.iit-lettre__text p:last-child { margin-bottom:0; }
+.iit-lettre__list {
+  margin: 8px 0 10px 24px;
+  padding: 0;
+}
+.iit-lettre__list li { margin-bottom: 3px; font-size: 12px; }
+
+/* ── Signature ── */
+.iit-lettre__signature-bloc {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+.iit-lettre__signature {
+  text-align: center;
+  min-width: 180px;
+  cursor: default;
+  user-select: none;
+}
+.iit-lettre__signature-title { font-weight:700; font-size:12.5px; margin-bottom:4px; }
+.iit-lettre__signature-space { height:46px; }
+.iit-lettre__seal {
+  margin: 0 auto 8px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #1a5276;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a5276;
+  font-weight: 900;
+  font-size: 13px;
+}
+.iit-lettre__seal-inner { display:flex; flex-direction:column; align-items:center; gap:1px; line-height:1.2; }
+.iit-lettre__seal-sub   { font-size:6.5px; font-weight:400; letter-spacing:1px; }
+.iit-lettre__signature-line { border-top:1px solid #333; padding-top:6px; margin-bottom:3px; }
+.iit-lettre__signature-name { font-weight:700; font-size:12px; }
+.iit-lettre__signature-role { font-size:11px; color:#444; }
+
+/* ── Pied de page ── */
+.iit-lettre__footer {
+  margin-top: 20px;
+  padding-top: 7px;
+  border-top: 2px solid #1a5276;
+  font-size: 9px;
+  color: #555;
+  text-align: center;
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Inputs dans la lettre (champs modifiables = surlignés bleu) ── */
+.iit-lettre__input {
+  border: 1.5px solid #7c4dff;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: 'Times New Roman', Times, serif;
+  color: #111;
+  background: #f0ebff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.iit-lettre__input:focus {
+  border-color: #5c35cc;
+  box-shadow: 0 0 0 3px rgba(124,77,255,.15);
+  background: #fff;
+}
+.iit-lettre__input--inline { display:inline; width:auto; }
+.iit-lettre__input--select { width:auto; min-width:120px; }
+.iit-lettre__locked-text   { color:#444; cursor:default; user-select:none; font-size:12.5px; }
+
+/* ── Actions formulaire ── */
+.iit-demande-form__actions { display:flex; gap:12px; justify-content:flex-end; margin-top:8px; }

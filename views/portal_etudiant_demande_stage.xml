@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE : LISTE DES DEMANDES DE STAGE
+  ═══════════════════════════════════════════════════════ -->
+  <template id="portal_etudiant_demandes_list" name="IIT — Mes demandes de stage">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_demande_stage.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Mes demandes</t>
+
+      <div class="iit-wrapper">
+        <!-- NAV -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres" class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
+            <li><a href="/iit/etudiant/demandes" class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
+            <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant</span>
+              </div>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="iit-body">
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/offres" class="iit-sidebar__item" title="Offres de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="2"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/candidatures" class="iit-sidebar__item" title="Mes candidatures">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/demandes" class="iit-sidebar__item iit-sidebar__item--active" title="Demandes de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>
+            <a href="/iit/dossier" class="iit-sidebar__item" title="Mon dossier">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </a>
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item" title="Mes rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-main">
+            <div class="iit-page-header">
+              <h1 class="iit-page-header__title">Mes demandes de stage</h1>
+              <a href="/iit/etudiant/demande/nouveau" class="iit-btn iit-btn--primary">
+                + Nouvelle demande de stage
+              </a>
+            </div>
+
+            <t t-if="success_msg">
+              <div class="iit-alert iit-alert--success"><t t-esc="success_msg"/></div>
+            </t>
+
+            <div class="iit-card">
+              <t t-if="demandes">
+                <table class="iit-table">
+                  <thead>
+                    <tr>
+                      <th>Référence</th>
+                      <th>Date</th>
+                      <th>Destinataire</th>
+                      <th>Statut</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="demandes" t-as="d">
+                      <tr>
+                        <td><strong><t t-esc="d.reference"/></strong></td>
+                        <td><t t-esc="d.date_lettre"/></td>
+                        <td>
+                          <t t-if="d.destinataire_entreprise">
+                            <t t-esc="d.destinataire_entreprise"/>
+                          </t>
+                          <t t-else="">—</t>
+                        </td>
+                        <td>
+                          <t t-if="d.statut == 'brouillon'">
+                            <span class="iit-badge iit-badge--orange">Brouillon</span>
+                          </t>
+                          <t t-elif="d.statut == 'soumise'">
+                            <span class="iit-badge iit-badge--blue">Soumise</span>
+                          </t>
+                          <t t-elif="d.statut == 'validee'">
+                            <span class="iit-badge iit-badge--green">Validée</span>
+                          </t>
+                          <t t-else="">
+                            <span class="iit-badge" style="background:#fdecea;color:#c0392b;">Rejetée</span>
+                          </t>
+                        </td>
+                        <td class="iit-table__actions">
+                          <a t-attf-href="/iit/etudiant/demande/#{d.id}" class="iit-btn iit-btn--sm iit-btn--secondary">
+                            Modifier
+                          </a>
+                          <a t-attf-href="/iit/etudiant/demande/#{d.id}/pdf" class="iit-btn iit-btn--sm iit-btn--primary">
+                            Télécharger PDF
+                          </a>
+                        </td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </t>
+              <t t-else="">
+                <p class="iit-empty" style="padding:40px;text-align:center;">
+                  Aucune demande de stage. Cliquez sur <strong>+ Nouvelle demande de stage</strong> pour en créer une.
+                </p>
+              </t>
+            </div>
+
+            <div class="iit-footer">IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam</div>
+          </main>
+        </div>
+      </div>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE : FORMULAIRE DE DEMANDE (création / édition)
+  ═══════════════════════════════════════════════════════ -->
+  <template id="portal_etudiant_demande_form" name="IIT — Formulaire demande de stage">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_demande_stage.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Demande de stage</t>
+
+      <div class="iit-wrapper">
+        <!-- NAV (identique) -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/etudiant/demandes" class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
+            <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
+          </ul>
+          <div class="iit-topnav__right">
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              </div>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="iit-body">
+          <aside class="iit-sidebar">
+            <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/etudiant/demandes" class="iit-sidebar__item iit-sidebar__item--active" title="Demandes de stage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-main">
+            <div class="iit-page-header">
+              <div>
+                <a href="/iit/etudiant/demandes" style="font-size:13px;color:#7c4dff;text-decoration:none;">← Retour aux demandes</a>
+                <h1 class="iit-page-header__title" style="margin-top:6px;">
+                  <t t-if="demande">Modifier la demande <t t-esc="demande.reference"/></t>
+                  <t t-else="">Nouvelle demande de stage</t>
+                </h1>
+              </div>
+              <t t-if="demande">
+                <a t-attf-href="/iit/etudiant/demande/#{demande.id}/pdf"
+                   class="iit-btn iit-btn--primary">
+                  Télécharger PDF
+                </a>
+              </t>
+            </div>
+
+            <t t-if="error">
+              <div class="iit-alert iit-alert--error"><t t-esc="error"/></div>
+            </t>
+            <t t-if="success_msg">
+              <div class="iit-alert iit-alert--success"><t t-esc="success_msg"/></div>
+            </t>
+
+            <!-- ───── NOTICE CHAMPS MODIFIABLES ───── -->
+            <div class="iit-notice">
+              Remplissez uniquement les champs surlignés en bleu. Le reste du document est verrouillé (contenu officiel IIT).
+            </div>
+
+            <!-- ───── FORMULAIRE ───── -->
+            <t t-set="action_url" t-value="'/iit/etudiant/demande/%d' % demande.id if demande else '/iit/etudiant/demande/nouveau'"/>
+            <form method="post" t-attf-action="#{action_url}" class="iit-demande-form">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+              <!-- ════════════════════════════════════════════════
+                   LETTRE OFFICIELLE IIT
+              ════════════════════════════════════════════════ -->
+              <div class="iit-lettre">
+
+                <!-- Filigrane diagonal -->
+                <div class="iit-lettre__watermark">Institut Ivoirien de Technologie</div>
+
+                <!-- ── EN-TÊTE ── -->
+                <div class="iit-lettre__header">
+                  <div class="iit-lettre__header-left">
+                    <div class="iit-lettre__ministere">
+                      MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE
+                    </div>
+                    <div class="iit-lettre__logos-row">
+                      <div class="iit-lettre__logo-circle">IIT</div>
+                      <div class="iit-lettre__logos-names">
+                        <div class="iit-lettre__logo-name iit-lettre__logo-name--main">Institut Ivoirien de Technologie</div>
+                        <div class="iit-lettre__logo-name">School of Engineering</div>
+                        <div class="iit-lettre__logo-name">Business School</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="iit-lettre__header-right">
+                    <div class="iit-lettre__armoiries">
+                      <div class="iit-lettre__armoiries-icon">🇨🇮</div>
+                      <div class="iit-lettre__armoiries-text">RÉPUBLIQUE DE CÔTE D'IVOIRE</div>
+                      <div class="iit-lettre__armoiries-sub">Union – Discipline – Travail</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="iit-lettre__divider"/>
+
+                <!-- ── CORPS PRINCIPAL : bande bleue gauche + contenu ── -->
+                <div class="iit-lettre__main-row">
+
+                  <!-- Bande verticale bleue -->
+                  <div class="iit-lettre__sidebar-dept">
+                    <span>INSTITUT IVOIRIEN DE TECHNOLOGIE</span>
+                  </div>
+
+                  <!-- Contenu -->
+                  <div class="iit-lettre__content">
+
+                    <!-- Date — MODIFIABLE -->
+                    <div class="iit-lettre__date-bloc">
+                      Grand Bassam, le
+                      <input type="date" name="date_lettre" class="iit-lettre__input iit-lettre__input--inline"
+                             t-att-value="str(demande.date_lettre) if demande and demande.date_lettre else ''"
+                             required="required"/>
+                    </div>
+
+                    <!-- Destinataire — MODIFIABLE -->
+                    <div class="iit-lettre__to-right">
+                      <div class="iit-lettre__to-fields">
+                        <div class="iit-lettre__to-line">
+                          <span class="iit-lettre__locked-text">À</span>
+                          <select name="destinataire_titre" class="iit-lettre__input iit-lettre__input--select">
+                            <option value="monsieur" t-att-selected="'selected' if not demande or demande.destinataire_titre == 'monsieur' else None">Monsieur,</option>
+                            <option value="madame"   t-att-selected="'selected' if demande and demande.destinataire_titre == 'madame' else None">Madame,</option>
+                          </select>
+                        </div>
+                        <input type="text" name="destinataire_poste" class="iit-lettre__input"
+                               t-att-value="demande.destinataire_poste or '' if demande else ''"
+                               placeholder="le/la Directeur(rice) des Ressources Humaines du"/>
+                        <input type="text" name="destinataire_entreprise" class="iit-lettre__input"
+                               style="font-weight:700;text-transform:uppercase;"
+                               t-att-value="demande.destinataire_entreprise or '' if demande else ''"
+                               placeholder="NOM DE L'ENTREPRISE / STRUCTURE"/>
+                      </div>
+                    </div>
+
+                    <!-- Objet — VERROUILLÉ -->
+                    <div class="iit-lettre__objet">
+                      <strong>Objet :</strong> Demande de stage de fin d'études
+                    </div>
+
+                    <!-- Corps officiel — VERROUILLÉ -->
+                    <div class="iit-lettre__text">
+
+                      <p>
+                        <t t-if="demande and demande.destinataire_titre == 'madame'">Madame le Directeur,</t>
+                        <t t-else="">Monsieur le Directeur,</t>
+                      </p>
+
+                      <p>
+                        L'Institut Ivoirien de Technologie est une université privée installée à
+                        Grand-Bassam, au sein de la Zone Franche du Village des Technologies de
+                        l'Information et de la Biotechnologie (VITIB). Établissement d'enseignement
+                        supérieur agréé par l'État de Côte d'Ivoire, nous délivrons des formations
+                        supérieures dans les filières suivantes :
+                      </p>
+
+                      <ul class="iit-lettre__list">
+                        <li>Informatique et Génie Logiciel</li>
+                        <li>Réseaux et Télécommunications</li>
+                        <li>Finance et Comptabilité</li>
+                        <li>Marketing Digital et Gestion Commerciale</li>
+                        <li>Génie Civil &amp; Technologie du Bâtiment</li>
+                      </ul>
+
+                      <p>
+                        Ces formations, conformes au système LMD, conduisent à l'obtention des
+                        diplômes de Licence et de Master. Notre vision est de contribuer à
+                        l'émergence d'une société ivoirienne prospère, portée par la maîtrise des
+                        technologies de l'information, l'innovation et l'esprit entrepreneurial.
+                      </p>
+
+                      <p>
+                        Dans le cadre de leur parcours académique, nos étudiants sont tenus
+                        d'effectuer un stage pratique en entreprise. Cette immersion professionnelle,
+                        que nous considérons essentielle, leur permet de comprendre les réalités du
+                        monde du travail et de renforcer les connaissances théoriques acquises au
+                        cours de leur cursus.
+                      </p>
+
+                      <p>
+                        À cet effet, nous avons l'honneur de vous recommander notre étudiant(e)
+                        <strong><t t-esc="etudiant.name.upper()"/></strong>,
+                        inscrit(e) en
+                        <strong><t t-esc="dict(etudiant._fields['niveau'].selection)[etudiant.niveau]"/>
+                        <t t-esc="etudiant.filiere_id.nom"/></strong>,
+                        pour un stage au sein de votre structure, pour une durée minimale de
+                        <strong>six (06) mois</strong>.
+                      </p>
+
+                      <p>
+                        Ce stage représente un élément fondamental dans la préparation de son
+                        mémoire de fin de cycle, en vue de l'obtention de sa licence. Nous vous
+                        saurions gré de bien vouloir lui délivrer, à l'issue de la période convenue,
+                        une attestation de fin de stage.
+                      </p>
+
+                      <p>
+                        Dans l'espoir d'une réponse favorable, nous vous remercions par avance pour
+                        votre précieuse collaboration et vous prions d'agréer,
+                        <t t-if="demande and demande.destinataire_titre == 'madame'">Madame le Directeur,</t>
+                        <t t-else="">Monsieur le Directeur,</t>
+                        l'expression de nos salutations distinguées.
+                      </p>
+                    </div>
+
+                    <!-- Signature — VERROUILLÉE -->
+                    <div class="iit-lettre__signature-bloc">
+                      <div class="iit-lettre__signature">
+                        <div class="iit-lettre__signature-title">Direction des Études</div>
+                        <div class="iit-lettre__signature-space"/>
+                        <div class="iit-lettre__seal">
+                          <div class="iit-lettre__seal-inner">
+                            <span>IIT</span>
+                            <span class="iit-lettre__seal-sub">OFFICIEL</span>
+                          </div>
+                        </div>
+                        <div class="iit-lettre__signature-line"/>
+                        <div class="iit-lettre__signature-name">Jean Fabrice DIA</div>
+                        <div class="iit-lettre__signature-role">Directeur des Études</div>
+                      </div>
+                    </div>
+
+                  </div><!-- /content -->
+                </div><!-- /main-row -->
+
+                <!-- Pied de page — VERROUILLÉ -->
+                <div class="iit-lettre__footer">
+                  Zone Franche VITIB à Grand-Bassam – 06 BP 6248 Abidjan 06 —
+                  Tél : (+225) 01 53 15 15 15 | +225 07 14 15 15 18 —
+                  www.iit.ci — contact@iit.ci
+                </div>
+
+              </div><!-- /lettre -->
+
+              <!-- BOUTON ENREGISTRER -->
+              <div class="iit-demande-form__actions">
+                <a href="/iit/etudiant/demandes" class="iit-btn iit-btn--secondary">Annuler</a>
+                <button type="submit" class="iit-btn iit-btn--primary">
+                  Enregistrer la demande
+                </button>
+                <t t-if="demande">
+                  <a t-attf-href="/iit/etudiant/demande/#{demande.id}/pdf"
+                     class="iit-btn iit-btn--success">
+                    Télécharger PDF
+                  </a>
+                </t>
+              </div>
+            </form>
+
+            <div class="iit-footer">IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam</div>
+          </main>
+        </div>
+      </div>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+
+</odoo>

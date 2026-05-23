@@ -223,6 +223,23 @@
                                         </a>
                                     </div>
                                 </t>
+
+                                <!-- Demande de stage -->
+                                <t t-if="cand.demande_stage_fichier">
+                                    <div style="margin-top:16px">
+                                        <div class="iit-section-lbl">Demande de stage IIT</div>
+                                        <a t-attf-href="/iit/entreprise/candidatures/#{cand.id}/demande/download"
+                                           style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:#fdf4ff;color:#7c3aed;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <polyline points="14 2 14 8 20 8"/>
+                                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                            </svg>
+                                            <t t-esc="cand.demande_stage_nom or 'Demande de stage'"/>
+                                        </a>
+                                    </div>
+                                </t>
                             </div>
                         </div>
 

@@ -43,6 +43,13 @@ class IitCandidature(models.Model):
     cv_nom = fields.Char(
         string='Nom du CV'
     )
+    demande_stage_fichier = fields.Binary(
+        string='Demande de stage (fichier)',
+        attachment=True
+    )
+    demande_stage_nom = fields.Char(
+        string='Nom de la demande de stage'
+    )
     statut = fields.Selection([
         ('soumise', 'Soumise'),
         ('en_cours', 'En cours d\'examen'),
@@ -107,6 +114,38 @@ class IitCandidature(models.Model):
 
     def accepter(self):
         self.ensure_one()
+
+        # Vérifier si l'étudiant a déjà un stage actif
+        stage_actif = self.env['iit.stage'].search([
+            ('etudiant_id', '=', self.etudiant_id.id),
+            ('statut', 'not in', ['termine', 'valide', 'abandonne']),
+        ], limit=1)
+
+        if stage_actif:
+            # L'étudiant est déjà pris dans une autre entreprise
+            motif = (
+                f"L'étudiant {self.etudiant_id.name} a déjà été accepté "
+                f"dans l'entreprise « {stage_actif.entreprise_id.name} » "
+                f"et ne peut effectuer qu'un seul stage à la fois."
+            )
+            self.write({
+                'statut': 'refusee',
+                'date_reponse': fields.Date.today(),
+                'motif_refus': motif,
+            })
+            self.message_post(
+                body=(
+                    f"Candidature automatiquement refusée : l'étudiant "
+                    f"<b>{self.etudiant_id.name}</b> a déjà été accepté dans "
+                    f"l'entreprise <b>{stage_actif.entreprise_id.name}</b>. "
+                    f"Il ne peut effectuer qu'un seul stage à la fois."
+                ),
+                message_type='comment',
+                subtype_xmlid='mail.mt_note',
+            )
+            return
+
+        # Accepter cette candidature
         self.write({
             'statut': 'acceptee',
             'date_reponse': fields.Date.today(),
@@ -139,6 +178,34 @@ class IitCandidature(models.Model):
                 'stage_id': stage.id,
                 'statut': 'incomplet',
             })
+
+        # Refuser automatiquement toutes les autres candidatures en cours de l'étudiant
+        autres_candidatures = self.env['iit.candidature'].search([
+            ('etudiant_id', '=', self.etudiant_id.id),
+            ('id', '!=', self.id),
+            ('statut', 'not in', ['refusee', 'annulee']),
+        ])
+        for candidature in autres_candidatures:
+            motif = (
+                f"L'étudiant {self.etudiant_id.name} a été accepté "
+                f"dans l'entreprise « {self.entreprise_id.name} » "
+                f"et ne peut effectuer qu'un seul stage à la fois."
+            )
+            candidature.write({
+                'statut': 'refusee',
+                'date_reponse': fields.Date.today(),
+                'motif_refus': motif,
+            })
+            candidature.message_post(
+                body=(
+                    f"Candidature automatiquement refusée : l'étudiant "
+                    f"<b>{self.etudiant_id.name}</b> a été accepté dans "
+                    f"l'entreprise <b>{self.entreprise_id.name}</b>. "
+                    f"Il ne peut effectuer qu'un seul stage à la fois."
+                ),
+                message_type='comment',
+                subtype_xmlid='mail.mt_note',
+            )
 
     def refuser(self):
         self.ensure_one()

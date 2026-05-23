@@ -376,6 +376,12 @@ class IitPortalController(Home):
                 vals['cv']     = base64.b64encode(cv_file.read())
                 vals['cv_nom'] = cv_file.filename
 
+            # Upload demande de stage
+            demande_file = request.httprequest.files.get('demande_stage_fichier')
+            if demande_file and demande_file.filename:
+                vals['demande_stage_fichier'] = base64.b64encode(demande_file.read())
+                vals['demande_stage_nom']     = demande_file.filename
+
             request.env['iit.candidature'].sudo().create(vals)
             return request.redirect('/iit/etudiant')
 
@@ -429,13 +435,20 @@ class IitPortalController(Home):
                     [('dossier_id', '=', dossier.id)]
                 )
 
+        # Documents par type (pour alimenter la timeline)
+        doc_demande               = documents.filtered(lambda d: d.type_document == 'demande_stage')[:1]
+        doc_convention_doc        = documents.filtered(lambda d: d.type_document == 'convention')[:1]
+        doc_rapport_inter         = documents.filtered(lambda d: d.type_document == 'rapport_intermediaire')[:1]
+        doc_rapport_final_dossier = documents.filtered(lambda d: d.type_document == 'rapport_final')[:1]
+
         # Calcul progression timeline (7 étapes)
+        # Un document déposé compte comme étape atteinte même s'il n'est pas encore validé
         etapes = [
-            bool(demande and demande.statut == 'validee'),
-            bool(convention and convention.statut == 'signee'),
+            bool((demande and demande.statut == 'validee') or doc_demande),
+            bool((convention and convention.statut == 'signee') or doc_convention_doc),
             bool(stage and stage.statut in ['en_cours', 'termine', 'valide']),
-            bool(rapport_intermediaire and rapport_intermediaire.statut == 'valide'),
-            bool(rapport_final and rapport_final.statut == 'valide'),
+            bool((rapport_intermediaire and rapport_intermediaire.statut == 'valide') or doc_rapport_inter or rapport_intermediaire),
+            bool((rapport_final and rapport_final.statut == 'valide') or doc_rapport_final_dossier or rapport_final),
             bool(soutenance and soutenance.statut == 'terminee'),
             bool(stage and stage.statut == 'valide'),
         ]
@@ -463,6 +476,10 @@ class IitPortalController(Home):
             'soutenance':            soutenance,
             'dossier':               dossier,
             'documents':             documents,
+            'doc_demande':               doc_demande,
+            'doc_convention_doc':        doc_convention_doc,
+            'doc_rapport_inter':         doc_rapport_inter,
+            'doc_rapport_final_dossier': doc_rapport_final_dossier,
             'notifications':         notifications,
             'etapes_completes':      etapes_completes,
             'total_etapes':          total_etapes,
@@ -515,6 +532,26 @@ class IitPortalController(Home):
         import base64
         content  = base64.b64decode(cand.cv)
         filename = cand.cv_nom or 'cv.pdf'
+        return request.make_response(content, headers=[
+            ('Content-Type',        'application/octet-stream'),
+            ('Content-Disposition', f'attachment; filename="{filename}"'),
+            ('Content-Length',      len(content)),
+        ])
+
+    @http.route('/iit/entreprise/candidatures/<int:cand_id>/demande/download',
+                type='http', auth='user')
+    def entreprise_candidature_demande_download(self, cand_id, **kw):
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        cand = request.env['iit.candidature'].sudo().browse(cand_id)
+        if not cand.exists() or cand.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/candidatures')
+        if not cand.demande_stage_fichier:
+            return request.redirect(f'/iit/entreprise/candidatures/{cand_id}')
+        import base64
+        content  = base64.b64decode(cand.demande_stage_fichier)
+        filename = cand.demande_stage_nom or 'demande_stage.pdf'
         return request.make_response(content, headers=[
             ('Content-Type',        'application/octet-stream'),
             ('Content-Disposition', f'attachment; filename="{filename}"'),
@@ -679,6 +716,157 @@ class IitPortalController(Home):
             'error':          None,
             'values':         {},
         })
+
+    # ─── Demandes de stage ─────────────────────────────────────
+
+    @http.route('/iit/etudiant/demandes', type='http', auth='user')
+    def etudiant_demandes_list(self, **kw):
+        """Liste des demandes de stage de l'étudiant."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        demandes = request.env['iit.demande.stage'].sudo().search(
+            [('etudiant_id', '=', etudiant.id)],
+            order='date_lettre desc'
+        )
+        return request.render('iit_gestion_stages.portal_etudiant_demandes_list', {
+            'etudiant': etudiant,
+            'demandes': demandes,
+            'success_msg': kw.get('success_msg', ''),
+        })
+
+    @http.route('/iit/etudiant/demande/nouveau', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def etudiant_demande_nouveau(self, **kw):
+        """Créer une nouvelle demande de stage."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        error = None
+        if request.httprequest.method == 'POST':
+            date_lettre_str         = kw.get('date_lettre', '').strip()
+            destinataire_titre      = kw.get('destinataire_titre', 'monsieur')
+            destinataire_nom        = kw.get('destinataire_nom', '').strip()
+            destinataire_poste      = kw.get('destinataire_poste', '').strip()
+            destinataire_entreprise = kw.get('destinataire_entreprise', '').strip()
+
+            if not date_lettre_str:
+                error = 'Veuillez indiquer la date de la lettre.'
+            else:
+                from datetime import datetime
+                from dateutil.relativedelta import relativedelta
+                try:
+                    date_lettre = datetime.strptime(date_lettre_str, '%Y-%m-%d').date()
+                except ValueError:
+                    error = 'Format de date invalide.'
+
+                if not error:
+                    # Période auto : 3 mois à partir de la date de la lettre
+                    date_debut = date_lettre
+                    date_fin   = date_lettre + relativedelta(months=3)
+                    annee      = self._get_annee_active()
+                    demande    = request.env['iit.demande.stage'].sudo().create({
+                        'etudiant_id':            etudiant.id,
+                        'date_lettre':            date_lettre,
+                        'date_demande':           date_lettre,
+                        'date_debut_prevue':      date_debut,
+                        'date_fin_prevue':        date_fin,
+                        'destinataire_titre':     destinataire_titre,
+                        'destinataire_nom':       destinataire_nom,
+                        'destinataire_poste':     destinataire_poste,
+                        'destinataire_entreprise': destinataire_entreprise,
+                        'ville_lettre':           'Grand-Bassam',
+                        'annee_academique_id':    annee.id if annee else False,
+                        'statut':                 'soumise',
+                    })
+                    return request.redirect(
+                        f'/iit/etudiant/demande/{demande.id}?success_msg=Demande enregistrée avec succès.'
+                    )
+
+        return request.render('iit_gestion_stages.portal_etudiant_demande_form', {
+            'etudiant': etudiant,
+            'demande':  None,
+            'error':    error,
+            'success_msg': '',
+        })
+
+    @http.route('/iit/etudiant/demande/<int:demande_id>', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def etudiant_demande_edit(self, demande_id, **kw):
+        """Afficher / modifier une demande de stage existante."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        demande = request.env['iit.demande.stage'].sudo().browse(demande_id)
+        if not demande.exists() or demande.etudiant_id.id != etudiant.id:
+            return request.redirect('/iit/etudiant/demandes')
+
+        error = None
+        success_msg = kw.get('success_msg', '')
+
+        if request.httprequest.method == 'POST':
+            date_lettre_str         = kw.get('date_lettre', '').strip()
+            destinataire_titre      = kw.get('destinataire_titre', 'monsieur')
+            destinataire_nom        = kw.get('destinataire_nom', '').strip()
+            destinataire_poste      = kw.get('destinataire_poste', '').strip()
+            destinataire_entreprise = kw.get('destinataire_entreprise', '').strip()
+
+            if not date_lettre_str:
+                error = 'Veuillez indiquer la date de la lettre.'
+            else:
+                from datetime import datetime
+                from dateutil.relativedelta import relativedelta
+                try:
+                    date_lettre = datetime.strptime(date_lettre_str, '%Y-%m-%d').date()
+                except ValueError:
+                    error = 'Format de date invalide.'
+
+                if not error:
+                    date_debut = date_lettre
+                    date_fin   = date_lettre + relativedelta(months=3)
+                    demande.sudo().write({
+                        'date_lettre':            date_lettre,
+                        'date_demande':           date_lettre,
+                        'date_debut_prevue':      date_debut,
+                        'date_fin_prevue':        date_fin,
+                        'destinataire_titre':     destinataire_titre,
+                        'destinataire_nom':       destinataire_nom,
+                        'destinataire_poste':     destinataire_poste,
+                        'destinataire_entreprise': destinataire_entreprise,
+                    })
+                    success_msg = 'Demande mise à jour avec succès.'
+
+        return request.render('iit_gestion_stages.portal_etudiant_demande_form', {
+            'etudiant':    etudiant,
+            'demande':     demande,
+            'error':       error,
+            'success_msg': success_msg,
+        })
+
+    @http.route('/iit/etudiant/demande/<int:demande_id>/pdf', type='http', auth='user')
+    def etudiant_demande_pdf(self, demande_id, **kw):
+        """Téléchargement PDF de la demande de stage."""
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        demande = request.env['iit.demande.stage'].sudo().browse(demande_id)
+        if not demande.exists() or demande.etudiant_id.id != etudiant.id:
+            return request.redirect('/iit/etudiant/demandes')
+
+        pdf_content, _ = request.env['ir.actions.report'].sudo()._render_qweb_pdf(
+            'iit_gestion_stages.report_demande_stage_document',
+            res_ids=[demande_id]
+        )
+        filename = f"Demande_Stage_{demande.reference}.pdf"
+        return request.make_response(pdf_content, headers=[
+            ('Content-Type',        'application/pdf'),
+            ('Content-Disposition', f'attachment; filename="{filename}"'),
+            ('Content-Length',      len(pdf_content)),
+        ])
 
     # ═══════════════════════════════════════════════════════════
     #  ESPACE ENSEIGNANT

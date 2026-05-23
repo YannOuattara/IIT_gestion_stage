@@ -140,6 +140,23 @@ class IitStage(models.Model):
                         'à la date de début !'
                     )
 
+    @api.constrains('encadreur_entreprise_id')
+    def _check_encadreur_entreprise_unique(self):
+        for rec in self:
+            if not rec.encadreur_entreprise_id:
+                continue
+            domaine = [
+                ('encadreur_entreprise_id', '=', rec.encadreur_entreprise_id.id),
+                ('statut', 'not in', ['termine', 'valide', 'abandonne']),
+                ('id', '!=', rec.id),
+            ]
+            if self.search_count(domaine):
+                raise ValidationError(
+                    f"L'encadreur entreprise '{rec.encadreur_entreprise_id.name}' "
+                    "est déjà assigné à un autre étudiant. "
+                    "Un encadreur entreprise ne peut superviser qu'un seul étudiant à la fois."
+                )
+
     @api.constrains('note_finale')
     def _check_note(self):
         for rec in self:

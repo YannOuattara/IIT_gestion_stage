@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Enregistrement de l'action rapport -->
+    <data>
+        <record id="action_report_demande_stage" model="ir.actions.report">
+            <field name="name">Demande de stage</field>
+            <field name="model">iit.demande.stage</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">iit_gestion_stages.report_demande_stage_document</field>
+            <field name="report_file">iit_gestion_stages.report_demande_stage_document</field>
+            <field name="print_report_name">'Demande_Stage_%s' % (object.reference)</field>
+        </record>
+    </data>
+
+    <!-- Template QWeb — Lettre officielle IIT (PDF) -->
+    <template id="report_demande_stage_document">
+      <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+          <html>
+            <head>
+              <meta charset="utf-8"/>
+              <style>
+                @page {
+                  size: A4;
+                  margin: 12mm 14mm 12mm 14mm;
+                }
+                * { box-sizing: border-box; margin: 0; padding: 0; }
+                body {
+                  font-family: 'Times New Roman', Times, serif;
+                  font-size: 10.5pt;
+                  color: #111;
+                  line-height: 1.6;
+                }
+                p { margin-bottom: 8px; text-align: justify; }
+                ul { margin: 6px 0 8px 22px; padding: 0; }
+                li { margin-bottom: 2px; font-size: 10pt; }
+              </style>
+            </head>
+            <body style="position:relative; overflow:hidden;">
+
+              <!-- ══ FILIGRANE ══ -->
+              <div style="position:fixed; top:50%; left:50%;
+                          transform:translate(-50%,-50%) rotate(-35deg);
+                          font-size:52pt; font-weight:900; color:rgba(26,82,118,0.05);
+                          white-space:nowrap; pointer-events:none; z-index:0; letter-spacing:3px;">
+                Institut Ivoirien de Technologie
+              </div>
+
+              <!-- ══ EN-TÊTE ══ -->
+              <div style="position:relative; z-index:1; margin-bottom:6px;">
+                <div style="font-size:7.5pt; font-weight:700; color:#1a5276; text-transform:uppercase;
+                            letter-spacing:.4px; border-bottom:1px solid #ddd;
+                            padding-bottom:5px; margin-bottom:8px;">
+                  MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE
+                </div>
+                <table style="width:100%; border-collapse:collapse; border-bottom:3px solid #1a5276; padding-bottom:8px;">
+                  <tr>
+                    <td style="vertical-align:middle; padding:0 0 8px;">
+                      <table style="border-collapse:collapse;">
+                        <tr>
+                          <td style="vertical-align:middle; padding-right:12px;">
+                            <div style="width:56px; height:56px; border-radius:50%; border:3px solid #1a5276;
+                                        text-align:center; line-height:56px; font-weight:900;
+                                        font-size:14pt; color:#1a5276;">IIT</div>
+                          </td>
+                          <td style="vertical-align:middle;">
+                            <div style="font-size:12pt; font-weight:900; color:#1a5276; text-transform:uppercase; line-height:1.2;">Institut Ivoirien de Technologie</div>
+                            <div style="font-size:9pt; color:#444; margin-top:2px;">School of Engineering</div>
+                            <div style="font-size:9pt; color:#444;">Business School</div>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td style="text-align:right; vertical-align:middle; padding:0 0 8px;">
+                      <div style="font-size:26pt; line-height:1;">🇨🇮</div>
+                      <div style="font-size:9pt; font-weight:700; color:#1a5276; margin-top:3px; text-transform:uppercase;">RÉPUBLIQUE DE CÔTE D'IVOIRE</div>
+                      <div style="font-size:8pt; color:#555; font-style:italic;">Union – Discipline – Travail</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+
+              <!-- ══ CORPS : bande bleue + contenu ══ -->
+              <table style="width:100%; border-collapse:collapse; position:relative; z-index:1;">
+                <tr>
+                  <!-- Bande verticale bleue -->
+                  <td style="width:20px; background:#1a5276; vertical-align:middle; text-align:center; padding:0;">
+                    <div style="writing-mode:vertical-rl; transform:rotate(180deg);
+                                color:#fff; font-size:7pt; font-weight:800;
+                                letter-spacing:2px; text-transform:uppercase;
+                                white-space:nowrap; padding:8px 4px;">
+                      INSTITUT IVOIRIEN DE TECHNOLOGIE
+                    </div>
+                  </td>
+                  <td style="width:10px;"/>
+                  <!-- Contenu lettre -->
+                  <td style="vertical-align:top; padding-top:12px;">
+
+                    <!-- Date -->
+                    <div style="text-align:right; font-size:10.5pt; margin-bottom:14px;">
+                      Grand Bassam, le <t t-esc="o.date_lettre.strftime('%d %B %Y') if o.date_lettre else ''"/>
+                    </div>
+
+                    <!-- Destinataire -->
+                    <div style="text-align:right; margin-bottom:14px; line-height:1.6; font-size:10.5pt;">
+                      À
+                      <t t-if="o.destinataire_titre == 'madame'">Madame,</t>
+                      <t t-else="">Monsieur,</t>
+                      <t t-if="o.destinataire_poste"><br/><t t-esc="o.destinataire_poste"/></t>
+                      <t t-if="o.destinataire_entreprise"><br/><strong style="text-transform:uppercase;"><t t-esc="o.destinataire_entreprise"/></strong></t>
+                    </div>
+
+                    <!-- Objet -->
+                    <p style="font-weight:700; text-decoration:underline; margin-bottom:10px; font-size:10.5pt; text-align:left;">
+                      Objet : Demande de stage de fin d'études
+                    </p>
+
+                    <!-- Corps -->
+                    <div style="font-size:10.5pt;">
+
+                      <p>
+                        <t t-if="o.destinataire_titre == 'madame'">Madame le Directeur,</t>
+                        <t t-else="">Monsieur le Directeur,</t>
+                      </p>
+
+                      <p>
+                        L'Institut Ivoirien de Technologie est une université privée installée à Grand-Bassam,
+                        au sein de la Zone Franche du Village des Technologies de l'Information et de la
+                        Biotechnologie (VITIB). Établissement d'enseignement supérieur agréé par l'État de
+                        Côte d'Ivoire, nous délivrons des formations supérieures dans les filières suivantes :
+                      </p>
+
+                      <ul>
+                        <li>Informatique et Génie Logiciel</li>
+                        <li>Réseaux et Télécommunications</li>
+                        <li>Finance et Comptabilité</li>
+                        <li>Marketing Digital et Gestion Commerciale</li>
+                        <li>Génie Civil &amp; Technologie du Bâtiment</li>
+                      </ul>
+
+                      <p>
+                        Ces formations, conformes au système LMD, conduisent à l'obtention des diplômes de
+                        Licence et de Master. Notre vision est de contribuer à l'émergence d'une société
+                        ivoirienne prospère, portée par la maîtrise des technologies de l'information,
+                        l'innovation et l'esprit entrepreneurial.
+                      </p>
+
+                      <p>
+                        Dans le cadre de leur parcours académique, nos étudiants sont tenus d'effectuer un
+                        stage pratique en entreprise. Cette immersion professionnelle, que nous considérons
+                        essentielle, leur permet de comprendre les réalités du monde du travail et de
+                        renforcer les connaissances théoriques acquises au cours de leur cursus.
+                      </p>
+
+                      <p>
+                        À cet effet, nous avons l'honneur de vous recommander notre étudiant(e)
+                        <strong style="text-transform:uppercase;"><t t-esc="o.etudiant_id.name"/></strong>,
+                        inscrit(e) en <strong><t t-esc="dict(o.etudiant_id._fields['niveau'].selection).get(o.etudiant_id.niveau, '')"/>
+                        <t t-esc="o.etudiant_id.filiere_id.nom"/></strong>,
+                        pour un stage au sein de votre structure, pour une durée minimale de <strong>six (06) mois</strong>.
+                      </p>
+
+                      <p>
+                        Ce stage représente un élément fondamental dans la préparation de son mémoire de fin
+                        de cycle, en vue de l'obtention de sa licence. Nous vous saurions gré de bien vouloir
+                        lui délivrer, à l'issue de la période convenue, une attestation de fin de stage.
+                      </p>
+
+                      <p>
+                        Dans l'espoir d'une réponse favorable, nous vous remercions par avance pour votre
+                        précieuse collaboration et vous prions d'agréer,
+                        <t t-if="o.destinataire_titre == 'madame'">Madame le Directeur,</t>
+                        <t t-else="">Monsieur le Directeur,</t>
+                        l'expression de nos salutations distinguées.
+                      </p>
+                    </div>
+
+                    <!-- Signature -->
+                    <div style="margin-top:18px; text-align:right;">
+                      <div style="display:inline-block; text-align:center; min-width:180px;">
+                        <div style="font-weight:700; font-size:10.5pt;">Direction des Études</div>
+                        <div style="height:38px;"/>
+                        <div style="margin:0 auto 6px; width:66px; height:66px; border-radius:50%;
+                                    border:2px solid #1a5276; text-align:center;
+                                    padding-top:16px; box-sizing:border-box;
+                                    color:#1a5276; font-size:12pt; font-weight:900; line-height:1.2;">
+                          IIT<br/><span style="font-size:6pt; font-weight:400; letter-spacing:1px;">OFFICIEL</span>
+                        </div>
+                        <div style="border-top:1px solid #222; padding-top:5px;">
+                          <div style="font-weight:700; font-size:10.5pt;">Jean Fabrice DIA</div>
+                          <div style="font-size:9pt; color:#444;">Directeur des Études</div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ══ PIED DE PAGE ══ -->
+              <div style="position:relative; z-index:1; margin-top:14px; padding-top:6px;
+                          border-top:2px solid #1a5276; font-size:8pt; color:#555; text-align:center;">
+                Zone Franche VITIB à Grand-Bassam – 06 BP 6248 Abidjan 06 —
+                Tél : (+225) 01 53 15 15 15 | +225 07 14 15 15 18 — www.iit.ci — contact@iit.ci
+              </div>
+
+            </body>
+          </html>
+        </t>
+      </t>
+    </template>
+
+</odoo>

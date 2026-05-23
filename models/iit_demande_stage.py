@@ -53,6 +53,38 @@ class IitDemandeStage(models.Model):
         string='Observations'
     )
 
+    # ==================== CHAMPS LETTRE ====================
+    date_lettre = fields.Date(
+        string='Date de la lettre',
+        default=fields.Date.today,
+        tracking=True
+    )
+    ville_lettre = fields.Char(
+        string='Ville',
+        default='Grand-Bassam',
+        tracking=True
+    )
+    destinataire_titre = fields.Selection([
+        ('monsieur', 'Monsieur'),
+        ('madame', 'Madame'),
+    ],
+        string='Titre du destinataire',
+        default='monsieur',
+        tracking=True
+    )
+    destinataire_nom = fields.Char(
+        string='Nom du destinataire',
+        tracking=True
+    )
+    destinataire_poste = fields.Char(
+        string='Poste du destinataire',
+        tracking=True
+    )
+    destinataire_entreprise = fields.Char(
+        string='Entreprise / Structure destinataire',
+        tracking=True
+    )
+
     # ==================== RELATIONS ====================
     etudiant_id = fields.Many2one(
         'iit.etudiant',
@@ -64,7 +96,6 @@ class IitDemandeStage(models.Model):
     entreprise_id = fields.Many2one(
         'iit.entreprise',
         string='Entreprise d\'accueil',
-        required=True,
         tracking=True
     )
     encadreur_academique_id = fields.Many2one(
@@ -81,6 +112,21 @@ class IitDemandeStage(models.Model):
         'iit.annee.academique',
         string='Année académique',
         tracking=True
+    )
+
+    # ==================== CHAMPS CALCULÉS (vue admin) ====================
+    filiere_id = fields.Many2one(
+        'iit.filiere',
+        related='etudiant_id.filiere_id',
+        string='Filière',
+        store=True,
+        readonly=True
+    )
+    niveau = fields.Selection(
+        related='etudiant_id.niveau',
+        string='Niveau',
+        store=True,
+        readonly=True
     )
 
     # ==================== MÉTHODES ====================

@@ -45,6 +45,8 @@
         'views/portal_login.xml',
         'views/portal_register.xml',
         'views/portal_etudiant_dashboard.xml',
+        'views/portal_etudiant_demande_stage.xml',
+        'views/report_demande_stage.xml',
         'views/portal_offres.xml',
         'views/portal_dossier.xml',
         'views/portal_depot_rapport.xml',

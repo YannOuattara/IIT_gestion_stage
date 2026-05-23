@@ -27,5 +27,14 @@
             <field name="number_increment">1</field>
             <field name="number_next">1</field>
         </record>
+
+        <record id="seq_iit_demande_stage" model="ir.sequence">
+            <field name="name">Séquence Demande de stage IIT</field>
+            <field name="code">iit.demande.stage</field>
+            <field name="prefix">DEM/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
     </data>
 </odoo>
