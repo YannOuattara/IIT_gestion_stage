@@ -29,11 +29,22 @@
             <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
             <li><a href="/iit/etudiant/demandes" class="iit-topnav__link">Demandes de stage</a></li>
             <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
-            <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
-            <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
+            <li><a href="/iit/rapport/deposer"          class="iit-topnav__link">Mes rapports</a></li>
+            <li><a href="/iit/etudiant/notifications"   class="iit-topnav__link">Notifications</a></li>
+            <li><a href="/iit/etudiant/parametres"      class="iit-topnav__link">Paramètres</a></li>
           </ul>
 
           <div class="iit-topnav__right">
+            <!-- Cloche notifications -->
+            <a href="/iit/etudiant/notifications" class="iit-topnav__bell" aria-label="Notifications" title="Notifications" style="position:relative;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
             <!-- Paramètres -->
             <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -252,7 +263,7 @@
                     </div>
                     <div class="iit-metric-card__sub">
                       <t t-if="stage">Échéance :
-                        <t t-esc="stage.date_fin"/>
+                        <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                       </t>
                     </div>
                   </div>
@@ -284,7 +295,7 @@
                     <div class="iit-metric-card__label">Soutenance</div>
                     <div class="iit-metric-card__value">
                       <t t-if="soutenance">
-                        <t t-esc="soutenance.date_soutenance"/>
+                        <t t-esc="soutenance.date_soutenance.strftime('%d/%m/%Y') if soutenance.date_soutenance else '—'"/>
                       </t>
                       <t t-else="">Non planifiée</t>
                     </div>
@@ -319,7 +330,7 @@
                 <div class="iit-card__header">
                   <h3 class="iit-card__title">Progression du stage</h3>
                   <span style="font-size:12px;color:#9b8ab0;">
-                    <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                    <t t-esc="stage.date_debut.strftime('%d/%m/%Y') if stage.date_debut else '—'"/> → <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                   </span>
                 </div>
                 <div style="display:flex;align-items:center;gap:0;padding:20px 8px 8px;">
@@ -418,7 +429,7 @@
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--done">
                         <div class="iit-timeline__content-title">Convention signée</div>
-                        <div class="iit-timeline__content-sub">Signée le <t t-esc="convention.date_signature_iit"/></div>
+                        <div class="iit-timeline__content-sub">Signée le <t t-esc="convention.date_signature_iit.strftime('%d/%m/%Y') if convention.date_signature_iit else '—'"/></div>
                       </div>
                     </div>
                   </t>
@@ -452,7 +463,7 @@
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--done">
                         <div class="iit-timeline__content-title">Rapport intermédiaire validé</div>
-                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_intermediaire.date_depot"/></div>
+                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_intermediaire.date_depot.strftime('%d/%m/%Y') if rapport_intermediaire.date_depot else '—'"/></div>
                       </div>
                     </div>
                   </t>
@@ -502,7 +513,7 @@
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--done">
                         <div class="iit-timeline__content-title">Rapport final validé</div>
-                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_final.date_depot"/></div>
+                        <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_final.date_depot.strftime('%d/%m/%Y') if rapport_final.date_depot else '—'"/></div>
                       </div>
                     </div>
                   </t>
@@ -535,7 +546,7 @@
                       <div class="iit-timeline__content iit-timeline__content--pending">
                         <div class="iit-timeline__content-title">Rapport final</div>
                         <div class="iit-timeline__content-sub">
-                          Dépôt avant le <t t-if="stage"><t t-esc="stage.date_fin"/></t>
+                          Dépôt avant le <t t-if="stage"><t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/></t>
                         </div>
                       </div>
                     </div>
@@ -553,7 +564,7 @@
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--progress">
                         <div class="iit-timeline__content-title">Soutenance</div>
-                        <div class="iit-timeline__content-sub">Planifiée le <t t-esc="soutenance.date_soutenance"/></div>
+                        <div class="iit-timeline__content-sub">Planifiée le <t t-esc="soutenance.date_soutenance.strftime('%d/%m/%Y à %Hh%M') if soutenance.date_soutenance else '—'"/></div>
                       </div>
                     </div>
                   </t>

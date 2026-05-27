@@ -48,7 +48,7 @@ class IitPortalController(Home):
                 [('user_id', '=', uid)], limit=1
             )
             if admin_iit:
-                return request.redirect('/iit/admin')
+                return request.redirect('/web')
 
             # Encadreur entreprise
             encadreur = env['iit.encadreur.entreprise'].sudo().search(
@@ -197,6 +197,7 @@ class IitPortalController(Home):
             'evaluation':           evaluation,
             'offres':               offres,
             'notifications':        notifications,
+            'nb_notifications':     self._get_nb_notifications(),
         })
 
     # ─── Paramètres étudiant ──────────────────────────────────
@@ -912,24 +913,27 @@ class IitPortalController(Home):
             ('statut', '=', 'valide'),
         ])
 
-        # Soutenances à venir
+        # Soutenances à venir (où l'enseignant est président ou membre du jury)
         from datetime import datetime
         soutenances = request.env['iit.soutenance'].sudo().search([
-            ('etudiant_id', 'in', etudiant_ids),
+            '|',
+            ('jury_id.president_id', '=', enseignant.id),
+            ('jury_id.membre_ids', 'in', [enseignant.id]),
             ('statut', '=', 'planifiee'),
             ('date_soutenance', '>=', datetime.now()),
         ], order='date_soutenance asc', limit=4)
         nb_soutenances = len(soutenances)
 
         return request.render('iit_gestion_stages.portal_enseignant_dashboard', {
-            'enseignant':         enseignant,
-            'etudiants':          etudiants,
-            'annee':              annee,
-            'rapports_attente':   rapports_attente,
+            'enseignant':          enseignant,
+            'etudiants':           etudiants,
+            'annee':               annee,
+            'rapports_attente':    rapports_attente,
             'nb_rapports_attente': nb_rapports_attente,
             'nb_rapports_valides': nb_rapports_valides,
-            'soutenances':        soutenances,
-            'nb_soutenances':     nb_soutenances,
+            'soutenances':         soutenances,
+            'nb_soutenances':      nb_soutenances,
+            'nb_notifications':    self._get_nb_notifications(),
         })
 
     @http.route('/iit/enseignant/etudiants', type='http', auth='user')
@@ -1150,6 +1154,13 @@ class IitPortalController(Home):
         return request.env['iit.entreprise'].sudo().search(
             [('user_id', '=', request.env.user.id)], limit=1
         )
+
+    def _get_nb_notifications(self):
+        """Nombre de notifications non lues pour l'utilisateur connecté."""
+        return request.env['iit.notification'].sudo().search_count([
+            ('destinataire_id', '=', request.env.user.id),
+            ('est_lue', '=', False),
+        ])
 
     def _get_nb_notifications_entreprise(self):
         """Nombre de notifications non lues pour l'utilisateur connecté."""
@@ -1993,7 +2004,7 @@ class IitPortalController(Home):
             'nb_evals_a_completer': nb_evals_a_completer,
             'nb_presences_mois':    nb_stagiaires,
             'nb_jours_ouvres':      22,
-            'nb_messages_non_lus':  0,
+            'nb_messages_non_lus':  self._get_nb_notifications(),
             'nb_msgs_academique':   0,
             'stagiaires':           stagiaires,
             'activites':            activites,
@@ -2144,6 +2155,137 @@ class IitPortalController(Home):
         return request.redirect('/iit/encadreur')
 
     # ─── Paramètres enseignant ─────────────────────────────────
+
+    # ═══════════════════════════════════════════════════════════
+    #  PLANNING SOUTENANCES — ENSEIGNANT
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/enseignant/soutenances', type='http', auth='user')
+    def enseignant_soutenances(self, **kw):
+        """Planning complet des soutenances où l'enseignant est dans le jury."""
+        enseignant = self._get_enseignant()
+        if not enseignant:
+            return request.redirect('/web/login')
+        annee = self._get_annee_active()
+        from datetime import datetime
+        soutenances_a_venir = request.env['iit.soutenance'].sudo().search([
+            '|',
+            ('jury_id.president_id', '=', enseignant.id),
+            ('jury_id.membre_ids', 'in', [enseignant.id]),
+            ('statut', 'in', ['planifiee', 'en_cours']),
+            ('date_soutenance', '>=', datetime.now()),
+        ], order='date_soutenance asc')
+        soutenances_passees = request.env['iit.soutenance'].sudo().search([
+            '|',
+            ('jury_id.president_id', '=', enseignant.id),
+            ('jury_id.membre_ids', 'in', [enseignant.id]),
+            ('statut', 'in', ['terminee', 'annulee', 'reportee']),
+        ], order='date_soutenance desc', limit=10)
+        nb_notifications = self._get_nb_notifications()
+        return request.render('iit_gestion_stages.portal_enseignant_soutenances', {
+            'enseignant':          enseignant,
+            'annee':               annee,
+            'soutenances_a_venir': soutenances_a_venir,
+            'soutenances_passees': soutenances_passees,
+            'nb_notifications':    nb_notifications,
+        })
+
+    # ═══════════════════════════════════════════════════════════
+    #  NOTIFICATIONS — ROUTES COMMUNES
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/notifications/<int:notif_id>/lire', type='http', auth='user', methods=['POST'])
+    def notification_marquer_lue(self, notif_id, redirect_url='/', **kw):
+        """Marque une notification comme lue et redirige."""
+        notif = request.env['iit.notification'].sudo().browse(notif_id)
+        if notif.exists() and notif.destinataire_id.id == request.env.user.id:
+            notif.marquer_lue()
+        return request.redirect(redirect_url or '/')
+
+    @http.route('/iit/notifications/tout-lire', type='http', auth='user', methods=['POST'])
+    def notifications_tout_lire(self, redirect_url='/', **kw):
+        """Marque toutes les notifications de l'utilisateur comme lues."""
+        request.env['iit.notification'].sudo().search([
+            ('destinataire_id', '=', request.env.user.id),
+            ('est_lue', '=', False),
+        ]).write({'est_lue': True})
+        return request.redirect(redirect_url or '/')
+
+    # ═══════════════════════════════════════════════════════════
+    #  NOTIFICATIONS — ÉTUDIANT
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/etudiant/notifications', type='http', auth='user')
+    def etudiant_notifications(self, **kw):
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+        notifications = request.env['iit.notification'].sudo().search([
+            ('destinataire_id', '=', request.env.user.id),
+        ], order='date_creation desc')
+        nb_non_lues = sum(1 for n in notifications if not n.est_lue)
+        return request.render('iit_gestion_stages.portal_notifications_etudiant', {
+            'etudiant':      etudiant,
+            'notifications': notifications,
+            'nb_non_lues':   nb_non_lues,
+        })
+
+    # ═══════════════════════════════════════════════════════════
+    #  NOTIFICATIONS — ENSEIGNANT
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/enseignant/notifications', type='http', auth='user')
+    def enseignant_notifications(self, **kw):
+        enseignant = self._get_enseignant()
+        if not enseignant:
+            return request.redirect('/web/login')
+        notifications = request.env['iit.notification'].sudo().search([
+            ('destinataire_id', '=', request.env.user.id),
+        ], order='date_creation desc')
+        nb_non_lues = sum(1 for n in notifications if not n.est_lue)
+        return request.render('iit_gestion_stages.portal_notifications_enseignant', {
+            'enseignant':    enseignant,
+            'notifications': notifications,
+            'nb_non_lues':   nb_non_lues,
+        })
+
+    # ═══════════════════════════════════════════════════════════
+    #  NOTIFICATIONS — ENTREPRISE
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/entreprise/notifications', type='http', auth='user')
+    def entreprise_notifications(self, **kw):
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+        notifications = request.env['iit.notification'].sudo().search([
+            ('destinataire_id', '=', request.env.user.id),
+        ], order='date_creation desc')
+        nb_non_lues = sum(1 for n in notifications if not n.est_lue)
+        return request.render('iit_gestion_stages.portal_notifications_entreprise', {
+            'entreprise':    entreprise,
+            'notifications': notifications,
+            'nb_non_lues':   nb_non_lues,
+        })
+
+    # ═══════════════════════════════════════════════════════════
+    #  NOTIFICATIONS — ENCADREUR ENTREPRISE
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/encadreur/notifications', type='http', auth='user')
+    def encadreur_notifications(self, **kw):
+        encadreur = self._get_encadreur_entreprise()
+        if not encadreur:
+            return request.redirect('/web/login')
+        notifications = request.env['iit.notification'].sudo().search([
+            ('destinataire_id', '=', request.env.user.id),
+        ], order='date_creation desc')
+        nb_non_lues = sum(1 for n in notifications if not n.est_lue)
+        return request.render('iit_gestion_stages.portal_notifications_encadreur', {
+            'encadreur':     encadreur,
+            'notifications': notifications,
+            'nb_non_lues':   nb_non_lues,
+        })
 
     @http.route('/iit/enseignant/parametres', type='http', auth='user', methods=['GET', 'POST'])
     def enseignant_parametres(self, **kw):

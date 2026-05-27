@@ -19,13 +19,23 @@
           <div class="iit-topnav__brand">IIT Stages</div>
 
           <ul class="iit-topnav__links">
-            <li><a href="/iit/enseignant"           class="iit-topnav__link iit-topnav__link--active">Tableau de bord</a></li>
-            <li><a href="/iit/enseignant/etudiants"  class="iit-topnav__link">Mes étudiants</a></li>
-            <li><a href="/iit/enseignant/rapports"   class="iit-topnav__link">Rapports à valider</a></li>
-            <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
+            <li><a href="/iit/enseignant"             class="iit-topnav__link iit-topnav__link--active">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/etudiants"   class="iit-topnav__link">Mes étudiants</a></li>
+            <li><a href="/iit/enseignant/rapports"    class="iit-topnav__link">Rapports à valider</a></li>
+            <li><a href="/iit/enseignant/soutenances" class="iit-topnav__link">Planning soutenances</a></li>
+            <li><a href="/iit/enseignant/parametres"  class="iit-topnav__link">Paramètres</a></li>
           </ul>
 
           <div class="iit-topnav__right">
+            <a href="/iit/enseignant/notifications" class="iit-topnav__bell" title="Notifications">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
             <div class="iit-topnav__user" id="iitUserDropdownTrigger">
               <div class="iit-topnav__avatar">
                 <t t-esc="request.env.user.name[:2].upper()"/>
@@ -78,6 +88,20 @@
                 <polyline points="14 2 14 8 20 8"/>
                 <line x1="16" y1="13" x2="8" y2="13"/>
                 <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/soutenances" class="iit-sidebar__item" title="Planning soutenances">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/notifications" class="iit-sidebar__item" title="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
               </svg>
             </a>
             <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
@@ -272,7 +296,7 @@
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12 6 12 12 16 14"/>
                           </svg>
-                          Déposé le <t t-esc="rapport.date_depot"/>
+                          Déposé le <t t-esc="rapport.date_depot.strftime('%d/%m/%Y') if rapport.date_depot else '—'"/>
                         </div>
                         <div class="iit-report-card__actions">
                           <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}"
@@ -311,7 +335,7 @@
                     </p>
                   </div>
                 </div>
-                <a href="#" class="iit-card__action iit-card__action--primary">Voir le planning complet →</a>
+                <a href="/iit/enseignant/soutenances" class="iit-card__action iit-card__action--primary">Voir le planning complet →</a>
               </div>
 
               <div class="iit-soutenances-list">
@@ -320,14 +344,14 @@
                     <div class="iit-soutenance-card">
                       <div class="iit-soutenance-card__top">
                         <span class="iit-soutenance-card__date">
-                          <t t-esc="soutenance.date_soutenance"/>
+                          <t t-esc="soutenance.date_soutenance.strftime('%d/%m/%Y') if soutenance.date_soutenance else '—'"/>
                         </span>
                         <span class="iit-soutenance-card__heure">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12 6 12 12 16 14"/>
                           </svg>
-                          <t t-esc="soutenance.date_soutenance"/>
+                          <t t-esc="soutenance.date_soutenance.strftime('%Hh%M') if soutenance.date_soutenance else ''"/>
                         </span>
                       </div>
                       <div class="iit-soutenance-card__nom">
@@ -336,16 +360,6 @@
                       <div class="iit-soutenance-card__meta">
                         <t t-esc="soutenance.stage_id.etudiant_id.filiere_id.nom if soutenance.stage_id.etudiant_id.filiere_id else ''"/>
                         · <t t-esc="soutenance.salle or 'Salle IIT'"/>
-                      </div>
-                      <div class="iit-soutenance-card__progress-bar">
-                        <div class="iit-soutenance-card__progress-fill"
-                             t-attf-style="width: #{50}%;"/>
-                      </div>
-                      <div class="iit-soutenance-card__progress-info">
-                        <span>Préparation</span>
-                        <span class="iit-soutenance-card__progress-pct">
-                          <t t-esc="50"/>%
-                        </span>
                       </div>
                     </div>
                   </t>

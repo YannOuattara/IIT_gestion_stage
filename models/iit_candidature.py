@@ -125,7 +125,7 @@ class IitCandidature(models.Model):
             # L'étudiant est déjà pris dans une autre entreprise
             motif = (
                 f"L'étudiant {self.etudiant_id.name} a déjà été accepté "
-                f"dans l'entreprise « {stage_actif.entreprise_id.name} » "
+                f"dans l'entreprise « {stage_actif.entreprise_id.nom} » "
                 f"et ne peut effectuer qu'un seul stage à la fois."
             )
             self.write({
@@ -137,7 +137,7 @@ class IitCandidature(models.Model):
                 body=(
                     f"Candidature automatiquement refusée : l'étudiant "
                     f"<b>{self.etudiant_id.name}</b> a déjà été accepté dans "
-                    f"l'entreprise <b>{stage_actif.entreprise_id.name}</b>. "
+                    f"l'entreprise <b>{stage_actif.entreprise_id.nom}</b>. "
                     f"Il ne peut effectuer qu'un seul stage à la fois."
                 ),
                 message_type='comment',
@@ -188,7 +188,7 @@ class IitCandidature(models.Model):
         for candidature in autres_candidatures:
             motif = (
                 f"L'étudiant {self.etudiant_id.name} a été accepté "
-                f"dans l'entreprise « {self.entreprise_id.name} » "
+                f"dans l'entreprise « {self.entreprise_id.nom} » "
                 f"et ne peut effectuer qu'un seul stage à la fois."
             )
             candidature.write({
@@ -200,7 +200,7 @@ class IitCandidature(models.Model):
                 body=(
                     f"Candidature automatiquement refusée : l'étudiant "
                     f"<b>{self.etudiant_id.name}</b> a été accepté dans "
-                    f"l'entreprise <b>{self.entreprise_id.name}</b>. "
+                    f"l'entreprise <b>{self.entreprise_id.nom}</b>. "
                     f"Il ne peut effectuer qu'un seul stage à la fois."
                 ),
                 message_type='comment',

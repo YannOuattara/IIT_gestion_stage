@@ -136,7 +136,7 @@
                   <div>
                     <div style="font-size:11px;font-weight:600;color:#9b8ab0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Période</div>
                     <div style="font-size:14px;color:#2d1b4e;">
-                      <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                      <t t-esc="stage.date_debut.strftime('%d/%m/%Y') if stage.date_debut else '—'"/> → <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                       <span style="color:#9b8ab0;font-size:12px;"> (<t t-esc="stage.duree_jours"/> jours)</span>
                     </div>
                   </div>
@@ -189,7 +189,7 @@
                           <t t-esc="doc.fichier_nom or '—'"/>
                         </td>
                         <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
-                          <t t-esc="doc.date_depot if doc.date_depot else '—'"/>
+                          <t t-esc="doc.date_depot.strftime('%d/%m/%Y') if doc.date_depot else '—'"/>
                         </td>
                         <td style="padding:10px 12px;">
                           <t t-if="doc.statut == 'valide'">
@@ -256,7 +256,7 @@
                           <t t-esc="rapport.titre or '—'"/>
                         </td>
                         <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
-                          <t t-esc="rapport.date_depot or '—'"/>
+                          <t t-esc="rapport.date_depot.strftime('%d/%m/%Y') if rapport.date_depot else '—'"/>
                         </td>
                         <td style="padding:10px 12px;">
                           <t t-if="rapport.statut == 'valide'">

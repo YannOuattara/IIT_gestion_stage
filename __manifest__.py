@@ -68,6 +68,11 @@
         'views/portal_entreprise_candidature_detail.xml',
         'views/portal_entreprise_offre_modifier.xml',
         'views/portal_entreprise_stagiaires.xml',
+        'views/portal_enseignant_soutenances.xml',
+        'views/portal_notifications_etudiant.xml',
+        'views/portal_notifications_enseignant.xml',
+        'views/portal_notifications_entreprise.xml',
+        'views/portal_notifications_encadreur.xml',
         'views/iit_menus.xml',
     ],
 

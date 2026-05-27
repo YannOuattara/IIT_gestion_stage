@@ -303,7 +303,7 @@
                                 <circle cx="12" cy="12" r="10"/>
                                 <polyline points="12 6 12 12 16 14"/>
                               </svg>
-                              <t t-esc="rapport.date_depot"/>
+                              <t t-esc="rapport.date_depot.strftime('%d/%m/%Y') if rapport.date_depot else '—'"/>
                             </div>
                           </td>
 
@@ -527,7 +527,7 @@
                   </div>
                   <div class="iit-detail-info">
                     <span class="iit-detail-info__label">Date de dépôt</span>
-                    <span class="iit-detail-info__value"><t t-esc="rapport.date_depot"/></span>
+                    <span class="iit-detail-info__value"><t t-esc="rapport.date_depot.strftime('%d/%m/%Y') if rapport.date_depot else '—'"/></span>
                   </div>
                   <div class="iit-detail-info">
                     <span class="iit-detail-info__label">Statut</span>

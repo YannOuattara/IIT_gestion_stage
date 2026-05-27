@@ -257,7 +257,7 @@
               </div>
               <div class="iit-info-card__title">
                 <t t-if="stage">
-                  <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                  <t t-esc="stage.date_debut.strftime('%d/%m/%Y') if stage.date_debut else '—'"/> → <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                 </t>
                 <t t-else="">Non définie</t>
               </div>
@@ -334,7 +334,7 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="demande">
-                        Validée le <t t-esc="demande.date_demande"/>
+                        Validée le <t t-esc="demande.date_demande.strftime('%d/%m/%Y') if demande.date_demande else '—'"/>
                       </t>
                       <t t-else="">En attente de soumission</t>
                     </p>
@@ -360,7 +360,7 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="convention and convention.statut == 'signee'">
-                        Signée le <t t-esc="convention.date_signature_iit"/>
+                        Signée le <t t-esc="convention.date_signature_iit.strftime('%d/%m/%Y') if convention.date_signature_iit else '—'"/>
                       </t>
                       <t t-else="">En attente de signature</t>
                     </p>
@@ -386,7 +386,7 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="stage">
-                        Démarré le <t t-esc="stage.date_debut"/>
+                        Démarré le <t t-esc="stage.date_debut.strftime('%d/%m/%Y') if stage.date_debut else '—'"/>
                       </t>
                       <t t-else="">Non démarré</t>
                     </p>
@@ -415,7 +415,7 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="rapport_intermediaire">
-                        Déposé le <t t-esc="rapport_intermediaire.date_depot"/>
+                        Déposé le <t t-esc="rapport_intermediaire.date_depot.strftime('%d/%m/%Y') if rapport_intermediaire.date_depot else '—'"/>
                       </t>
                       <t t-else="">Non déposé</t>
                     </p>
@@ -445,11 +445,11 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="rapport_final">
-                        Déposé le <t t-esc="rapport_final.date_depot"/>
+                        Déposé le <t t-esc="rapport_final.date_depot.strftime('%d/%m/%Y') if rapport_final.date_depot else '—'"/>
                       </t>
                       <t t-else="">
                         À déposer — Échéance :
-                        <t t-if="stage"><t t-esc="stage.date_fin"/></t>
+                        <t t-if="stage"><t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/></t>
                       </t>
                     </p>
                     <t t-if="not rapport_final">
@@ -481,7 +481,7 @@
                     </div>
                     <p class="iit-timeline__content-detail">
                       <t t-if="soutenance">
-                        Planifiée le <t t-esc="soutenance.date_soutenance"/> — <t t-esc="soutenance.salle"/>
+                        Planifiée le <t t-esc="soutenance.date_soutenance.strftime('%d/%m/%Y à %Hh%M') if soutenance.date_soutenance else '—'"/> — <t t-esc="soutenance.salle"/>
                       </t>
                       <t t-else="">Non encore planifiée</t>
                     </p>

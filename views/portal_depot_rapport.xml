@@ -155,7 +155,7 @@
               </div>
               <div class="iit-deadline-bar__body">
                 <div class="iit-deadline-bar__title">
-                  Date limite : <t t-esc="stage.date_fin"/>
+                  Date limite : <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                 </div>
                 <div class="iit-deadline-bar__sub">
                   Déposez votre rapport avant cette date pour éviter tout retard.
@@ -460,7 +460,7 @@
                       <div class="iit-readonly-field__label">Période de stage</div>
                       <div class="iit-readonly-field__value">
                         <t t-if="stage">
-                          <t t-esc="stage.date_debut"/> → <t t-esc="stage.date_fin"/>
+                          <t t-esc="stage.date_debut.strftime('%d/%m/%Y') if stage.date_debut else '—'"/> → <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                         </t>
                         <t t-else="">Non définie</t>
                       </div>

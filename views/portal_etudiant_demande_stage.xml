@@ -120,7 +120,7 @@
                     <t t-foreach="demandes" t-as="d">
                       <tr>
                         <td><strong><t t-esc="d.reference"/></strong></td>
-                        <td><t t-esc="d.date_lettre"/></td>
+                        <td><t t-esc="d.date_lettre.strftime('%d/%m/%Y') if d.date_lettre else '—'"/></td>
                         <td>
                           <t t-if="d.destinataire_entreprise">
                             <t t-esc="d.destinataire_entreprise"/>

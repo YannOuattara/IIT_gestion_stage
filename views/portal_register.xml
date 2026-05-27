@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="iit_register_page" name="IIT Register Page">
+    <template id="portal_register" name="IIT Register Page">
         <t t-call="web.frontend_layout">
             <t t-set="head_title">IIT Stages — Inscription</t>
             <t t-set="no_header" t-value="True"/>

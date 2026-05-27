@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_enseignant_soutenances" name="IIT Stages — Planning Soutenances Enseignant">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_enseignant_dashboard.css"/>
+        <style>
+          .iit-sout-header { margin-bottom: 24px; }
+          .iit-sout-header h1 { font-size: 22px; font-weight: 700; color: #1f1435; margin: 0 0 4px; }
+          .iit-sout-header p { color: #6b7280; font-size: 14px; margin: 0; }
+
+          .iit-sout-section { margin-bottom: 32px; }
+          .iit-sout-section__title {
+            font-size: 15px; font-weight: 700; color: #374151;
+            margin-bottom: 14px; padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex; align-items: center; gap: 8px;
+          }
+          .iit-sout-section__dot {
+            width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+          }
+          .iit-sout-section__dot--green { background: #10b981; }
+          .iit-sout-section__dot--gray  { background: #9ca3af; }
+
+          .iit-sout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+          .iit-sout-card {
+            background: #fff; border-radius: 14px;
+            border: 1.5px solid #e5e7eb; padding: 20px;
+            transition: box-shadow .15s, border-color .15s;
+          }
+          .iit-sout-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,.08); border-color: #d1d5db; }
+          .iit-sout-card--president { border-left: 4px solid #714B67; }
+          .iit-sout-card--membre { border-left: 4px solid #3b82f6; }
+          .iit-sout-card--passee { opacity: .75; }
+
+          .iit-sout-card__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+          .iit-sout-card__date {
+            font-size: 12px; font-weight: 600; color: #714B67;
+            background: #f3edf7; padding: 4px 10px; border-radius: 20px;
+          }
+          .iit-sout-card__badge {
+            font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px;
+          }
+          .iit-sout-card__badge--president { background: #f3edf7; color: #714B67; }
+          .iit-sout-card__badge--membre    { background: #eff6ff; color: #3b82f6; }
+          .iit-sout-card__badge--terminee  { background: #d1fae5; color: #065f46; }
+          .iit-sout-card__badge--annulee   { background: #fee2e2; color: #991b1b; }
+          .iit-sout-card__badge--reportee  { background: #fef3c7; color: #92400e; }
+
+          .iit-sout-card__etudiant { font-size: 15px; font-weight: 700; color: #1f1435; margin-bottom: 4px; }
+          .iit-sout-card__filiere  { font-size: 13px; color: #6b7280; margin-bottom: 10px; }
+          .iit-sout-card__meta { display: flex; flex-direction: column; gap: 5px; }
+          .iit-sout-card__meta-row { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #4b5563; }
+          .iit-sout-card__meta-row svg { color: #9ca3af; flex-shrink: 0; }
+
+          .iit-sout-card__note {
+            margin-top: 12px; padding: 8px 12px; background: #f9fafb;
+            border-radius: 8px; font-size: 13px; color: #374151; font-weight: 600;
+          }
+
+          .iit-empty-state {
+            text-align: center; padding: 48px 20px; color: #9ca3af;
+          }
+          .iit-empty-state svg { margin-bottom: 12px; }
+          .iit-empty-state p { font-size: 14px; margin: 0; }
+        </style>
+      </t>
+      <t t-set="additional_title">IIT Stages — Planning Soutenances</t>
+
+      <div class="iit-wrapper">
+
+        <!-- TOP NAV -->
+        <nav class="iit-topnav">
+          <div class="iit-topnav__logo">
+            <div class="iit-topnav__logo-inner">iS</div>
+          </div>
+          <div class="iit-topnav__brand">IIT Stages</div>
+
+          <ul class="iit-topnav__links">
+            <li><a href="/iit/enseignant"            class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/enseignant/etudiants"  class="iit-topnav__link">Mes étudiants</a></li>
+            <li><a href="/iit/enseignant/rapports"   class="iit-topnav__link">Rapports à valider</a></li>
+            <li><a href="/iit/enseignant/soutenances" class="iit-topnav__link iit-topnav__link--active">Planning soutenances</a></li>
+            <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
+          </ul>
+
+          <div class="iit-topnav__right">
+            <a href="/iit/enseignant/notifications" class="iit-topnav__bell" title="Notifications">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
+            <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+              <div class="iit-topnav__avatar">
+                <t t-esc="request.env.user.name[:2].upper()"/>
+              </div>
+              <div class="iit-topnav__user-info">
+                <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Enseignant</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+              <div class="iit-dropdown" id="iitUserDropdown">
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="iit-body">
+
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <a href="/iit/enseignant" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/etudiants" class="iit-sidebar__item" title="Mes étudiants">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                <path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/rapports" class="iit-sidebar__item" title="Rapports">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/soutenances" class="iit-sidebar__item iit-sidebar__item--active" title="Planning soutenances">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/notifications" class="iit-sidebar__item" title="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+            </a>
+            <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-main">
+
+            <div class="iit-page-header">
+              <h1 class="iit-page-header__title">Planning des soutenances</h1>
+              <p class="iit-page-header__sub">
+                Soutenances où vous êtes président ou membre du jury
+                · Année <t t-esc="annee.libelle if annee else '2024–2025'"/>
+              </p>
+            </div>
+
+            <!-- Soutenances à venir -->
+            <div class="iit-sout-section">
+              <div class="iit-sout-section__title">
+                <span class="iit-sout-section__dot iit-sout-section__dot--green"/>
+                Soutenances à venir
+                (<t t-esc="len(soutenances_a_venir)"/>)
+              </div>
+
+              <t t-if="soutenances_a_venir">
+                <div class="iit-sout-grid">
+                  <t t-foreach="soutenances_a_venir" t-as="s">
+                    <div t-attf-class="iit-sout-card {{ 'iit-sout-card--president' if s.jury_id and s.jury_id.president_id and s.jury_id.president_id.id == enseignant.id else 'iit-sout-card--membre' }}">
+                      <div class="iit-sout-card__top">
+                        <span class="iit-sout-card__date">
+                          <t t-esc="s.date_soutenance.strftime('%d %b %Y — %Hh%M') if s.date_soutenance else 'Date TBD'"/>
+                        </span>
+                        <span t-attf-class="iit-sout-card__badge {{ 'iit-sout-card__badge--president' if s.jury_id and s.jury_id.president_id and s.jury_id.president_id.id == enseignant.id else 'iit-sout-card__badge--membre' }}">
+                          <t t-if="s.jury_id and s.jury_id.president_id and s.jury_id.president_id.id == enseignant.id">Président</t>
+                          <t t-else="">Membre jury</t>
+                        </span>
+                      </div>
+
+                      <div class="iit-sout-card__etudiant">
+                        <t t-esc="s.etudiant_id.name if s.etudiant_id else 'Étudiant'"/>
+                      </div>
+                      <div class="iit-sout-card__filiere">
+                        <t t-esc="s.etudiant_id.filiere_id.nom if s.etudiant_id and s.etudiant_id.filiere_id else ''"/>
+                        <t t-if="s.etudiant_id and s.etudiant_id.niveau"> · <t t-esc="s.etudiant_id.niveau"/></t>
+                      </div>
+
+                      <div class="iit-sout-card__meta">
+                        <div class="iit-sout-card__meta-row">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                          </svg>
+                          Salle : <strong><t t-esc="s.salle or 'À définir'"/></strong>
+                        </div>
+                        <div class="iit-sout-card__meta-row">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                          Durée : <strong><t t-esc="s.duree_minutes or 30"/> min</strong>
+                        </div>
+                        <t t-if="s.jury_id">
+                          <div class="iit-sout-card__meta-row">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                              <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                            Jury : <t t-esc="s.jury_id.reference"/>
+                          </div>
+                        </t>
+                        <t t-if="s.stage_id and s.stage_id.entreprise_id">
+                          <div class="iit-sout-card__meta-row">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <rect x="2" y="7" width="20" height="14" rx="2"/>
+                              <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+                            </svg>
+                            <t t-esc="s.stage_id.entreprise_id.nom"/>
+                          </div>
+                        </t>
+                      </div>
+                    </div>
+                  </t>
+                </div>
+              </t>
+              <t t-else="">
+                <div class="iit-empty-state">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <p>Aucune soutenance planifiée pour vous.</p>
+                </div>
+              </t>
+            </div>
+
+            <!-- Soutenances passées -->
+            <t t-if="soutenances_passees">
+              <div class="iit-sout-section">
+                <div class="iit-sout-section__title">
+                  <span class="iit-sout-section__dot iit-sout-section__dot--gray"/>
+                  Soutenances passées (10 dernières)
+                </div>
+                <div class="iit-sout-grid">
+                  <t t-foreach="soutenances_passees" t-as="s">
+                    <div class="iit-sout-card iit-sout-card--passee">
+                      <div class="iit-sout-card__top">
+                        <span class="iit-sout-card__date">
+                          <t t-esc="s.date_soutenance.strftime('%d %b %Y') if s.date_soutenance else '—'"/>
+                        </span>
+                        <t t-if="s.statut == 'terminee'">
+                          <span class="iit-sout-card__badge iit-sout-card__badge--terminee">Terminée</span>
+                        </t>
+                        <t t-elif="s.statut == 'annulee'">
+                          <span class="iit-sout-card__badge iit-sout-card__badge--annulee">Annulée</span>
+                        </t>
+                        <t t-else="">
+                          <span class="iit-sout-card__badge iit-sout-card__badge--reportee">Reportée</span>
+                        </t>
+                      </div>
+                      <div class="iit-sout-card__etudiant">
+                        <t t-esc="s.etudiant_id.name if s.etudiant_id else 'Étudiant'"/>
+                      </div>
+                      <div class="iit-sout-card__filiere">
+                        <t t-esc="s.etudiant_id.filiere_id.nom if s.etudiant_id and s.etudiant_id.filiere_id else ''"/>
+                      </div>
+                      <t t-if="s.note_soutenance">
+                        <div class="iit-sout-card__note">
+                          Note finale : <t t-esc="s.note_soutenance"/> / 20
+                        </div>
+                      </t>
+                    </div>
+                  </t>
+                </div>
+              </div>
+            </t>
+
+            <div class="iit-footer">
+              IIT Stages · Espace Enseignant — Année académique
+              <t t-esc="annee.libelle if annee else '2024–2025'"/>
+            </div>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"/>
+    </t>
+  </template>
+</odoo>

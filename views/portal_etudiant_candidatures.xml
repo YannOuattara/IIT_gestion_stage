@@ -219,11 +219,11 @@
                           </div>
                         </td>
                         <td style="padding:14px 12px;font-size:13px;color:#5a4a6e;">
-                          <t t-esc="cand.date_candidature"/>
+                          <t t-esc="cand.date_candidature.strftime('%d/%m/%Y') if cand.date_candidature else '—'"/>
                         </td>
                         <td style="padding:14px 12px;font-size:13px;color:#5a4a6e;">
                           <t t-if="cand.date_reponse">
-                            <t t-esc="cand.date_reponse"/>
+                            <t t-esc="cand.date_reponse.strftime('%d/%m/%Y')"/>
                           </t>
                           <t t-else="">
                             <span style="color:#b0a4c0;">—</span>

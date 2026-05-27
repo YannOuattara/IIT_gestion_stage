@@ -275,7 +275,7 @@
                           <line x1="8" y1="2" x2="8" y2="6"/>
                           <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
-                        Limite : <t t-esc="offre.date_limite"/>
+                        Limite : <t t-esc="offre.date_limite.strftime('%d/%m/%Y') if offre.date_limite else '—'"/>
                       </span>
                     </div>
 
@@ -494,7 +494,7 @@
                   <p class="iit-offer-card__desc"><t t-esc="offre.description"/></p>
                   <div class="iit-postuler-offre__meta">
                     <div><strong>Durée :</strong> <t t-esc="offre.duree"/> semaines</div>
-                    <div><strong>Date limite :</strong> <t t-esc="offre.date_limite"/></div>
+                    <div><strong>Date limite :</strong> <t t-esc="offre.date_limite.strftime('%d/%m/%Y') if offre.date_limite else '—'"/></div>
                     <div><strong>Ville :</strong> <t t-esc="offre.entreprise_id.ville or 'Abidjan'"/></div>
                   </div>
                 </div>
