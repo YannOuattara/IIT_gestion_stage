@@ -17,7 +17,7 @@ from . import iit_convention
 from . import iit_stage
 from . import iit_dossier_stage
 from . import iit_document
-from . import iit_rapport_stage
+from . import iit_memoire
 from . import iit_evaluation
 from . import iit_soutenance
 from . import iit_jury

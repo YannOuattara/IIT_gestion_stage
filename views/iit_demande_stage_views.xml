@@ -20,6 +20,12 @@
                             class="btn-success"
                             invisible="statut != 'soumise'"
                         />
+                        <button name="signer"
+                            string="Confirmer la signature"
+                            type="object"
+                            class="btn-primary"
+                            invisible="statut != 'validee' or not signature_admin"
+                        />
                         <button name="rejeter"
                             string="Rejeter"
                             type="object"
@@ -61,6 +67,33 @@
                             invisible="statut != 'rejetee'"
                             placeholder="Motif de rejet..."
                         />
+                        <group string="Signature du Directeur des Études"
+                               invisible="statut not in ['validee', 'rejetee']">
+                            <group>
+                                <field name="signature_admin"
+                                    widget="signature"
+                                    string="Dessiner la signature"
+                                    invisible="statut != 'validee'"
+                                />
+                                <field name="signature_admin"
+                                    widget="image"
+                                    string="Signature"
+                                    readonly="1"
+                                    invisible="statut == 'validee' or not signature_admin"
+                                />
+                                <field name="date_signature" readonly="1"
+                                    invisible="not date_signature"/>
+                                <field name="signe_par_id" readonly="1"
+                                    invisible="not signe_par_id"/>
+                            </group>
+                            <group>
+                                <div invisible="statut != 'validee'" class="text-muted" style="font-size:13px; padding:8px 0;">
+                                    Dessinez la signature ci-dessus puis cliquez sur
+                                    <strong>Confirmer la signature</strong>.
+                                    Le document sera alors mis à disposition de l'étudiant sur son portail.
+                                </div>
+                            </group>
+                        </group>
                     </sheet>
                     <div class="oe_chatter">
                         <field name="message_follower_ids"/>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <template id="portal_depot_rapport" name="IIT Stages — Dépôt du rapport de stage">
+  <template id="portal_depot_rapport" name="IIT Stages — Dépôt du mémoire de fin d'étude">
     <t t-call="web.layout">
       <t t-set="head">
         <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
         <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_depot_rapport.css"/>
       </t>
-      <t t-set="additional_title">IIT Stages — Dépôt du rapport</t>
+      <t t-set="additional_title">IIT Stages — Dépôt du mémoire</t>
 
       <div class="iit-wrapper">
 
@@ -24,7 +24,7 @@
             <li><a href="/iit/offres"                class="iit-topnav__link">Offres de stage</a></li>
             <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
             <li><a href="/iit/dossier"               class="iit-topnav__link">Mon dossier</a></li>
-            <li><a href="/iit/rapport/deposer" class="iit-topnav__link iit-topnav__link--active">Mes rapports</a></li>
+            <li><a href="/iit/rapport/deposer" class="iit-topnav__link iit-topnav__link--active">Mes mémoires</a></li>
             <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
           </ul>
           <div class="iit-topnav__right">
@@ -94,7 +94,7 @@
                 <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
               </svg>
             </a>
-            <a href="/iit/rapport/deposer" class="iit-sidebar__item iit-sidebar__item--active" title="Mes rapports">
+            <a href="/iit/rapport/deposer" class="iit-sidebar__item iit-sidebar__item--active" title="Mes mémoires">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
@@ -129,17 +129,17 @@
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"/>
             </svg>
-            <span class="iit-breadcrumb__current">Dépôt du rapport</span>
+            <span class="iit-breadcrumb__current">Dépôt du mémoire</span>
           </div>
 
           <!-- En-tête page -->
           <div class="iit-depot-header">
             <div class="iit-depot-header__title-row">
-              <h1 class="iit-depot-header__title">Dépôt du rapport de stage</h1>
+              <h1 class="iit-depot-header__title">Dépôt du mémoire de fin d'étude</h1>
               <span class="iit-badge iit-badge--orange iit-badge--dot">À déposer</span>
             </div>
             <p class="iit-depot-header__sub">
-              Soumettez votre rapport pour validation par votre encadreur académique.
+              Soumettez votre mémoire pour validation par votre encadreur académique.
             </p>
           </div>
 
@@ -158,7 +158,7 @@
                   Date limite : <t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/>
                 </div>
                 <div class="iit-deadline-bar__sub">
-                  Déposez votre rapport avant cette date pour éviter tout retard.
+                  Déposez votre mémoire avant cette date pour éviter tout retard.
                 </div>
               </div>
               <div class="iit-deadline-bar__counter">
@@ -176,7 +176,7 @@
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </div>
-              <h2 class="iit-success-card__title">Rapport soumis avec succès !</h2>
+              <h2 class="iit-success-card__title">Mémoire soumis avec succès !</h2>
               <p class="iit-success-card__msg">
                 Votre rapport a été transmis à
                 <strong>
@@ -214,17 +214,17 @@
                 </div>
               </t>
 
-              <!-- ─── SECTION 1 : Informations du rapport ─── -->
+              <!-- ─── SECTION 1 : Informations du mémoire ─── -->
               <section class="iit-depot-section">
                 <div class="iit-section-header">
                   <div class="iit-section-header__bar"/>
                   <div>
                     <div class="iit-section-header__title-row">
                       <span class="iit-section-header__num">1</span>
-                      <h3 class="iit-section-header__title">Informations du rapport</h3>
+                      <h3 class="iit-section-header__title">Informations du mémoire</h3>
                     </div>
                     <p class="iit-section-header__sub">
-                      Renseignez le titre, le type et un résumé de votre rapport.
+                      Renseignez le titre, le type et un résumé de votre mémoire.
                     </p>
                   </div>
                 </div>
@@ -234,7 +234,7 @@
                   <!-- Titre -->
                   <div class="iit-form-group">
                     <label class="iit-form-label" for="titre">
-                      Titre du rapport <span class="iit-required">*</span>
+                      Titre du mémoire <span class="iit-required">*</span>
                     </label>
                     <input type="text" id="titre" name="titre"
                            class="iit-form-input"
@@ -243,32 +243,32 @@
                            required="required"/>
                   </div>
 
-                  <!-- Type de rapport -->
+                  <!-- Type de mémoire -->
                   <div class="iit-form-group">
                     <label class="iit-form-label">
-                      Type de rapport <span class="iit-required">*</span>
+                      Type de mémoire <span class="iit-required">*</span>
                     </label>
                     <div class="iit-radio-pills" role="group">
                       <label class="iit-radio-pill">
-                        <input type="radio" name="type_rapport" value="intermediaire"
-                               t-att-checked="values.get('type_rapport') == 'intermediaire' or not values.get('type_rapport') and True"/>
+                        <input type="radio" name="type_memoire" value="intermediaire"
+                               t-att-checked="values.get('type_memoire') == 'intermediaire' or not values.get('type_memoire') and True"/>
                         <span>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                           </svg>
-                          Rapport intermédiaire
+                          Mémoire intermédiaire
                         </span>
                       </label>
                       <label class="iit-radio-pill">
-                        <input type="radio" name="type_rapport" value="final"
-                               t-att-checked="values.get('type_rapport') == 'final'"/>
+                        <input type="radio" name="type_memoire" value="final"
+                               t-att-checked="values.get('type_memoire') == 'final'"/>
                         <span>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                           </svg>
-                          Rapport final
+                          Mémoire final
                         </span>
                       </label>
                     </div>
@@ -286,24 +286,24 @@
                               class="iit-form-textarea"
                               rows="5"
                               maxlength="800"
-                              placeholder="Résumez votre rapport en 200 mots maximum…"
+                              placeholder="Résumez votre mémoire en 200 mots maximum…"
                               ><t t-esc="values.get('resume', '')"/></textarea>
                   </div>
 
                 </div>
               </section>
 
-              <!-- ─── SECTION 2 : Fichier du rapport ─── -->
+              <!-- ─── SECTION 2 : Fichier du mémoire ─── -->
               <section class="iit-depot-section">
                 <div class="iit-section-header">
                   <div class="iit-section-header__bar"/>
                   <div>
                     <div class="iit-section-header__title-row">
                       <span class="iit-section-header__num">2</span>
-                      <h3 class="iit-section-header__title">Fichier du rapport</h3>
+                      <h3 class="iit-section-header__title">Fichier du mémoire</h3>
                     </div>
                     <p class="iit-section-header__sub">
-                      Téléversez votre rapport au format PDF ou DOCX (10 Mo max).
+                      Téléversez votre mémoire au format PDF ou DOCX (10 Mo max).
                     </p>
                   </div>
                 </div>
@@ -330,10 +330,10 @@
                       </svg>
                       Formats acceptés : <strong>PDF, DOCX</strong> · Max <strong>10 Mo</strong>
                     </div>
-                    <label for="fichier_rapport" class="iit-btn iit-btn--outline iit-btn--sm">
+                    <label for="fichier_memoire" class="iit-btn iit-btn--outline iit-btn--sm">
                       Parcourir les fichiers
                     </label>
-                    <input type="file" id="fichier_rapport" name="fichier_rapport"
+                    <input type="file" id="fichier_memoire" name="fichier_memoire"
                            accept=".pdf,.docx"
                            class="iit-dropzone__input"
                            required="required"/>
@@ -488,7 +488,7 @@
                   <a href="/iit/dossier" class="iit-btn iit-btn--ghost">Annuler</a>
                   <button type="submit" class="iit-btn iit-btn--primary iit-btn--submit"
                           id="iitSubmitBtn">
-                    Soumettre le rapport
+                    Soumettre le mémoire
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="9 18 15 12 9 6"/>
                     </svg>

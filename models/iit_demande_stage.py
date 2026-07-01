@@ -85,6 +85,21 @@ class IitDemandeStage(models.Model):
         tracking=True
     )
 
+    # ==================== SIGNATURE ====================
+    signature_admin = fields.Binary(
+        string='Signature du Directeur des Études',
+        attachment=True
+    )
+    date_signature = fields.Date(
+        string='Date de signature',
+        readonly=True
+    )
+    signe_par_id = fields.Many2one(
+        'res.users',
+        string='Signé par',
+        readonly=True
+    )
+
     # ==================== RELATIONS ====================
     etudiant_id = fields.Many2one(
         'iit.etudiant',
@@ -154,3 +169,11 @@ class IitDemandeStage(models.Model):
     def annuler(self):
         self.ensure_one()
         self.statut = 'annulee'
+
+    def signer(self):
+        self.ensure_one()
+        if self.signature_admin:
+            self.write({
+                'date_signature': fields.Date.today(),
+                'signe_par_id': self.env.user.id,
+            })

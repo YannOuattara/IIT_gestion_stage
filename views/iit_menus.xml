@@ -31,10 +31,10 @@
         />
         <menuitem
             id="menu_iit_rapport_list"
-            name="Rapports de stage"
+            name="Mémoires de fin d'étude"
             parent="menu_iit_stages"
             sequence="30"
-            action="action_iit_rapport_stage"
+            action="action_iit_memoire"
         />
         <menuitem
             id="menu_iit_evaluation_list"

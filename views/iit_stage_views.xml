@@ -86,11 +86,11 @@
                                     </tree>
                                 </field>
                             </page>
-                            <page string="Rapports">
-                                <field name="rapport_ids">
+                            <page string="Mémoires">
+                                <field name="memoire_ids">
                                     <tree>
                                         <field name="titre"/>
-                                        <field name="type_rapport"/>
+                                        <field name="type_memoire"/>
                                         <field name="date_depot"/>
                                         <field name="statut"/>
                                         <field name="note"/>

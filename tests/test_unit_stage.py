@@ -8,7 +8,7 @@ Couvre :
 - Contrainte note finale (0-20)
 - Contrainte encadreur unique par stage actif
 - Transitions de statut : demarrer(), terminer(), valider(), abandonner()
-- Calcul des flags rapport_a_valider / rapport_valide
+- Calcul des flags memoire_a_valider / memoire_valide
 """
 
 from datetime import date, timedelta
@@ -116,32 +116,32 @@ class TestStage(IitBaseTestCase):
         self.assertEqual(stage.statut, 'abandonne')
 
     def test_rapport_flags_sans_rapport(self):
-        """Sans rapport, rapport_a_valider et rapport_valide sont False."""
+        """Sans rapport, memoire_a_valider et memoire_valide sont False."""
         stage = self._creer_stage()
-        self.assertFalse(stage.rapport_a_valider)
-        self.assertFalse(stage.rapport_valide)
+        self.assertFalse(stage.memoire_a_valider)
+        self.assertFalse(stage.memoire_valide)
 
     def test_rapport_flags_avec_rapport_depose(self):
-        """Avec un rapport en statut 'depose', rapport_a_valider passe à True."""
+        """Avec un rapport en statut 'depose', memoire_a_valider passe à True."""
         stage = self._creer_stage()
-        self.env['iit.rapport.stage'].create({
+        self.env['iit.memoire'].create({
             'titre': 'Rapport intermédiaire',
-            'type_rapport': 'intermediaire',
+            'type_memoire': 'intermediaire',
             'stage_id': stage.id,
             'statut': 'depose',
         })
         stage.invalidate_recordset()
-        self.assertTrue(stage.rapport_a_valider)
-        self.assertFalse(stage.rapport_valide)
+        self.assertTrue(stage.memoire_a_valider)
+        self.assertFalse(stage.memoire_valide)
 
-    def test_rapport_flags_avec_rapport_valide(self):
-        """Avec un rapport validé, rapport_valide passe à True."""
+    def test_rapport_flags_avec_memoire_valide(self):
+        """Avec un rapport validé, memoire_valide passe à True."""
         stage = self._creer_stage()
-        self.env['iit.rapport.stage'].create({
+        self.env['iit.memoire'].create({
             'titre': 'Rapport final',
-            'type_rapport': 'final',
+            'type_memoire': 'final',
             'stage_id': stage.id,
             'statut': 'valide',
         })
         stage.invalidate_recordset()
-        self.assertTrue(stage.rapport_valide)
+        self.assertTrue(stage.memoire_valide)

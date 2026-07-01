@@ -192,21 +192,6 @@
 }
 .iit-lettre__signature-title { font-weight:700; font-size:12.5px; margin-bottom:4px; }
 .iit-lettre__signature-space { height:46px; }
-.iit-lettre__seal {
-  margin: 0 auto 8px;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 3px solid #1a5276;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1a5276;
-  font-weight: 900;
-  font-size: 13px;
-}
-.iit-lettre__seal-inner { display:flex; flex-direction:column; align-items:center; gap:1px; line-height:1.2; }
-.iit-lettre__seal-sub   { font-size:6.5px; font-weight:400; letter-spacing:1px; }
 .iit-lettre__signature-line { border-top:1px solid #333; padding-top:6px; margin-bottom:3px; }
 .iit-lettre__signature-name { font-weight:700; font-size:12px; }
 .iit-lettre__signature-role { font-size:11px; color:#444; }

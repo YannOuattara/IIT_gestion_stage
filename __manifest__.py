@@ -37,7 +37,7 @@
         'views/iit_convention_views.xml',
         'views/iit_dossier_stage_views.xml',
         'views/iit_document_views.xml',
-        'views/iit_rapport_stage_views.xml',
+        'views/iit_memoire_views.xml',
         'views/iit_evaluation_views.xml',
         'views/iit_soutenance_views.xml',
         'views/iit_jury_views.xml',

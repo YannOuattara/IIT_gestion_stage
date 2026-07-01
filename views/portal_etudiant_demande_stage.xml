@@ -143,11 +143,18 @@
                         </td>
                         <td class="iit-table__actions">
                           <a t-attf-href="/iit/etudiant/demande/#{d.id}" class="iit-btn iit-btn--sm iit-btn--secondary">
-                            Modifier
+                            Voir
                           </a>
-                          <a t-attf-href="/iit/etudiant/demande/#{d.id}/pdf" class="iit-btn iit-btn--sm iit-btn--primary">
-                            Télécharger PDF
-                          </a>
+                          <t t-if="d.signature_admin and d.date_signature">
+                            <a t-attf-href="/iit/etudiant/demande/#{d.id}/pdf" class="iit-btn iit-btn--sm iit-btn--success">
+                              ↓ Télécharger (signé)
+                            </a>
+                          </t>
+                          <t t-else="">
+                            <span class="iit-badge" style="background:#fff3cd;color:#856404;font-size:11px;padding:4px 8px;">
+                              En attente de signature
+                            </span>
+                          </t>
                         </td>
                       </tr>
                     </t>
@@ -232,11 +239,16 @@
                   <t t-else="">Nouvelle demande de stage</t>
                 </h1>
               </div>
-              <t t-if="demande">
+              <t t-if="demande and demande.signature_admin and demande.date_signature">
                 <a t-attf-href="/iit/etudiant/demande/#{demande.id}/pdf"
-                   class="iit-btn iit-btn--primary">
-                  Télécharger PDF
+                   class="iit-btn iit-btn--success">
+                  ↓ Télécharger PDF signé
                 </a>
+              </t>
+              <t t-elif="demande">
+                <span class="iit-badge" style="background:#fff3cd;color:#856404;font-size:12px;padding:6px 12px;border-radius:6px;">
+                  En attente de signature de l'administration
+                </span>
               </t>
             </div>
 
@@ -404,16 +416,24 @@
                     <div class="iit-lettre__signature-bloc">
                       <div class="iit-lettre__signature">
                         <div class="iit-lettre__signature-title">Direction des Études</div>
-                        <div class="iit-lettre__signature-space"/>
-                        <div class="iit-lettre__seal">
-                          <div class="iit-lettre__seal-inner">
-                            <span>IIT</span>
-                            <span class="iit-lettre__seal-sub">OFFICIEL</span>
+                        <t t-if="demande and demande.signature_admin">
+                          <img t-att-src="'data:image/png;base64,' + demande.signature_admin.decode()"
+                               style="height:56px; max-width:160px; object-fit:contain; display:block; margin:6px auto;"/>
+                        </t>
+                        <t t-else="">
+                          <div class="iit-lettre__signature-space"/>
+                          <div style="font-size:10px; color:#aaa; font-style:italic; margin-bottom:6px;">
+                            En attente de signature
                           </div>
-                        </div>
+                        </t>
                         <div class="iit-lettre__signature-line"/>
                         <div class="iit-lettre__signature-name">Jean Fabrice DIA</div>
                         <div class="iit-lettre__signature-role">Directeur des Études</div>
+                        <t t-if="demande and demande.date_signature">
+                          <div style="font-size:10px; color:#555; margin-top:2px;">
+                            Signé le <t t-esc="demande.date_signature.strftime('%d/%m/%Y')"/>
+                          </div>
+                        </t>
                       </div>
                     </div>
 
@@ -435,10 +455,10 @@
                 <button type="submit" class="iit-btn iit-btn--primary">
                   Enregistrer la demande
                 </button>
-                <t t-if="demande">
+                <t t-if="demande and demande.signature_admin and demande.date_signature">
                   <a t-attf-href="/iit/etudiant/demande/#{demande.id}/pdf"
                      class="iit-btn iit-btn--success">
-                    Télécharger PDF
+                    ↓ Télécharger PDF signé
                   </a>
                 </t>
               </div>

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Tests unitaires — modèles iit.rapport.stage et iit.offre.stage
+Tests unitaires — modèles iit.memoire et iit.offre.stage
 
-Couvre iit.rapport.stage :
+Couvre iit.memoire :
 - Statut initial 'depose'
 - valider() : statut passe à 'valide'
 - rejeter() : statut passe à 'rejete'
@@ -30,14 +30,14 @@ class TestRapportStage(IitBaseTestCase):
         super().setUp()
         self.stage = self._creer_stage()
 
-    def _creer_rapport(self, type_rapport='intermediaire', **kwargs):
+    def _creer_rapport(self, type_memoire='intermediaire', **kwargs):
         vals = {
             'titre': 'Rapport de test',
-            'type_rapport': type_rapport,
+            'type_memoire': type_memoire,
             'stage_id': self.stage.id,
         }
         vals.update(kwargs)
-        return self.env['iit.rapport.stage'].create(vals)
+        return self.env['iit.memoire'].create(vals)
 
     def test_statut_initial_depose(self):
         """Le statut initial d'un rapport est 'depose'."""
@@ -81,13 +81,13 @@ class TestRapportStage(IitBaseTestCase):
 
     def test_types_rapport(self):
         """Les deux types de rapport sont acceptés."""
-        r1 = self._creer_rapport(type_rapport='intermediaire')
+        r1 = self._creer_rapport(type_memoire='intermediaire')
         r2 = self._creer_rapport(
-            type_rapport='final',
+            type_memoire='final',
             titre='Rapport final',
         )
-        self.assertEqual(r1.type_rapport, 'intermediaire')
-        self.assertEqual(r2.type_rapport, 'final')
+        self.assertEqual(r1.type_memoire, 'intermediaire')
+        self.assertEqual(r2.type_memoire, 'final')
 
 
 @tagged('iit', 'offre', 'unit')

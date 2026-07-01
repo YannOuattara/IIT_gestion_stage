@@ -174,10 +174,10 @@
                        placeholder="Rechercher un étudiant ou une entreprise…"
                        t-att-value="search or ''"/>
               </div>
-              <select name="type_rapport" class="iit-filter-bar__select">
+              <select name="type_memoire" class="iit-filter-bar__select">
                 <option value="">Tous les types</option>
-                <option value="final"          t-att-selected="type_rapport == 'final'">Rapport final</option>
-                <option value="intermediaire"  t-att-selected="type_rapport == 'intermediaire'">Rapport intermédiaire</option>
+                <option value="final"          t-att-selected="type_memoire == 'final'">Mémoire final</option>
+                <option value="intermediaire"  t-att-selected="type_memoire == 'intermediaire'">Mémoire intermédiaire</option>
               </select>
               <select name="filiere" class="iit-filter-bar__select">
                 <option value="">Toutes filières</option>
@@ -197,27 +197,27 @@
 
             <!-- Onglets statut -->
             <div class="iit-tabs">
-              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}"
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_memoire=#{type_memoire or ''}&amp;filiere=#{filiere or ''}"
                  t-att-class="'iit-tab' + (' iit-tab--active iit-tab--gray' if not statut else '')">
                 Tous
                 <span class="iit-tab__count"><t t-esc="len(rapports)"/></span>
               </a>
-              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=depose"
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_memoire=#{type_memoire or ''}&amp;filiere=#{filiere or ''}&amp;statut=depose"
                  t-att-class="'iit-tab' + (' iit-tab--active iit-tab--orange' if statut == 'depose' else '')">
                 En attente
                 <span class="iit-tab__count"><t t-esc="nb_attente"/></span>
               </a>
-              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=en_cours_correction"
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_memoire=#{type_memoire or ''}&amp;filiere=#{filiere or ''}&amp;statut=en_cours_correction"
                  t-att-class="'iit-tab' + (' iit-tab--active iit-tab--blue' if statut == 'en_cours_correction' else '')">
                 En lecture
                 <span class="iit-tab__count"><t t-esc="nb_lecture"/></span>
               </a>
-              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=valide"
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_memoire=#{type_memoire or ''}&amp;filiere=#{filiere or ''}&amp;statut=valide"
                  t-att-class="'iit-tab' + (' iit-tab--active iit-tab--green' if statut == 'valide' else '')">
                 Validés
                 <span class="iit-tab__count"><t t-esc="nb_valides"/></span>
               </a>
-              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_rapport=#{type_rapport or ''}&amp;filiere=#{filiere or ''}&amp;statut=rejete"
+              <a t-attf-href="/iit/enseignant/rapports?search=#{search or ''}&amp;type_memoire=#{type_memoire or ''}&amp;filiere=#{filiere or ''}&amp;statut=rejete"
                  t-att-class="'iit-tab' + (' iit-tab--active iit-tab--red' if statut == 'rejete' else '')">
                 Rejetés
                 <span class="iit-tab__count"><t t-esc="nb_rejetes"/></span>
@@ -254,7 +254,7 @@
                               <div class="iit-student-cell__info">
                                 <div class="iit-student-cell__name">
                                   <t t-esc="rapport.stage_id.etudiant_id.name"/>
-                                  <t t-if="rapport.statut == 'depose' and rapport.type_rapport == 'final'">
+                                  <t t-if="rapport.statut == 'depose' and rapport.type_memoire == 'final'">
                                     <span class="iit-urgent-badge">URGENT</span>
                                   </t>
                                 </div>
@@ -288,8 +288,8 @@
 
                           <!-- Type rapport -->
                           <td class="iit-table__td">
-                            <t t-if="rapport.type_rapport == 'final'">
-                              <span class="iit-badge iit-badge--final">Rapport final</span>
+                            <t t-if="rapport.type_memoire == 'final'">
+                              <span class="iit-badge iit-badge--final">Mémoire final</span>
                             </t>
                             <t t-else="">
                               <span class="iit-badge iit-badge--inter">Intermédiaire</span>
@@ -512,8 +512,8 @@
                   </div>
                   <div class="iit-detail-info">
                     <span class="iit-detail-info__label">Type</span>
-                    <t t-if="rapport.type_rapport == 'final'">
-                      <span class="iit-badge iit-badge--final">Rapport final</span>
+                    <t t-if="rapport.type_memoire == 'final'">
+                      <span class="iit-badge iit-badge--final">Mémoire final</span>
                     </t>
                     <t t-else="">
                       <span class="iit-badge iit-badge--inter">Intermédiaire</span>
@@ -547,7 +547,7 @@
                 </div>
 
                 <!-- Télécharger -->
-                <t t-if="rapport.fichier_rapport">
+                <t t-if="rapport.fichier_memoire">
                   <a t-attf-href="/iit/enseignant/rapports/#{rapport.id}/download"
                      class="iit-btn iit-btn--outline" style="margin-top:8px;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

@@ -393,7 +393,7 @@
                   </div>
                 </div>
 
-                <!-- Étape 4 : Rapport intermédiaire -->
+                <!-- Étape 4 : Mémoire intermédiaire -->
                 <div t-attf-class="iit-timeline__item #{'iit-timeline__item--done' if (rapport_intermediaire and rapport_intermediaire.statut == 'valide') or doc_rapport_inter or rapport_intermediaire else 'iit-timeline__item--pending'}">
                   <div class="iit-timeline__dot-col">
                     <div class="iit-timeline__dot">
@@ -405,7 +405,7 @@
                   </div>
                   <div class="iit-timeline__content">
                     <div class="iit-timeline__content-head">
-                      <h4 class="iit-timeline__content-title">Rapport intermédiaire</h4>
+                      <h4 class="iit-timeline__content-title">Mémoire intermédiaire</h4>
                       <t t-if="rapport_intermediaire and rapport_intermediaire.statut == 'valide'">
                         <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
                       </t>
@@ -422,7 +422,7 @@
                   </div>
                 </div>
 
-                <!-- Étape 5 : Rapport final (current si pas encore déposé) -->
+                <!-- Étape 5 : Mémoire final (current si pas encore déposé) -->
                 <div t-attf-class="iit-timeline__item #{'iit-timeline__item--done' if (rapport_final and rapport_final.statut == 'valide') or doc_rapport_final_dossier or rapport_final else ('iit-timeline__item--current' if stage and stage.statut == 'en_cours' else 'iit-timeline__item--pending')}">
                   <div class="iit-timeline__dot-col">
                     <div class="iit-timeline__dot iit-timeline__dot--pulse">
@@ -435,7 +435,7 @@
                   </div>
                   <div class="iit-timeline__content iit-timeline__content--highlighted">
                     <div class="iit-timeline__content-head">
-                      <h4 class="iit-timeline__content-title">Rapport final</h4>
+                      <h4 class="iit-timeline__content-title">Mémoire final</h4>
                       <t t-if="rapport_final and rapport_final.statut == 'valide'">
                         <span class="iit-badge iit-badge--green iit-badge--xs">✓ Validé</span>
                       </t>
@@ -545,8 +545,8 @@
                   <t t-foreach="[
                       ('demande_stage',        'Demande de stage'),
                       ('convention',           'Convention de stage'),
-                      ('rapport_intermediaire','Rapport intermédiaire'),
-                      ('rapport_final',        'Rapport final'),
+                      ('rapport_intermediaire','Mémoire intermédiaire'),
+                      ('rapport_final',        'Mémoire final'),
                     ]" t-as="type_info">
 
                     <!-- Chercher si ce type existe déjà -->

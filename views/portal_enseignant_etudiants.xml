@@ -140,7 +140,7 @@
               <div class="iit-ministat">
                 <div class="iit-ministat__bar" style="background:#c07a1a;"/>
                 <div>
-                  <div class="iit-ministat__value" style="color:#c07a1a;"><t t-esc="nb_rapport_valider"/></div>
+                  <div class="iit-ministat__value" style="color:#c07a1a;"><t t-esc="nb_memoire_valider"/></div>
                   <div class="iit-ministat__label">Rapports à valider</div>
                 </div>
               </div>
@@ -180,7 +180,7 @@
               <select name="statut" class="iit-filter-bar__select">
                 <option value="">Tous statuts</option>
                 <option value="en_cours"        t-att-selected="statut == 'en_cours'">En cours</option>
-                <option value="rapport_valider" t-att-selected="statut == 'rapport_valider'">Rapport à valider</option>
+                <option value="memoire_valider" t-att-selected="statut == 'memoire_valider'">Mémoire à valider</option>
                 <option value="planifie"        t-att-selected="statut == 'planifie'">Planifié</option>
                 <option value="termine"         t-att-selected="statut == 'termine'">Terminé</option>
               </select>
@@ -264,9 +264,9 @@
                                   <span class="iit-status__dot"/>En cours
                                 </span>
                               </t>
-                              <t t-elif="etudiant.stage_actif_id.statut == 'rapport_valider'">
+                              <t t-elif="etudiant.stage_actif_id.statut == 'memoire_valider'">
                                 <span class="iit-status iit-status--rapport">
-                                  <span class="iit-status__dot"/>Rapport à valider
+                                  <span class="iit-status__dot"/>Mémoire à valider
                                 </span>
                               </t>
                               <t t-elif="etudiant.stage_actif_id.statut == 'planifie'">
@@ -290,7 +290,7 @@
                           <!-- Rapport -->
                           <td class="iit-table__td">
                             <t t-if="etudiant.stage_actif_id">
-                              <t t-if="etudiant.stage_actif_id.rapport_a_valider">
+                              <t t-if="etudiant.stage_actif_id.memoire_a_valider">
                                 <span class="iit-report-badge iit-report-badge--valider">
                                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
@@ -298,7 +298,7 @@
                                   À valider
                                 </span>
                               </t>
-                              <t t-elif="etudiant.stage_actif_id.rapport_valide">
+                              <t t-elif="etudiant.stage_actif_id.memoire_valide">
                                 <span class="iit-report-badge iit-report-badge--valide">
                                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"/>

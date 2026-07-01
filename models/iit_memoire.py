@@ -4,24 +4,24 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
 
-class IitRapportStage(models.Model):
-    _name = 'iit.rapport.stage'
-    _description = 'Rapport de stage'
+class IitMemoire(models.Model):
+    _name = 'iit.memoire'
+    _description = "Mémoire de fin d'étude"
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _rec_name = 'titre'
     _order = 'date_depot desc'
 
     # ==================== INFORMATIONS ====================
     titre = fields.Char(
-        string='Titre du rapport',
+        string='Titre du mémoire',
         required=True,
         tracking=True
     )
-    type_rapport = fields.Selection([
-        ('intermediaire', 'Rapport intermédiaire'),
-        ('final', 'Rapport final'),
+    type_memoire = fields.Selection([
+        ('intermediaire', 'Mémoire intermédiaire'),
+        ('final', 'Mémoire final'),
     ],
-        string='Type de rapport',
+        string='Type de mémoire',
         required=True,
         tracking=True
     )
@@ -55,8 +55,8 @@ class IitRapportStage(models.Model):
         string='Note',
         tracking=True
     )
-    fichier_rapport = fields.Binary(
-        string='Fichier rapport',
+    fichier_memoire = fields.Binary(
+        string='Fichier mémoire',
         attachment=True
     )
     fichier_nom = fields.Char(

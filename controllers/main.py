@@ -153,13 +153,13 @@ class IitPortalController(Home):
                 [('stage_id', '=', stage.id),
                  ('statut', '=', 'signee')], limit=1
             )
-            rapports = request.env['iit.rapport.stage'].sudo().search(
+            rapports = request.env['iit.memoire'].sudo().search(
                 [('stage_id', '=', stage.id)]
             )
             for r in rapports:
-                if r.type_rapport == 'intermediaire':
+                if r.type_memoire == 'intermediaire':
                     rapport_intermediaire = r
-                elif r.type_rapport == 'final':
+                elif r.type_memoire == 'final':
                     rapport_final = r
 
             soutenance = request.env['iit.soutenance'].sudo().search(
@@ -416,13 +416,13 @@ class IitPortalController(Home):
             convention = request.env['iit.convention'].sudo().search(
                 [('stage_id', '=', stage.id)], limit=1
             )
-            rapports = request.env['iit.rapport.stage'].sudo().search(
+            rapports = request.env['iit.memoire'].sudo().search(
                 [('stage_id', '=', stage.id)]
             )
             for r in rapports:
-                if r.type_rapport == 'intermediaire':
+                if r.type_memoire == 'intermediaire':
                     rapport_intermediaire = r
-                elif r.type_rapport == 'final':
+                elif r.type_memoire == 'final':
                     rapport_final = r
 
             soutenance = request.env['iit.soutenance'].sudo().search(
@@ -602,12 +602,12 @@ class IitPortalController(Home):
 
         return request.redirect('/iit/dossier?success=document_depose')
 
-    # ─── Dépôt du rapport de stage ─────────────────────────────
+    # ─── Dépôt du mémoire de fin d'étude ─────────────────────────────
 
     @http.route('/iit/rapport/deposer',
                 type='http', auth='user', methods=['GET', 'POST'])
     def rapport_deposer(self, **kw):
-        """Page de dépôt de rapport de stage (intermédiaire ou final)."""
+        """Page de dépôt de mémoire de fin d'étude (intermédiaire ou final)."""
         etudiant = self._get_etudiant()
         if not etudiant:
             return request.redirect('/web/login')
@@ -621,7 +621,7 @@ class IitPortalController(Home):
 
         if request.httprequest.method == 'POST':
             titre        = kw.get('titre', '').strip()
-            type_rapport = kw.get('type_rapport', 'final')
+            type_memoire = kw.get('type_memoire', 'final')
             resume       = kw.get('resume', '').strip()
 
             # Validation
@@ -652,12 +652,12 @@ class IitPortalController(Home):
             vals = {
                 'stage_id':    stage.id,
                 'titre':       titre,
-                'type_rapport': type_rapport,
+                'type_memoire': type_memoire,
                 'resume':      resume,
             }
 
             # Upload fichier rapport
-            fichier = request.httprequest.files.get('fichier_rapport')
+            fichier = request.httprequest.files.get('fichier_memoire')
             if fichier and fichier.filename:
                 import base64
                 contenu = fichier.read()
@@ -673,7 +673,7 @@ class IitPortalController(Home):
                             'success': False,
                         }
                     )
-                vals['fichier_rapport'] = base64.b64encode(contenu)
+                vals['fichier_memoire'] = base64.b64encode(contenu)
                 vals['fichier_nom']     = fichier.filename
             else:
                 return request.render(
@@ -688,13 +688,13 @@ class IitPortalController(Home):
                 )
 
             # Création du rapport
-            request.env['iit.rapport.stage'].sudo().create(vals)
+            request.env['iit.memoire'].sudo().create(vals)
 
             # Notification à l'encadreur
             if stage.encadreur_academique_id and stage.encadreur_academique_id.user_id:
                 request.env['iit.notification'].sudo().create({
                     'titre':           f"Nouveau rapport déposé — {etudiant.name}",
-                    'message':         f"{etudiant.name} a déposé son {dict(request.env['iit.rapport.stage']._fields['type_rapport'].selection).get(type_rapport, type_rapport)} intitulé « {titre} ».",
+                    'message':         f"{etudiant.name} a déposé son {dict(request.env['iit.memoire']._fields['type_memoire'].selection).get(type_memoire, type_memoire)} intitulé « {titre} ».",
                     'destinataire_id': stage.encadreur_academique_id.user_id.id,
                     'type_notification': 'info',
                 })
@@ -858,6 +858,12 @@ class IitPortalController(Home):
         if not demande.exists() or demande.etudiant_id.id != etudiant.id:
             return request.redirect('/iit/etudiant/demandes')
 
+        if not demande.signature_admin or not demande.date_signature:
+            return request.redirect(
+                f'/iit/etudiant/demande/{demande_id}'
+                '?error=Ce document n\'est pas encore signé par l\'administration.'
+            )
+
         pdf_content, _ = request.env['ir.actions.report'].sudo()._render_qweb_pdf(
             'iit_gestion_stages.report_demande_stage_document',
             res_ids=[demande_id]
@@ -899,16 +905,16 @@ class IitPortalController(Home):
 
         # Rapports en attente de validation
         etudiant_ids = etudiants.ids
-        rapports_attente = request.env['iit.rapport.stage'].sudo().search([
+        rapports_attente = request.env['iit.memoire'].sudo().search([
             ('etudiant_id', 'in', etudiant_ids),
             ('statut', 'in', ['depose', 'en_cours_correction']),
         ], order='date_depot asc', limit=5)
 
-        nb_rapports_attente = request.env['iit.rapport.stage'].sudo().search_count([
+        nb_rapports_attente = request.env['iit.memoire'].sudo().search_count([
             ('etudiant_id', 'in', etudiant_ids),
             ('statut', 'in', ['depose', 'en_cours_correction']),
         ])
-        nb_rapports_valides = request.env['iit.rapport.stage'].sudo().search_count([
+        nb_rapports_valides = request.env['iit.memoire'].sudo().search_count([
             ('etudiant_id', 'in', etudiant_ids),
             ('statut', '=', 'valide'),
         ])
@@ -954,7 +960,7 @@ class IitPortalController(Home):
 
         nb_total = len(etudiants)
         nb_en_cours = sum(1 for e in etudiants if e.stage_actif_id and e.stage_actif_id.statut == 'en_cours')
-        nb_rapport_valider = sum(1 for e in etudiants if e.stage_actif_id and e.stage_actif_id.rapport_a_valider)
+        nb_memoire_valider = sum(1 for e in etudiants if e.stage_actif_id and e.stage_actif_id.memoire_a_valider)
         nb_planifies = sum(1 for e in etudiants if e.stage_actif_id and e.stage_actif_id.statut == 'planifie')
 
         # Pagination
@@ -974,7 +980,7 @@ class IitPortalController(Home):
             'annee':            annee,
             'nb_total':         nb_total,
             'nb_en_cours':      nb_en_cours,
-            'nb_rapport_valider': nb_rapport_valider,
+            'nb_memoire_valider': nb_memoire_valider,
             'nb_planifies':     nb_planifies,
             'total_etudiants':  total_etudiants,
             'pager':            pager,
@@ -1012,7 +1018,7 @@ class IitPortalController(Home):
             if dossier:
                 documents = dossier.document_ids
 
-        rapports = request.env['iit.rapport.stage'].sudo()
+        rapports = request.env['iit.memoire'].sudo()
         if stage:
             rapports = rapports.search(
                 [('stage_id', '=', stage.id)],
@@ -1043,11 +1049,11 @@ class IitPortalController(Home):
         enseignant = self._get_enseignant()
         if not enseignant:
             return request.redirect('/web/login')
-        rapport = request.env['iit.rapport.stage'].sudo().browse(rapport_id)
-        if not rapport.exists() or not rapport.fichier_rapport:
+        rapport = request.env['iit.memoire'].sudo().browse(rapport_id)
+        if not rapport.exists() or not rapport.fichier_memoire:
             return request.redirect('/iit/enseignant/rapports')
         import base64
-        content = base64.b64decode(rapport.fichier_rapport)
+        content = base64.b64decode(rapport.fichier_memoire)
         filename = rapport.fichier_nom or 'rapport.pdf'
         return request.make_response(content, headers=[
             ('Content-Type', 'application/octet-stream'),
@@ -1055,7 +1061,7 @@ class IitPortalController(Home):
         ])
 
     @http.route('/iit/enseignant/rapports', type='http', auth='user')
-    def enseignant_rapports(self, search='', type_rapport='', filiere='', statut='', page=1, **kw):
+    def enseignant_rapports(self, search='', type_memoire='', filiere='', statut='', page=1, **kw):
         enseignant = self._get_enseignant()
         if not enseignant:
             return request.redirect('/web/login')
@@ -1067,12 +1073,12 @@ class IitPortalController(Home):
         if search:
             domain += ['|', ('stage_id.etudiant_id.name', 'ilike', search),
                             ('stage_id.entreprise_id.nom', 'ilike', search)]
-        if type_rapport:
-            domain.append(('type_rapport', '=', type_rapport))
+        if type_memoire:
+            domain.append(('type_memoire', '=', type_memoire))
         if statut:
             domain.append(('statut', '=', statut))
 
-        Rapport = request.env['iit.rapport.stage'].sudo()
+        Rapport = request.env['iit.memoire'].sudo()
         total_rapports = Rapport.search_count(domain)
         per_page = 10
         page = max(1, int(page))
@@ -1086,7 +1092,7 @@ class IitPortalController(Home):
 
         pager = self._build_pager(
             url='/iit/enseignant/rapports',
-            url_args={'search': search, 'type_rapport': type_rapport, 'filiere': filiere, 'statut': statut},
+            url_args={'search': search, 'type_memoire': type_memoire, 'filiere': filiere, 'statut': statut},
             total=total_rapports, page=page, step=per_page,
         )
 
@@ -1101,7 +1107,7 @@ class IitPortalController(Home):
             'total_rapports': total_rapports,
             'pager':         pager,
             'search':        search,
-            'type_rapport':  type_rapport,
+            'type_memoire':  type_memoire,
             'filiere':       filiere,
             'statut':        statut,
         })
@@ -1111,7 +1117,7 @@ class IitPortalController(Home):
         enseignant = self._get_enseignant()
         if not enseignant:
             return request.redirect('/web/login')
-        rapport = request.env['iit.rapport.stage'].sudo().browse(rapport_id)
+        rapport = request.env['iit.memoire'].sudo().browse(rapport_id)
         if not rapport.exists():
             return request.redirect('/iit/enseignant/rapports')
         annee = self._get_annee_active()
@@ -1130,7 +1136,7 @@ class IitPortalController(Home):
         enseignant = self._get_enseignant()
         if not enseignant:
             return request.redirect('/web/login')
-        rapport = request.env['iit.rapport.stage'].sudo().browse(rapport_id)
+        rapport = request.env['iit.memoire'].sudo().browse(rapport_id)
         if not rapport.exists():
             return request.redirect('/iit/enseignant/rapports')
         decision = kw.get('decision', '')

@@ -181,8 +181,8 @@
                         <td style="padding:10px 12px;font-size:13px;color:#2d1b4e;font-weight:500;">
                           <t t-if="doc.type_document == 'demande_stage'">Demande de stage</t>
                           <t t-elif="doc.type_document == 'convention'">Convention</t>
-                          <t t-elif="doc.type_document == 'rapport_intermediaire'">Rapport intermédiaire</t>
-                          <t t-elif="doc.type_document == 'rapport_final'">Rapport final</t>
+                          <t t-elif="doc.type_document == 'rapport_intermediaire'">Mémoire intermédiaire</t>
+                          <t t-elif="doc.type_document == 'rapport_final'">Mémoire final</t>
                           <t t-else="">Autre</t>
                         </td>
                         <td style="padding:10px 12px;font-size:13px;color:#5a4a6e;">
@@ -248,7 +248,7 @@
                       <tr style="border-bottom:1px solid #f5f2fb;">
                         <td style="padding:10px 12px;">
                           <span style="background:#f0ecf4;color:#5a4a6e;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:600;">
-                            <t t-if="rapport.type_rapport == 'intermediaire'">Intermédiaire</t>
+                            <t t-if="rapport.type_memoire == 'intermediaire'">Intermédiaire</t>
                             <t t-else="">Final</t>
                           </span>
                         </td>
@@ -274,7 +274,7 @@
                         </td>
                         <td style="padding:10px 12px;text-align:right;">
                           <div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;">
-                            <t t-if="rapport.fichier_rapport">
+                            <t t-if="rapport.fichier_memoire">
                               <a t-attf-href="/iit/enseignant/rapport/#{rapport.id}/download"
                                  style="display:inline-flex;align-items:center;gap:4px;color:#7c4dff;font-size:12px;font-weight:600;text-decoration:none;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

@@ -116,14 +116,14 @@ class TestFluxCompletStage(IitBaseTestCase):
         Résultat attendu : rapport créé avec statut 'depose'.
         """
         stage = self._creer_stage(statut='en_cours')
-        rapport = self.env['iit.rapport.stage'].create({
+        rapport = self.env['iit.memoire'].create({
             'titre': 'Rapport intermédiaire - Avancement',
-            'type_rapport': 'intermediaire',
+            'type_memoire': 'intermediaire',
             'stage_id': stage.id,
             'resume': 'Présentation des travaux réalisés au cours des 4 premières semaines.',
         })
         self.assertEqual(rapport.statut, 'depose')
-        self.assertEqual(rapport.type_rapport, 'intermediaire')
+        self.assertEqual(rapport.type_memoire, 'intermediaire')
         self.assertEqual(rapport.etudiant_id, self.etudiant)
 
     def test_07_enseignant_valide_rapport_intermediaire(self):
@@ -132,9 +132,9 @@ class TestFluxCompletStage(IitBaseTestCase):
         Résultat attendu : statut du rapport passe à 'valide'.
         """
         stage = self._creer_stage(statut='en_cours')
-        rapport = self.env['iit.rapport.stage'].create({
+        rapport = self.env['iit.memoire'].create({
             'titre': 'Rapport intermédiaire',
-            'type_rapport': 'intermediaire',
+            'type_memoire': 'intermediaire',
             'stage_id': stage.id,
         })
         rapport.valider()
@@ -146,14 +146,14 @@ class TestFluxCompletStage(IitBaseTestCase):
         Résultat attendu : rapport final créé avec statut 'depose'.
         """
         stage = self._creer_stage(statut='en_cours')
-        rapport_final = self.env['iit.rapport.stage'].create({
+        rapport_final = self.env['iit.memoire'].create({
             'titre': 'Rapport final - Bilan de stage',
-            'type_rapport': 'final',
+            'type_memoire': 'final',
             'stage_id': stage.id,
             'resume': 'Bilan complet du stage de 8 semaines.',
         })
         self.assertEqual(rapport_final.statut, 'depose')
-        self.assertEqual(rapport_final.type_rapport, 'final')
+        self.assertEqual(rapport_final.type_memoire, 'final')
 
     def test_09_enseignant_valide_rapport_final_avec_note(self):
         """
@@ -161,9 +161,9 @@ class TestFluxCompletStage(IitBaseTestCase):
         Résultat attendu : statut 'valide', note entre 0 et 20.
         """
         stage = self._creer_stage(statut='en_cours')
-        rapport_final = self.env['iit.rapport.stage'].create({
+        rapport_final = self.env['iit.memoire'].create({
             'titre': 'Rapport final',
-            'type_rapport': 'final',
+            'type_memoire': 'final',
             'stage_id': stage.id,
         })
         rapport_final.write({'note': 16.0})
@@ -212,18 +212,18 @@ class TestFluxCompletStage(IitBaseTestCase):
         self.assertEqual(stage.statut, 'en_cours')
 
         # Etape 4 : Dépôt rapport intermédiaire
-        r_inter = self.env['iit.rapport.stage'].create({
+        r_inter = self.env['iit.memoire'].create({
             'titre': 'Rapport intermédiaire',
-            'type_rapport': 'intermediaire',
+            'type_memoire': 'intermediaire',
             'stage_id': stage.id,
         })
         r_inter.valider()
         self.assertEqual(r_inter.statut, 'valide')
 
         # Etape 5 : Dépôt rapport final
-        r_final = self.env['iit.rapport.stage'].create({
+        r_final = self.env['iit.memoire'].create({
             'titre': 'Rapport final',
-            'type_rapport': 'final',
+            'type_memoire': 'final',
             'stage_id': stage.id,
             'note': 17.0,
         })

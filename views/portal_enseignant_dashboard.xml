@@ -240,7 +240,7 @@
                           </div>
                         </div>
                         <!-- Badge statut rapport -->
-                        <t t-if="etudiant.stage_actif_id and etudiant.stage_actif_id.rapport_a_valider">
+                        <t t-if="etudiant.stage_actif_id and etudiant.stage_actif_id.memoire_a_valider">
                           <span class="iit-badge iit-badge--orange">Rapport à valider</span>
                         </t>
                         <t t-elif="etudiant.stage_actif_id and etudiant.stage_actif_id.statut == 'en_cours'">
@@ -281,7 +281,7 @@
                           <span class="iit-report-card__name">
                             <t t-esc="rapport.stage_id.etudiant_id.name"/>
                           </span>
-                          <t t-if="rapport.type_rapport == 'final'">
+                          <t t-if="rapport.type_memoire == 'final'">
                             <span class="iit-badge iit-badge--red iit-badge--xs">Urgent</span>
                           </t>
                           <t t-else="">
@@ -289,7 +289,7 @@
                           </t>
                         </div>
                         <div class="iit-report-card__type">
-                          <t t-esc="dict(rapport._fields['type_rapport'].selection).get(rapport.type_rapport, rapport.type_rapport)"/>
+                          <t t-esc="dict(rapport._fields['type_memoire'].selection).get(rapport.type_memoire, rapport.type_memoire)"/>
                         </div>
                         <div class="iit-report-card__date">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

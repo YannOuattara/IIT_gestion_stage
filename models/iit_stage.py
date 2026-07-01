@@ -93,10 +93,10 @@ class IitStage(models.Model):
         'stage_id',
         string='Conventions'
     )
-    rapport_ids = fields.One2many(
-        'iit.rapport.stage',
+    memoire_ids = fields.One2many(
+        'iit.memoire',
         'stage_id',
-        string='Rapports'
+        string='Mémoires'
     )
     evaluation_ids = fields.One2many(
         'iit.evaluation',
@@ -114,18 +114,18 @@ class IitStage(models.Model):
         string='Durée (jours)',
         compute='_compute_duree'
     )
-    nombre_rapports = fields.Integer(
-        string='Nombre de rapports',
+    nombre_memoires = fields.Integer(
+        string='Nombre de mémoires',
         compute='_compute_statistiques'
     )
-    rapport_a_valider = fields.Boolean(
-        string='Rapport à valider',
-        compute='_compute_rapport_flags',
+    memoire_a_valider = fields.Boolean(
+        string='Mémoire à valider',
+        compute='_compute_memoire_flags',
         store=False,
     )
-    rapport_valide = fields.Boolean(
-        string='Rapport validé',
-        compute='_compute_rapport_flags',
+    memoire_valide = fields.Boolean(
+        string='Mémoire validé',
+        compute='_compute_memoire_flags',
         store=False,
     )
 
@@ -177,17 +177,17 @@ class IitStage(models.Model):
             else:
                 rec.duree_jours = 0
 
-    @api.depends('rapport_ids')
+    @api.depends('memoire_ids')
     def _compute_statistiques(self):
         for rec in self:
-            rec.nombre_rapports = len(rec.rapport_ids)
+            rec.nombre_memoires = len(rec.memoire_ids)
 
-    @api.depends('rapport_ids.statut')
-    def _compute_rapport_flags(self):
+    @api.depends('memoire_ids.statut')
+    def _compute_memoire_flags(self):
         for rec in self:
-            statuts = rec.rapport_ids.mapped('statut')
-            rec.rapport_a_valider = any(s in ('depose', 'en_cours_correction') for s in statuts)
-            rec.rapport_valide = any(s == 'valide' for s in statuts)
+            statuts = rec.memoire_ids.mapped('statut')
+            rec.memoire_a_valider = any(s in ('depose', 'en_cours_correction') for s in statuts)
+            rec.memoire_valide = any(s == 'valide' for s in statuts)
 
     # ==================== MÉTHODES ====================
     @api.model_create_multi

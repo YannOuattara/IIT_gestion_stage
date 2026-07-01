@@ -12,7 +12,7 @@ iit_gestion_stages.access_iit_candidature,access_iit_candidature,iit_gestion_sta
 iit_gestion_stages.access_iit_demande_stage,access_iit_demande_stage,iit_gestion_stages.model_iit_demande_stage,base.group_user,1,1,1,1
 iit_gestion_stages.access_iit_convention,access_iit_convention,iit_gestion_stages.model_iit_convention,base.group_user,1,1,1,1
 iit_gestion_stages.access_iit_stage,access_iit_stage,iit_gestion_stages.model_iit_stage,base.group_user,1,1,1,1
-iit_gestion_stages.access_iit_rapport_stage,access_iit_rapport_stage,iit_gestion_stages.model_iit_rapport_stage,base.group_user,1,1,1,1
+iit_gestion_stages.access_iit_memoire,access_iit_memoire,iit_gestion_stages.model_iit_memoire,base.group_user,1,1,1,1
 iit_gestion_stages.access_iit_evaluation,access_iit_evaluation,iit_gestion_stages.model_iit_evaluation,base.group_user,1,1,1,1
 iit_gestion_stages.access_iit_soutenance,access_iit_soutenance,iit_gestion_stages.model_iit_soutenance,base.group_user,1,1,1,1
 iit_gestion_stages.access_iit_jury,access_iit_jury,iit_gestion_stages.model_iit_jury,base.group_user,1,1,1,1

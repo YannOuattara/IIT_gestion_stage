@@ -2,11 +2,11 @@
 <odoo>
     <data>
 
-        <record id="view_iit_rapport_stage_form" model="ir.ui.view">
-            <field name="name">iit.rapport.stage.form</field>
-            <field name="model">iit.rapport.stage</field>
+        <record id="view_iit_memoire_form" model="ir.ui.view">
+            <field name="name">iit.memoire.form</field>
+            <field name="model">iit.memoire</field>
             <field name="arch" type="xml">
-                <form string="Rapport de stage">
+                <form string="Mémoire de fin d'étude">
                     <header>
                         <button name="valider"
                             string="Valider"
@@ -28,14 +28,14 @@
                         <div class="oe_title">
                             <h1>
                                 <field name="titre"
-                                    placeholder="Titre du rapport"/>
+                                    placeholder="Titre du mémoire"/>
                             </h1>
                         </div>
                         <group>
                             <group string="Informations">
                                 <field name="stage_id"/>
                                 <field name="etudiant_id"/>
-                                <field name="type_rapport"/>
+                                <field name="type_memoire"/>
                                 <field name="date_depot"/>
                             </group>
                             <group string="Evaluation">
@@ -45,7 +45,7 @@
                         </group>
                         <group string="Résumé">
                             <field name="resume" nolabel="1"
-                                placeholder="Résumé du rapport..."/>
+                                placeholder="Résumé du mémoire..."/>
                         </group>
                         <group string="Commentaires de l'encadreur">
                             <field name="commentaires_encadreur"
@@ -61,7 +61,7 @@
                             />
                         </group>
                         <group string="Fichier">
-                            <field name="fichier_rapport"
+                            <field name="fichier_memoire"
                                 filename="fichier_nom"
                             />
                             <field name="fichier_nom"/>
@@ -76,18 +76,18 @@
             </field>
         </record>
 
-        <record id="view_iit_rapport_stage_tree" model="ir.ui.view">
-            <field name="name">iit.rapport.stage.tree</field>
-            <field name="model">iit.rapport.stage</field>
+        <record id="view_iit_memoire_tree" model="ir.ui.view">
+            <field name="name">iit.memoire.tree</field>
+            <field name="model">iit.memoire</field>
             <field name="arch" type="xml">
-                <tree string="Rapports de stage"
+                <tree string="Mémoires de fin d'étude"
                     decoration-success="statut == 'valide'"
                     decoration-danger="statut == 'rejete'"
                     decoration-info="statut == 'en_cours_correction'"
                 >
                     <field name="titre"/>
                     <field name="etudiant_id"/>
-                    <field name="type_rapport"/>
+                    <field name="type_memoire"/>
                     <field name="date_depot"/>
                     <field name="encadreur_id"/>
                     <field name="note"/>
@@ -96,13 +96,13 @@
             </field>
         </record>
 
-        <record id="action_iit_rapport_stage" model="ir.actions.act_window">
-            <field name="name">Rapports de stage</field>
-            <field name="res_model">iit.rapport.stage</field>
+        <record id="action_iit_memoire" model="ir.actions.act_window">
+            <field name="name">Mémoires de fin d'étude</field>
+            <field name="res_model">iit.memoire</field>
             <field name="view_mode">list,form</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">
-                    Déposer un nouveau rapport de stage
+                    Déposer un nouveau mémoire de fin d'étude
                 </p>
             </field>
         </record>

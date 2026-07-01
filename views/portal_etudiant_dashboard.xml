@@ -250,11 +250,11 @@
                 </div>
               </div>
 
-              <!-- Rapport final -->
+              <!-- Mémoire final -->
               <div class="iit-metric-card">
                 <div class="iit-metric-card__top">
                   <div>
-                    <div class="iit-metric-card__label">Rapport final</div>
+                    <div class="iit-metric-card__label">Mémoire final</div>
                     <div class="iit-metric-card__value">
                       <t t-if="rapport_final">
                         <t t-esc="dict(rapport_final._fields['statut'].selection)[rapport_final.statut]"/>
@@ -450,7 +450,7 @@
                     </div>
                   </t>
 
-                  <!-- Étape 2 : Rapport intermédiaire -->
+                  <!-- Étape 2 : Mémoire intermédiaire -->
                   <t t-if="rapport_intermediaire and rapport_intermediaire.statut == 'valide'">
                     <div class="iit-timeline__item iit-timeline__item--done">
                       <div class="iit-timeline__dot-col">
@@ -462,7 +462,7 @@
                         <div class="iit-timeline__line iit-timeline__line--done"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--done">
-                        <div class="iit-timeline__content-title">Rapport intermédiaire validé</div>
+                        <div class="iit-timeline__content-title">Mémoire intermédiaire validé</div>
                         <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_intermediaire.date_depot.strftime('%d/%m/%Y') if rapport_intermediaire.date_depot else '—'"/></div>
                       </div>
                     </div>
@@ -478,7 +478,7 @@
                         <div class="iit-timeline__line"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--progress">
-                        <div class="iit-timeline__content-title">Rapport intermédiaire</div>
+                        <div class="iit-timeline__content-title">Mémoire intermédiaire</div>
                         <div class="iit-timeline__content-sub">Déposé — en attente de validation</div>
                       </div>
                     </div>
@@ -494,13 +494,13 @@
                         <div class="iit-timeline__line"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--pending">
-                        <div class="iit-timeline__content-title">Rapport intermédiaire</div>
+                        <div class="iit-timeline__content-title">Mémoire intermédiaire</div>
                         <div class="iit-timeline__content-sub">Non encore déposé</div>
                       </div>
                     </div>
                   </t>
 
-                  <!-- Étape 3 : Rapport final -->
+                  <!-- Étape 3 : Mémoire final -->
                   <t t-if="rapport_final and rapport_final.statut == 'valide'">
                     <div class="iit-timeline__item iit-timeline__item--done">
                       <div class="iit-timeline__dot-col">
@@ -512,7 +512,7 @@
                         <div class="iit-timeline__line iit-timeline__line--done"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--done">
-                        <div class="iit-timeline__content-title">Rapport final validé</div>
+                        <div class="iit-timeline__content-title">Mémoire final validé</div>
                         <div class="iit-timeline__content-sub">Validé le <t t-esc="rapport_final.date_depot.strftime('%d/%m/%Y') if rapport_final.date_depot else '—'"/></div>
                       </div>
                     </div>
@@ -528,7 +528,7 @@
                         <div class="iit-timeline__line"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--progress">
-                        <div class="iit-timeline__content-title">Rapport final</div>
+                        <div class="iit-timeline__content-title">Mémoire final</div>
                         <div class="iit-timeline__content-sub">Déposé — en attente de validation</div>
                       </div>
                     </div>
@@ -544,7 +544,7 @@
                         <div class="iit-timeline__line"/>
                       </div>
                       <div class="iit-timeline__content iit-timeline__content--pending">
-                        <div class="iit-timeline__content-title">Rapport final</div>
+                        <div class="iit-timeline__content-title">Mémoire final</div>
                         <div class="iit-timeline__content-sub">
                           Dépôt avant le <t t-if="stage"><t t-esc="stage.date_fin.strftime('%d/%m/%Y') if stage.date_fin else '—'"/></t>
                         </div>

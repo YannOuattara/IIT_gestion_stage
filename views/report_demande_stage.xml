@@ -178,18 +178,24 @@
 
                     <!-- Signature -->
                     <div style="margin-top:18px; text-align:right;">
-                      <div style="display:inline-block; text-align:center; min-width:180px;">
+                      <div style="display:inline-block; text-align:center; min-width:200px;">
                         <div style="font-weight:700; font-size:10.5pt;">Direction des Études</div>
-                        <div style="height:38px;"/>
-                        <div style="margin:0 auto 6px; width:66px; height:66px; border-radius:50%;
-                                    border:2px solid #1a5276; text-align:center;
-                                    padding-top:16px; box-sizing:border-box;
-                                    color:#1a5276; font-size:12pt; font-weight:900; line-height:1.2;">
-                          IIT<br/><span style="font-size:6pt; font-weight:400; letter-spacing:1px;">OFFICIEL</span>
-                        </div>
-                        <div style="border-top:1px solid #222; padding-top:5px;">
+                        <t t-if="o.signature_admin">
+                          <div style="height:8px;"/>
+                          <img t-att-src="'data:image/png;base64,' + o.signature_admin.decode()"
+                               style="height:60px; max-width:180px; object-fit:contain;"/>
+                        </t>
+                        <t t-else="">
+                          <div style="height:60px;"/>
+                        </t>
+                        <div style="border-top:1px solid #222; padding-top:5px; margin-top:4px;">
                           <div style="font-weight:700; font-size:10.5pt;">Jean Fabrice DIA</div>
                           <div style="font-size:9pt; color:#444;">Directeur des Études</div>
+                          <t t-if="o.date_signature">
+                            <div style="font-size:8pt; color:#666; margin-top:2px;">
+                              Signé le <t t-esc="o.date_signature.strftime('%d/%m/%Y')"/>
+                            </div>
+                          </t>
                         </div>
                       </div>
                     </div>
