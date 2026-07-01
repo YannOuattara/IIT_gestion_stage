@@ -198,6 +198,7 @@ class IitPortalController(Home):
             'offres':               offres,
             'notifications':        notifications,
             'nb_notifications':     self._get_nb_notifications(),
+            'nb_messages_non_lus':  self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     # ─── Paramètres étudiant ──────────────────────────────────
@@ -940,6 +941,7 @@ class IitPortalController(Home):
             'soutenances':         soutenances,
             'nb_soutenances':      nb_soutenances,
             'nb_notifications':    self._get_nb_notifications(),
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     @http.route('/iit/enseignant/etudiants', type='http', auth='user')
@@ -1349,6 +1351,7 @@ class IitPortalController(Home):
         return request.render('iit_gestion_stages.portal_entreprise_dashboard', {
             'entreprise':           entreprise,
             'nb_notifications':     self._get_nb_notifications_entreprise(),
+            'nb_messages_non_lus':  self._get_nb_messages_non_lus(request.env.user.id),
             'nb_offres':            nb_offres,
             'nb_candidatures':      nb_candidatures,
             'nb_stagiaires':        nb_stagiaires,
@@ -2010,7 +2013,7 @@ class IitPortalController(Home):
             'nb_evals_a_completer': nb_evals_a_completer,
             'nb_presences_mois':    nb_stagiaires,
             'nb_jours_ouvres':      22,
-            'nb_messages_non_lus':  self._get_nb_notifications(),
+            'nb_messages_non_lus':  self._get_nb_messages_non_lus(request.env.user.id),
             'nb_msgs_academique':   0,
             'stagiaires':           stagiaires,
             'activites':            activites,
@@ -2292,6 +2295,279 @@ class IitPortalController(Home):
             'notifications': notifications,
             'nb_non_lues':   nb_non_lues,
         })
+
+    # ═══════════════════════════════════════════════════════════
+    #  MESSAGERIE — HELPERS PARTAGÉS
+    # ═══════════════════════════════════════════════════════════
+
+    def _get_conversations_pour(self, user_id):
+        """Conversations où l'utilisateur est participant (ouvertes + fermées)."""
+        return request.env['iit.conversation'].sudo().search([
+            ('participants_ids', 'in', [user_id]),
+        ])
+
+    def _get_nb_messages_non_lus(self, user_id):
+        """Nombre total de messages non lus pour un utilisateur."""
+        convs = request.env['iit.conversation'].sudo().search([
+            ('participants_ids', 'in', [user_id]),
+        ])
+        total = 0
+        for conv in convs:
+            total += len(conv.message_ids.filtered(
+                lambda m: user_id not in m.lu_par_ids.ids
+                and m.expediteur_id.id != user_id
+            ))
+        return total
+
+    def _get_destinataires_pour(self, role):
+        """Retourne la liste des destinataires possibles selon le rôle actuel."""
+        env = request.env
+        uid = env.user.id
+        seen = set()
+        result = []
+
+        def add(user_id, name, role_label):
+            if user_id and user_id != uid and user_id not in seen:
+                seen.add(user_id)
+                result.append({'user_id': user_id, 'name': name, 'role': role_label})
+
+        # Administrateurs IIT — on prend les utilisateurs internes Odoo (share=False)
+        # puis on enrichit le nom avec le profil iit.administrateur si dispo.
+        internal_users = env['res.users'].sudo().search([
+            ('share', '=', False),
+            ('active', '=', True),
+            ('id', '!=', uid),
+        ])
+        for u in internal_users:
+            admin_rec = env['iit.administrateur'].sudo().search(
+                [('user_id', '=', u.id)], limit=1
+            )
+            display_name = admin_rec.name if admin_rec else u.name
+            add(u.id, display_name, 'Administrateur IIT')
+
+        if role == 'etudiant':
+            etudiant = env['iit.etudiant'].sudo().search(
+                [('user_id', '=', uid)], limit=1
+            )
+            if etudiant:
+                stage = env['iit.stage'].sudo().search(
+                    [('etudiant_id', '=', etudiant.id)],
+                    order='date_debut desc', limit=1
+                )
+                if stage:
+                    enc_ac = stage.encadreur_academique_id
+                    enc_en = stage.encadreur_entreprise_id
+                    if enc_ac and enc_ac.user_id:
+                        add(enc_ac.user_id.id, enc_ac.name, 'Encadreur académique')
+                    if enc_en and enc_en.user_id:
+                        add(enc_en.user_id.id, enc_en.name, 'Encadreur entreprise')
+
+        elif role == 'enseignant':
+            enseignant = env['iit.enseignant'].sudo().search(
+                [('user_id', '=', uid)], limit=1
+            )
+            if enseignant:
+                stages = env['iit.stage'].sudo().search(
+                    [('encadreur_academique_id', '=', enseignant.id)]
+                )
+                for s in stages:
+                    if s.etudiant_id.user_id:
+                        add(s.etudiant_id.user_id.id, s.etudiant_id.name, 'Étudiant')
+
+        elif role == 'encadreur':
+            encadreur = env['iit.encadreur.entreprise'].sudo().search(
+                [('user_id', '=', uid)], limit=1
+            )
+            if encadreur:
+                stages = env['iit.stage'].sudo().search(
+                    [('encadreur_entreprise_id', '=', encadreur.id)]
+                )
+                for s in stages:
+                    if s.etudiant_id.user_id:
+                        add(s.etudiant_id.user_id.id, s.etudiant_id.name, 'Étudiant')
+
+        # entreprise → Admin seulement (déjà ajouté en haut)
+        return result
+
+    def _messagerie_liste(self, role, guard):
+        """Route liste des conversations — logique commune."""
+        if not guard:
+            return request.redirect('/web/login')
+        uid = request.env.user.id
+        return request.render('iit_gestion_stages.portal_messagerie_liste', {
+            'role':                 role,
+            'conversations':        self._get_conversations_pour(uid),
+            'nb_messages_non_lus':  self._get_nb_messages_non_lus(uid),
+            'nb_notifications':     self._get_nb_notifications(),
+        })
+
+    def _messagerie_nouveau(self, role, guard, **kw):
+        """Route nouvelle conversation — logique commune."""
+        if not guard:
+            return request.redirect('/web/login')
+        uid = request.env.user.id
+        destinataires = self._get_destinataires_pour(role)
+        error = None
+
+        if request.httprequest.method == 'POST':
+            sujet = kw.get('sujet', '').strip()
+            contenu = kw.get('contenu', '').strip()
+            try:
+                dest_id = int(kw.get('destinataire_id', 0))
+            except (ValueError, TypeError):
+                dest_id = 0
+
+            if not sujet or not contenu or not dest_id:
+                error = 'Veuillez remplir tous les champs.'
+            else:
+                dest_user = request.env['res.users'].sudo().browse(dest_id)
+                if dest_user.exists():
+                    conv = request.env['iit.conversation'].sudo().create({
+                        'sujet': sujet,
+                        'initiateur_id': uid,
+                        'participants_ids': [(6, 0, [uid, dest_id])],
+                    })
+                    request.env['iit.message.interne'].sudo().create({
+                        'conversation_id': conv.id,
+                        'contenu': contenu,
+                        'expediteur_id': uid,
+                        'lu_par_ids': [(4, uid)],
+                    })
+                    return request.redirect(
+                        f'/iit/{role}/messages/{conv.id}'
+                    )
+
+        return request.render('iit_gestion_stages.portal_messagerie_nouveau', {
+            'role':                role,
+            'destinataires':       destinataires,
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(uid),
+            'nb_notifications':    self._get_nb_notifications(),
+            'error':               error,
+        })
+
+    def _messagerie_detail(self, conv_id, role, guard):
+        """Route détail d'une conversation — logique commune."""
+        if not guard:
+            return request.redirect('/web/login')
+        uid = request.env.user.id
+        conv = request.env['iit.conversation'].sudo().browse(conv_id)
+        if not conv.exists() or uid not in conv.participants_ids.ids:
+            return request.redirect(f'/iit/{role}/messages')
+        # Marquer les messages comme lus
+        for msg in conv.message_ids:
+            if uid not in msg.lu_par_ids.ids:
+                msg.sudo().lu_par_ids = [(4, uid)]
+        return request.render('iit_gestion_stages.portal_messagerie_detail', {
+            'role':                role,
+            'conversation':        conv,
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(uid),
+            'nb_notifications':    self._get_nb_notifications(),
+        })
+
+    def _messagerie_repondre(self, conv_id, role, guard, **kw):
+        """Route réponse — logique commune."""
+        if not guard:
+            return request.redirect('/web/login')
+        uid = request.env.user.id
+        conv = request.env['iit.conversation'].sudo().browse(conv_id)
+        if conv.exists() and uid in conv.participants_ids.ids:
+            contenu = kw.get('contenu', '').strip()
+            if contenu and conv.statut == 'ouvert':
+                request.env['iit.message.interne'].sudo().create({
+                    'conversation_id': conv_id,
+                    'contenu': contenu,
+                    'expediteur_id': uid,
+                    'lu_par_ids': [(4, uid)],
+                })
+        return request.redirect(f'/iit/{role}/messages/{conv_id}')
+
+    # ═══════════════════════════════════════════════════════════
+    #  MESSAGERIE — ROUTES ÉTUDIANT
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/etudiant/messages', type='http', auth='user')
+    def etudiant_messages(self, **kw):
+        return self._messagerie_liste('etudiant', self._get_etudiant())
+
+    @http.route('/iit/etudiant/messages/nouveau', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def etudiant_messages_nouveau(self, **kw):
+        return self._messagerie_nouveau('etudiant', self._get_etudiant(), **kw)
+
+    @http.route('/iit/etudiant/messages/<int:conv_id>', type='http', auth='user')
+    def etudiant_messages_detail(self, conv_id, **kw):
+        return self._messagerie_detail(conv_id, 'etudiant', self._get_etudiant())
+
+    @http.route('/iit/etudiant/messages/<int:conv_id>/repondre', type='http',
+                auth='user', methods=['POST'])
+    def etudiant_messages_repondre(self, conv_id, **kw):
+        return self._messagerie_repondre(conv_id, 'etudiant', self._get_etudiant(), **kw)
+
+    # ═══════════════════════════════════════════════════════════
+    #  MESSAGERIE — ROUTES ENSEIGNANT
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/enseignant/messages', type='http', auth='user')
+    def enseignant_messages(self, **kw):
+        return self._messagerie_liste('enseignant', self._get_enseignant())
+
+    @http.route('/iit/enseignant/messages/nouveau', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def enseignant_messages_nouveau(self, **kw):
+        return self._messagerie_nouveau('enseignant', self._get_enseignant(), **kw)
+
+    @http.route('/iit/enseignant/messages/<int:conv_id>', type='http', auth='user')
+    def enseignant_messages_detail(self, conv_id, **kw):
+        return self._messagerie_detail(conv_id, 'enseignant', self._get_enseignant())
+
+    @http.route('/iit/enseignant/messages/<int:conv_id>/repondre', type='http',
+                auth='user', methods=['POST'])
+    def enseignant_messages_repondre(self, conv_id, **kw):
+        return self._messagerie_repondre(conv_id, 'enseignant', self._get_enseignant(), **kw)
+
+    # ═══════════════════════════════════════════════════════════
+    #  MESSAGERIE — ROUTES ENTREPRISE
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/entreprise/messages', type='http', auth='user')
+    def entreprise_messages(self, **kw):
+        return self._messagerie_liste('entreprise', self._get_entreprise())
+
+    @http.route('/iit/entreprise/messages/nouveau', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def entreprise_messages_nouveau(self, **kw):
+        return self._messagerie_nouveau('entreprise', self._get_entreprise(), **kw)
+
+    @http.route('/iit/entreprise/messages/<int:conv_id>', type='http', auth='user')
+    def entreprise_messages_detail(self, conv_id, **kw):
+        return self._messagerie_detail(conv_id, 'entreprise', self._get_entreprise())
+
+    @http.route('/iit/entreprise/messages/<int:conv_id>/repondre', type='http',
+                auth='user', methods=['POST'])
+    def entreprise_messages_repondre(self, conv_id, **kw):
+        return self._messagerie_repondre(conv_id, 'entreprise', self._get_entreprise(), **kw)
+
+    # ═══════════════════════════════════════════════════════════
+    #  MESSAGERIE — ROUTES ENCADREUR ENTREPRISE
+    # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/encadreur/messages', type='http', auth='user')
+    def encadreur_messages(self, **kw):
+        return self._messagerie_liste('encadreur', self._get_encadreur_entreprise())
+
+    @http.route('/iit/encadreur/messages/nouveau', type='http', auth='user',
+                methods=['GET', 'POST'])
+    def encadreur_messages_nouveau(self, **kw):
+        return self._messagerie_nouveau('encadreur', self._get_encadreur_entreprise(), **kw)
+
+    @http.route('/iit/encadreur/messages/<int:conv_id>', type='http', auth='user')
+    def encadreur_messages_detail(self, conv_id, **kw):
+        return self._messagerie_detail(conv_id, 'encadreur', self._get_encadreur_entreprise())
+
+    @http.route('/iit/encadreur/messages/<int:conv_id>/repondre', type='http',
+                auth='user', methods=['POST'])
+    def encadreur_messages_repondre(self, conv_id, **kw):
+        return self._messagerie_repondre(conv_id, 'encadreur', self._get_encadreur_entreprise(), **kw)
 
     @http.route('/iit/enseignant/parametres', type='http', auth='user', methods=['GET', 'POST'])
     def enseignant_parametres(self, **kw):

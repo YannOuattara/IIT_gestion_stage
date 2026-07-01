@@ -23,3 +23,4 @@ from . import iit_soutenance
 from . import iit_jury
 from . import iit_notification
 from . import iit_journal_audit
+from . import iit_messagerie

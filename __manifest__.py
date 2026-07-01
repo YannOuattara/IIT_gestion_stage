@@ -42,6 +42,7 @@
         'views/iit_soutenance_views.xml',
         'views/iit_jury_views.xml',
         'views/iit_journal_audit_views.xml',
+        'views/iit_messagerie_views.xml',
         'views/portal_login.xml',
         'views/portal_register.xml',
         'views/portal_etudiant_dashboard.xml',
@@ -73,6 +74,7 @@
         'views/portal_notifications_enseignant.xml',
         'views/portal_notifications_entreprise.xml',
         'views/portal_notifications_encadreur.xml',
+        'views/portal_messagerie.xml',
         'views/iit_menus.xml',
     ],
 

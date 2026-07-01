@@ -138,6 +138,15 @@
             action="action_iit_encadreur_entreprise"
         />
 
+        <!-- Menu Messagerie -->
+        <menuitem
+            id="menu_iit_messagerie"
+            name="Messagerie"
+            parent="menu_iit_stages_root"
+            sequence="80"
+            action="action_iit_messagerie"
+        />
+
         <!-- Menu Configuration -->
         <menuitem
             id="menu_iit_configuration"

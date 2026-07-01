@@ -1,0 +1,343 @@
+/* ══════════════════════════════════════════════════════
+   IIT STAGES — Messagerie portail
+   Utilisé par tous les rôles (étudiant, enseignant,
+   entreprise, encadreur)
+══════════════════════════════════════════════════════ */
+
+/* ── Liste des conversations ── */
+.iit-msg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.iit-msg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0ecf4;
+  text-decoration: none;
+  color: inherit;
+  transition: background .15s;
+}
+
+.iit-msg-item:hover {
+  background: #faf8fd;
+  text-decoration: none;
+}
+
+.iit-msg-item--unread {
+  background: #f5f1ff;
+}
+
+.iit-msg-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0d8ec;
+  color: #5a4a6e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.iit-msg-avatar--admin  { background: #1a5276; color: #fff; }
+.iit-msg-avatar--other  { background: #7c4dff; color: #fff; }
+
+.iit-msg-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.iit-msg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.iit-msg-subject {
+  font-weight: 600;
+  font-size: 14px;
+  color: #2d1b69;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iit-msg-subject--unread {
+  color: #7c4dff;
+}
+
+.iit-msg-date {
+  font-size: 11px;
+  color: #9b8ab0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.iit-msg-preview {
+  font-size: 12px;
+  color: #7a6a96;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iit-msg-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.iit-msg-participants {
+  font-size: 11px;
+  color: #b0a0cc;
+}
+
+.iit-msg-unread-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #7c4dff;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iit-msg-empty {
+  padding: 48px;
+  text-align: center;
+  color: #9b8ab0;
+  font-size: 14px;
+}
+
+/* ── Fil de discussion (chat) ── */
+.iit-chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0ecf4;
+}
+
+.iit-chat-header__subject {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2d1b69;
+  margin: 0 0 4px;
+}
+
+.iit-chat-header__meta {
+  font-size: 12px;
+  color: #9b8ab0;
+}
+
+.iit-chat-closed-notice {
+  margin: 12px 20px;
+  padding: 10px 14px;
+  background: #fff8e6;
+  border: 1px solid #ffe0a0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #856404;
+}
+
+.iit-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  min-height: 240px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.iit-chat-msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.iit-chat-msg--mine {
+  flex-direction: row-reverse;
+}
+
+.iit-chat-msg__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0d8ec;
+  color: #5a4a6e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.iit-chat-msg--mine .iit-chat-msg__avatar {
+  background: #7c4dff;
+  color: #fff;
+}
+
+.iit-chat-msg__body {
+  max-width: 68%;
+}
+
+.iit-chat-msg__meta {
+  font-size: 10px;
+  color: #9b8ab0;
+  margin-bottom: 4px;
+}
+
+.iit-chat-msg--mine .iit-chat-msg__meta {
+  text-align: right;
+}
+
+.iit-chat-msg__bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: break-word;
+  background: #f0ecf4;
+  color: #2d1b69;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.iit-chat-msg--mine .iit-chat-msg__bubble {
+  background: #7c4dff;
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+}
+
+/* ── Formulaire de réponse ── */
+.iit-chat-reply {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #faf8fd;
+  border-top: 1px solid #e8e0f0;
+  border-radius: 0 0 12px 12px;
+}
+
+.iit-chat-reply textarea {
+  flex: 1;
+  border: 1px solid #d8cef0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  color: #2d1b69;
+  height: 80px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.iit-chat-reply textarea:focus {
+  border-color: #7c4dff;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, .12);
+}
+
+.iit-chat-reply textarea::placeholder {
+  color: #b0a0cc;
+}
+
+.iit-chat-reply__btn {
+  background: #7c4dff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+  height: 40px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+
+.iit-chat-reply__btn:hover {
+  background: #6a3de0;
+}
+
+/* ── Formulaire nouvelle conversation ── */
+.iit-new-conv {
+  background: #fff;
+  border: 1px solid #e8e0f0;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.iit-new-conv .iit-form-group {
+  margin-bottom: 18px;
+}
+
+.iit-new-conv label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a4a6e;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.iit-new-conv input,
+.iit-new-conv select,
+.iit-new-conv textarea {
+  width: 100%;
+  border: 1px solid #d8cef0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  color: #2d1b69;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.iit-new-conv input:focus,
+.iit-new-conv select:focus,
+.iit-new-conv textarea:focus {
+  border-color: #7c4dff;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, .12);
+}
+
+.iit-new-conv textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+.iit-new-conv select {
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ── Badge messagerie dans le nav ── */
+.iit-topnav__msg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: #7c4dff;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-left: 4px;
+  vertical-align: middle;
+}

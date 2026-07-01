@@ -23,6 +23,14 @@
             <li><a href="/iit/enseignant/etudiants"   class="iit-topnav__link">Mes étudiants</a></li>
             <li><a href="/iit/enseignant/rapports"    class="iit-topnav__link">Rapports à valider</a></li>
             <li><a href="/iit/enseignant/soutenances" class="iit-topnav__link">Planning soutenances</a></li>
+            <li>
+              <a href="/iit/enseignant/messages" class="iit-topnav__link">
+                Messages
+                <t t-if="nb_messages_non_lus">
+                  <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+                </t>
+              </a>
+            </li>
             <li><a href="/iit/enseignant/parametres"  class="iit-topnav__link">Paramètres</a></li>
           </ul>
 

@@ -15,6 +15,7 @@
                 <div class="iit-brand-title">IIT Stages</div>
                 <nav class="iit-nav-links">
                     <a href="/iit/encadreur" class="active">Tableau de bord</a>
+                    <a href="/iit/encadreur/messages">Messages</a>
                     <a href="/iit/encadreur/notifications">Notifications</a>
                     <a href="/iit/encadreur/parametres">Paramètres</a>
                 </nav>

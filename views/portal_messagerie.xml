@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MACRO : NAV PAR RÔLE
+       Appelée avec t-call depuis chaque template.
+       Variables attendues : role, nb_messages_non_lus, nb_notifications
+  ═══════════════════════════════════════════════════════════════════ -->
+  <template id="portal_messagerie_nav" name="IIT — Nav messagerie">
+
+    <!-- ── NAV ÉTUDIANT ── -->
+    <t t-if="role == 'etudiant'">
+      <nav class="iit-topnav">
+        <div class="iit-topnav__logo">
+          <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+               alt="IIT" class="iit-topnav__logo-img"/>
+        </div>
+        <div class="iit-topnav__brand">IIT Stages</div>
+        <ul class="iit-topnav__links">
+          <li><a href="/iit/etudiant"              class="iit-topnav__link">Tableau de bord</a></li>
+          <li><a href="/iit/offres"                class="iit-topnav__link">Offres de stage</a></li>
+          <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
+          <li><a href="/iit/etudiant/demandes"     class="iit-topnav__link">Demandes de stage</a></li>
+          <li><a href="/iit/dossier"               class="iit-topnav__link">Mon dossier</a></li>
+          <li><a href="/iit/rapport/deposer"       class="iit-topnav__link">Mes rapports</a></li>
+          <li>
+            <a href="/iit/etudiant/messages" class="iit-topnav__link iit-topnav__link--active">
+              Messages
+              <t t-if="nb_messages_non_lus">
+                <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+              </t>
+            </a>
+          </li>
+        </ul>
+        <div class="iit-topnav__right">
+          <a href="/iit/etudiant/notifications" class="iit-topnav__bell" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+              <path d="M10 21a2 2 0 0 0 4 0"/>
+            </svg>
+            <t t-if="nb_notifications">
+              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+            </t>
+          </a>
+          <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+            <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+            <div class="iit-topnav__user-info">
+              <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              <span class="iit-topnav__user-role">Étudiant</span>
+            </div>
+            <div class="iit-dropdown" id="iitUserDropdown">
+              <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </t>
+
+    <!-- ── NAV ENSEIGNANT ── -->
+    <t t-elif="role == 'enseignant'">
+      <nav class="iit-topnav">
+        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__brand">IIT Stages</div>
+        <ul class="iit-topnav__links">
+          <li><a href="/iit/enseignant"             class="iit-topnav__link">Tableau de bord</a></li>
+          <li><a href="/iit/enseignant/etudiants"   class="iit-topnav__link">Mes étudiants</a></li>
+          <li><a href="/iit/enseignant/rapports"    class="iit-topnav__link">Rapports à valider</a></li>
+          <li><a href="/iit/enseignant/soutenances" class="iit-topnav__link">Planning soutenances</a></li>
+          <li>
+            <a href="/iit/enseignant/messages" class="iit-topnav__link iit-topnav__link--active">
+              Messages
+              <t t-if="nb_messages_non_lus">
+                <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+              </t>
+            </a>
+          </li>
+          <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
+        </ul>
+        <div class="iit-topnav__right">
+          <a href="/iit/enseignant/notifications" class="iit-topnav__bell" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+              <path d="M10 21a2 2 0 0 0 4 0"/>
+            </svg>
+            <t t-if="nb_notifications">
+              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+            </t>
+          </a>
+          <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+            <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+            <div class="iit-topnav__user-info">
+              <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              <span class="iit-topnav__user-role">Enseignant</span>
+            </div>
+            <div class="iit-dropdown" id="iitUserDropdown">
+              <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </t>
+
+    <!-- ── NAV ENTREPRISE ── -->
+    <t t-elif="role == 'entreprise'">
+      <nav class="iit-topnav">
+        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__brand">IIT Stages</div>
+        <ul class="iit-topnav__links">
+          <li><a href="/iit/entreprise"              class="iit-topnav__link">Tableau de bord</a></li>
+          <li><a href="/iit/entreprise/offres"       class="iit-topnav__link">Mes offres</a></li>
+          <li><a href="/iit/entreprise/candidatures" class="iit-topnav__link">Candidatures</a></li>
+          <li><a href="/iit/entreprise/stagiaires"   class="iit-topnav__link">Stagiaires</a></li>
+          <li>
+            <a href="/iit/entreprise/messages" class="iit-topnav__link iit-topnav__link--active">
+              Messages
+              <t t-if="nb_messages_non_lus">
+                <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+              </t>
+            </a>
+          </li>
+          <li><a href="/iit/entreprise/parametres" class="iit-topnav__link">Paramètres</a></li>
+        </ul>
+        <div class="iit-topnav__right">
+          <a href="/iit/entreprise/notifications" class="iit-topnav__bell" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+              <path d="M10 21a2 2 0 0 0 4 0"/>
+            </svg>
+            <t t-if="nb_notifications">
+              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+            </t>
+          </a>
+          <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+            <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+            <div class="iit-topnav__user-info">
+              <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              <span class="iit-topnav__user-role">Entreprise</span>
+            </div>
+            <div class="iit-dropdown" id="iitUserDropdown">
+              <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </t>
+
+    <!-- ── NAV ENCADREUR ── -->
+    <t t-elif="role == 'encadreur'">
+      <nav class="iit-topnav">
+        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__brand">IIT Stages</div>
+        <ul class="iit-topnav__links">
+          <li><a href="/iit/encadreur" class="iit-topnav__link">Tableau de bord</a></li>
+          <li>
+            <a href="/iit/encadreur/messages" class="iit-topnav__link iit-topnav__link--active">
+              Messages
+              <t t-if="nb_messages_non_lus">
+                <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+              </t>
+            </a>
+          </li>
+          <li><a href="/iit/encadreur/parametres" class="iit-topnav__link">Paramètres</a></li>
+        </ul>
+        <div class="iit-topnav__right">
+          <a href="/iit/encadreur/notifications" class="iit-topnav__bell" title="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+              <path d="M10 21a2 2 0 0 0 4 0"/>
+            </svg>
+            <t t-if="nb_notifications">
+              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+            </t>
+          </a>
+          <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+            <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+            <div class="iit-topnav__user-info">
+              <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+              <span class="iit-topnav__user-role">Encadreur entreprise</span>
+            </div>
+            <div class="iit-dropdown" id="iitUserDropdown">
+              <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </t>
+
+  </template>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PAGE 1 : LISTE DES CONVERSATIONS
+  ═══════════════════════════════════════════════════════════════════ -->
+  <template id="portal_messagerie_liste" name="IIT — Messagerie : liste">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_messagerie.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Messagerie</t>
+
+      <div class="iit-wrapper">
+        <t t-call="iit_gestion_stages.portal_messagerie_nav"/>
+
+        <div class="iit-body">
+          <!-- SIDEBAR -->
+          <aside class="iit-sidebar">
+            <!-- Accueil rôle -->
+            <a t-attf-href="/iit/#{role}" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <!-- Messages (actif) -->
+            <a t-attf-href="/iit/#{role}/messages"
+               class="iit-sidebar__item iit-sidebar__item--active" title="Messages">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <!-- MAIN -->
+          <main class="iit-main">
+            <div class="iit-page-header">
+              <div>
+                <h1 class="iit-page-header__title">Messagerie</h1>
+                <p class="iit-page-header__sub">Vos conversations avec les acteurs du stage</p>
+              </div>
+              <a t-attf-href="/iit/#{role}/messages/nouveau" class="iit-btn iit-btn--primary">
+                + Nouvelle conversation
+              </a>
+            </div>
+
+            <t t-if="error">
+              <div class="iit-alert iit-alert--error" style="margin-bottom:16px;"><t t-esc="error"/></div>
+            </t>
+
+            <div class="iit-card" style="padding:0; overflow:hidden;">
+              <t t-if="conversations">
+                <ul class="iit-msg-list">
+                  <t t-foreach="conversations" t-as="conv">
+                    <t t-set="unread_count" t-value="conv.message_ids.filtered(lambda m: request.env.user.id not in m.lu_par_ids.ids and m.expediteur_id.id != request.env.user.id)"/>
+                    <t t-set="last_msg" t-value="conv.message_ids[-1] if conv.message_ids else None"/>
+                    <li>
+                      <a t-attf-href="/iit/#{role}/messages/#{conv.id}"
+                         t-attf-class="iit-msg-item #{unread_count and 'iit-msg-item--unread' or ''}">
+
+                        <!-- Avatar initial du dernier expéditeur ou initiateur -->
+                        <div t-attf-class="iit-msg-avatar #{last_msg and last_msg.expediteur_id.id != request.env.user.id and 'iit-msg-avatar--other' or ''}">
+                          <t t-if="last_msg">
+                            <t t-esc="last_msg.expediteur_id.name[:2].upper()"/>
+                          </t>
+                          <t t-else="">
+                            <t t-esc="conv.initiateur_id.name[:2].upper() if conv.initiateur_id else '??'"/>
+                          </t>
+                        </div>
+
+                        <div class="iit-msg-info">
+                          <div class="iit-msg-header">
+                            <span t-attf-class="iit-msg-subject #{unread_count and 'iit-msg-subject--unread' or ''}">
+                              <t t-esc="conv.sujet"/>
+                            </span>
+                            <div style="display:flex;align-items:center;gap:6px;">
+                              <t t-if="unread_count">
+                                <span class="iit-msg-unread-badge"><t t-esc="len(unread_count)"/></span>
+                              </t>
+                              <span class="iit-msg-date">
+                                <t t-if="conv.date_derniere_activite">
+                                  <t t-esc="conv.date_derniere_activite.strftime('%d/%m %H:%M')"/>
+                                </t>
+                              </span>
+                            </div>
+                          </div>
+                          <div class="iit-msg-meta-row">
+                            <span class="iit-msg-participants">
+                              Avec :
+                              <t t-foreach="conv.participants_ids.filtered(lambda u: u.id != request.env.user.id)" t-as="p">
+                                <t t-esc="p.name"/><t t-if="not p_last">, </t>
+                              </t>
+                            </span>
+                          </div>
+                          <div class="iit-msg-preview">
+                            <t t-if="last_msg">
+                              <t t-esc="last_msg.expediteur_id.name.split()[0]"/> : <t t-esc="(last_msg.contenu or '')[:80]"/>
+                            </t>
+                            <t t-else="">Aucun message pour le moment</t>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                  </t>
+                </ul>
+              </t>
+              <t t-else="">
+                <div class="iit-msg-empty">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c8b8e8" stroke-width="1.5" style="margin-bottom:12px;">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                  </svg>
+                  <p>Aucune conversation pour le moment.</p>
+                  <a t-attf-href="/iit/#{role}/messages/nouveau"
+                     class="iit-btn iit-btn--primary" style="margin-top:12px;">
+                    Démarrer une conversation
+                  </a>
+                </div>
+              </t>
+            </div>
+
+            <div class="iit-footer">IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam</div>
+          </main>
+        </div>
+      </div>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PAGE 2 : DÉTAIL D'UNE CONVERSATION
+  ═══════════════════════════════════════════════════════════════════ -->
+  <template id="portal_messagerie_detail" name="IIT — Messagerie : conversation">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_messagerie.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Messagerie</t>
+
+      <div class="iit-wrapper">
+        <t t-call="iit_gestion_stages.portal_messagerie_nav"/>
+
+        <div class="iit-body">
+          <aside class="iit-sidebar">
+            <a t-attf-href="/iit/#{role}" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a t-attf-href="/iit/#{role}/messages"
+               class="iit-sidebar__item iit-sidebar__item--active" title="Messages">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-main">
+            <div class="iit-page-header" style="margin-bottom:16px;">
+              <div>
+                <a t-attf-href="/iit/#{role}/messages"
+                   style="font-size:13px;color:#7c4dff;text-decoration:none;">
+                  ← Retour aux messages
+                </a>
+              </div>
+              <t t-if="conversation.statut == 'ferme'">
+                <span class="iit-badge" style="background:#f5f5f5;color:#888;padding:6px 12px;border-radius:6px;font-size:12px;">
+                  Conversation fermée
+                </span>
+              </t>
+            </div>
+
+            <div class="iit-card" style="padding:0; overflow:hidden;">
+              <!-- En-tête de la conversation -->
+              <div class="iit-chat-header">
+                <h2 class="iit-chat-header__subject"><t t-esc="conversation.sujet"/></h2>
+                <div class="iit-chat-header__meta">
+                  Participants :
+                  <t t-foreach="conversation.participants_ids" t-as="p">
+                    <strong><t t-esc="p.name"/></strong><t t-if="not p_last"> · </t>
+                  </t>
+                  — <t t-esc="conversation.nb_messages"/> message(s)
+                </div>
+              </div>
+
+              <!-- Notice si fermée -->
+              <t t-if="conversation.statut == 'ferme'">
+                <div class="iit-chat-closed-notice">
+                  Cette conversation a été fermée par l'administration.
+                </div>
+              </t>
+
+              <!-- Fil des messages -->
+              <div class="iit-chat-thread" id="iitChatThread">
+                <t t-if="conversation.message_ids">
+                  <t t-foreach="conversation.message_ids" t-as="msg">
+                    <t t-set="is_mine" t-value="msg.expediteur_id.id == request.env.user.id"/>
+                    <div t-attf-class="iit-chat-msg #{is_mine and 'iit-chat-msg--mine' or ''}">
+                      <div class="iit-chat-msg__avatar">
+                        <t t-esc="msg.expediteur_id.name[:2].upper()"/>
+                      </div>
+                      <div class="iit-chat-msg__body">
+                        <div class="iit-chat-msg__meta">
+                          <t t-if="not is_mine">
+                            <strong><t t-esc="msg.expediteur_id.name"/></strong> ·
+                          </t>
+                          <t t-esc="msg.date_envoi.strftime('%d/%m/%Y à %H:%M')"/>
+                        </div>
+                        <div class="iit-chat-msg__bubble">
+                          <t t-esc="msg.contenu"/>
+                        </div>
+                      </div>
+                    </div>
+                  </t>
+                </t>
+                <t t-else="">
+                  <div style="text-align:center;color:#9b8ab0;font-size:13px;padding:24px;">
+                    Aucun message. Soyez le premier à écrire !
+                  </div>
+                </t>
+              </div>
+
+              <!-- Formulaire de réponse -->
+              <t t-if="conversation.statut == 'ouvert'">
+                <form t-attf-action="/iit/#{role}/messages/#{conversation.id}/repondre"
+                      method="post" class="iit-chat-reply">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                  <textarea name="contenu" placeholder="Écrivez votre message…" required="required"></textarea>
+                  <button type="submit" class="iit-chat-reply__btn">Envoyer</button>
+                </form>
+              </t>
+            </div>
+
+            <div class="iit-footer">IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam</div>
+          </main>
+        </div>
+      </div>
+
+      <script>
+        // Scroll automatique vers le bas du fil de messages
+        (function() {
+          var thread = document.getElementById('iitChatThread');
+          if (thread) { thread.scrollTop = thread.scrollHeight; }
+        })();
+      </script>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PAGE 3 : NOUVELLE CONVERSATION
+  ═══════════════════════════════════════════════════════════════════ -->
+  <template id="portal_messagerie_nouveau" name="IIT — Messagerie : nouvelle conversation">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_messagerie.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Nouvelle conversation</t>
+
+      <div class="iit-wrapper">
+        <t t-call="iit_gestion_stages.portal_messagerie_nav"/>
+
+        <div class="iit-body">
+          <aside class="iit-sidebar">
+            <a t-attf-href="/iit/#{role}" class="iit-sidebar__item" title="Tableau de bord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </a>
+            <a t-attf-href="/iit/#{role}/messages"
+               class="iit-sidebar__item iit-sidebar__item--active" title="Messages">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </a>
+          </aside>
+
+          <main class="iit-main">
+            <div class="iit-page-header" style="margin-bottom:16px;">
+              <div>
+                <a t-attf-href="/iit/#{role}/messages"
+                   style="font-size:13px;color:#7c4dff;text-decoration:none;">
+                  ← Retour aux messages
+                </a>
+                <h1 class="iit-page-header__title" style="margin-top:6px;">
+                  Nouvelle conversation
+                </h1>
+              </div>
+            </div>
+
+            <t t-if="error">
+              <div class="iit-alert iit-alert--error" style="margin-bottom:16px;"><t t-esc="error"/></div>
+            </t>
+
+            <t t-if="destinataires">
+              <form t-attf-action="/iit/#{role}/messages/nouveau" method="post"
+                    class="iit-new-conv">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <div class="iit-form-group">
+                  <label for="destinataire_id">Destinataire</label>
+                  <select name="destinataire_id" id="destinataire_id" required="required">
+                    <option value="">— Choisir un destinataire —</option>
+                    <t t-foreach="destinataires" t-as="dest">
+                      <option t-att-value="dest['user_id']">
+                        <t t-esc="dest['name']"/> (<t t-esc="dest['role']"/>)
+                      </option>
+                    </t>
+                  </select>
+                </div>
+
+                <div class="iit-form-group">
+                  <label for="sujet">Objet</label>
+                  <input type="text" name="sujet" id="sujet"
+                         placeholder="Ex : Question sur mon stage" required="required"/>
+                </div>
+
+                <div class="iit-form-group">
+                  <label for="contenu">Message</label>
+                  <textarea name="contenu" id="contenu"
+                            placeholder="Écrivez votre message ici…"
+                            required="required"></textarea>
+                </div>
+
+                <div style="display:flex;gap:12px;justify-content:flex-end;">
+                  <a t-attf-href="/iit/#{role}/messages" class="iit-btn iit-btn--secondary">
+                    Annuler
+                  </a>
+                  <button type="submit" class="iit-btn iit-btn--primary">
+                    Envoyer la conversation
+                  </button>
+                </div>
+              </form>
+            </t>
+            <t t-else="">
+              <div class="iit-card" style="padding:32px;text-align:center;color:#9b8ab0;">
+                <p>Aucun destinataire disponible pour le moment.</p>
+                <p style="font-size:12px;margin-top:8px;">
+                  Vous pourrez contacter votre encadreur ou l'administration une fois votre stage démarré.
+                </p>
+              </div>
+            </t>
+
+            <div class="iit-footer">IIT Stages — Plateforme officielle · Institut Ivoirien de Technologie, Grand-Bassam</div>
+          </main>
+        </div>
+      </div>
+      <script src="/iit_gestion_stages/static/src/js/portal_common.js"></script>
+    </t>
+  </template>
+
+</odoo>
