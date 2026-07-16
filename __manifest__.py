@@ -75,6 +75,7 @@
         'views/portal_notifications_entreprise.xml',
         'views/portal_notifications_encadreur.xml',
         'views/portal_messagerie.xml',
+        'views/portal_convention_signer.xml',
         'views/iit_menus.xml',
     ],
 
@@ -82,6 +83,8 @@
         'web.assets_frontend' : [
             'iit_gestion_stages/static/src/css/portal_login.css',
             'iit_gestion_stages/static/src/css/portal_register.css',
+            'iit_gestion_stages/static/src/css/portal_signature.css',
+            'iit_gestion_stages/static/src/js/iit_signature_pad.js',
         ],
     },
     'demo': [],

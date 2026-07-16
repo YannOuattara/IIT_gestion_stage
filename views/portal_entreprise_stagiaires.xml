@@ -56,10 +56,12 @@
                     <a href="/iit/entreprise/offres">Mes offres</a>
                     <a href="/iit/entreprise/candidatures">Candidatures</a>
                     <a href="/iit/entreprise/stagiaires" class="active">Stagiaires</a>
+                    <a href="/iit/entreprise/messages">Messages</a>
+                    <a href="/iit/entreprise/notifications">Notifications</a>
                     <a href="/iit/entreprise/parametres">Paramètres</a>
                 </nav>
                 <div class="iit-nav-right">
-                    <div class="iit-bell">
+                    <a href="/iit/entreprise/notifications" class="iit-bell" title="Notifications" style="text-decoration:none;display:flex;align-items:center;position:relative;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
                             <path d="M10 21a2 2 0 0 0 4 0"/>
@@ -67,7 +69,7 @@
                         <t t-if="nb_notifications">
                             <span class="iit-notif-count"><t t-esc="nb_notifications"/></span>
                         </t>
-                    </div>
+                    </a>
                     <div class="iit-corp-tile" id="iitCorpTile">
                         <div class="iit-corp-init">
                             <t t-esc="entreprise.nom[:3].upper() if entreprise else 'ENT'"/>
@@ -168,6 +170,7 @@
                                             <th>Sujet du stage</th>
                                             <th>Période</th>
                                             <th>Statut</th>
+                                            <th>Convention</th>
                                             <th>Encadreur entreprise</th>
                                             <th class="right">Affecter</th>
                                         </tr>
@@ -205,6 +208,33 @@
                                                         <span class="iit-stage-statut iit-s-abandonne">Abandonné</span>
                                                     </t>
                                                 </td>
+                                                <!-- Colonne Convention / Signature -->
+                                                <td>
+                                                    <t t-set="conv" t-value="conventions_par_stage.get(stage.id)"/>
+                                                    <t t-if="conv and conv.statut == 'signee'">
+                                                        <span style="display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;">
+                                                            ✓ Signée
+                                                        </span>
+                                                    </t>
+                                                    <t t-elif="conv and conv.statut == 'en_attente_signatures' and not conv.signature_entreprise">
+                                                        <a t-attf-href="/iit/entreprise/convention/#{conv.id}/signer"
+                                                           style="display:inline-flex;align-items:center;gap:5px;background:#7c4dff;color:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;text-decoration:none;">
+                                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                                                            </svg>
+                                                            Signer
+                                                        </a>
+                                                    </t>
+                                                    <t t-elif="conv and conv.signature_entreprise">
+                                                        <span style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;">
+                                                            ✓ Votre signature OK
+                                                        </span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span style="color:#9b8fa4;font-size:12px;font-style:italic;">Pas de convention</span>
+                                                    </t>
+                                                </td>
+
                                                 <td>
                                                     <t t-if="stage.encadreur_entreprise_id">
                                                         <div style="font-weight:600;color:#3d3444;font-size:13px">

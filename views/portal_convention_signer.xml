@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAGE DE SIGNATURE ÉLECTRONIQUE D'UNE CONVENTION
+       Paramètre `role` : 'etudiant' | 'entreprise'
+  ═══════════════════════════════════════════════════════ -->
+  <template id="portal_convention_signer" name="IIT — Signer la convention">
+    <t t-call="web.layout">
+      <t t-set="head">
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css"/>
+        <link rel="stylesheet" href="/iit_gestion_stages/static/src/css/portal_signature.css"/>
+      </t>
+      <t t-set="additional_title">IIT Stages — Signer la convention</t>
+
+      <div class="iit-wrapper">
+
+        <!-- ── TOPNAV selon le rôle ── -->
+        <t t-if="role == 'etudiant'">
+          <nav class="iit-topnav">
+            <div class="iit-topnav__logo">
+              <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
+            </div>
+            <div class="iit-topnav__brand">IIT Stages</div>
+            <ul class="iit-topnav__links">
+              <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
+              <li><a href="/iit/offres" class="iit-topnav__link">Offres de stage</a></li>
+              <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
+              <li><a href="/iit/etudiant/demandes" class="iit-topnav__link">Demandes de stage</a></li>
+              <li><a href="/iit/dossier" class="iit-topnav__link iit-topnav__link--active">Mon dossier</a></li>
+              <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
+              <li><a href="/iit/etudiant/messages" class="iit-topnav__link">Messages</a></li>
+              <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
+              <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
+            </ul>
+            <div class="iit-topnav__right">
+              <a href="/iit/etudiant/notifications" class="iit-topnav__bell" title="Notifications">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                  <path d="M10 21a2 2 0 0 0 4 0"/>
+                </svg>
+              </a>
+              <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+                <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+                <div class="iit-topnav__user-info">
+                  <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                  <span class="iit-topnav__user-role">Étudiant</span>
+                </div>
+                <div class="iit-dropdown" id="iitUserDropdown">
+                  <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </t>
+        <t t-else="">
+          <nav class="iit-topnav">
+            <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
+            <div class="iit-topnav__brand">IIT Stages</div>
+            <ul class="iit-topnav__links">
+              <li><a href="/iit/entreprise" class="iit-topnav__link">Tableau de bord</a></li>
+              <li><a href="/iit/entreprise/offres" class="iit-topnav__link">Mes offres</a></li>
+              <li><a href="/iit/entreprise/candidatures" class="iit-topnav__link">Candidatures</a></li>
+              <li><a href="/iit/entreprise/stagiaires" class="iit-topnav__link iit-topnav__link--active">Stagiaires</a></li>
+              <li><a href="/iit/entreprise/messages" class="iit-topnav__link">Messages</a></li>
+              <li><a href="/iit/entreprise/notifications" class="iit-topnav__link">Notifications</a></li>
+              <li><a href="/iit/entreprise/parametres" class="iit-topnav__link">Paramètres</a></li>
+            </ul>
+            <div class="iit-topnav__right">
+              <a href="/iit/entreprise/notifications" class="iit-topnav__bell" title="Notifications">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                  <path d="M10 21a2 2 0 0 0 4 0"/>
+                </svg>
+              </a>
+              <div class="iit-topnav__user" id="iitUserDropdownTrigger">
+                <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
+                <div class="iit-topnav__user-info">
+                  <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                  <span class="iit-topnav__user-role">Entreprise</span>
+                </div>
+                <div class="iit-dropdown" id="iitUserDropdown">
+                  <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </t>
+
+        <div class="iit-body">
+
+          <!-- SIDEBAR (étudiant seulement) -->
+          <t t-if="role == 'etudiant'">
+            <aside class="iit-sidebar">
+              <a href="/iit/etudiant" class="iit-sidebar__item" title="Tableau de bord">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </a>
+              <a href="/iit/dossier" class="iit-sidebar__item iit-sidebar__item--active" title="Mon dossier">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                </svg>
+              </a>
+            </aside>
+          </t>
+
+          <main style="flex:1;padding:28px 32px;max-width:860px;margin:0 auto;width:100%;">
+
+            <!-- Lien retour -->
+            <a t-attf-href="#{'/iit/dossier' if role == 'etudiant' else '/iit/entreprise/stagiaires'}"
+               class="iit-sign-back-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              <t t-if="role == 'etudiant'">Retour au dossier</t>
+              <t t-else="">Retour aux stagiaires</t>
+            </a>
+
+            <!-- En-tête -->
+            <div class="iit-sign-header">
+              <div class="iit-sign-header__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="iit-sign-header__title">Signature électronique</h1>
+                <p class="iit-sign-header__sub">Convention de stage — <t t-esc="convention.reference"/></p>
+              </div>
+            </div>
+
+            <!-- Info convention -->
+            <div class="iit-sign-info-card">
+              <div class="iit-sign-info-card__item">
+                <span class="iit-sign-info-card__label">Référence</span>
+                <span class="iit-sign-info-card__value"><t t-esc="convention.reference"/></span>
+              </div>
+              <div class="iit-sign-info-card__item">
+                <span class="iit-sign-info-card__label">Étudiant</span>
+                <span class="iit-sign-info-card__value"><t t-esc="convention.etudiant_id.name"/></span>
+              </div>
+              <div class="iit-sign-info-card__item">
+                <span class="iit-sign-info-card__label">Entreprise</span>
+                <span class="iit-sign-info-card__value"><t t-esc="convention.entreprise_id.nom or '—'"/></span>
+              </div>
+              <div class="iit-sign-info-card__item">
+                <span class="iit-sign-info-card__label">Statut</span>
+                <span class="iit-sign-info-card__value">
+                  <t t-if="convention.statut == 'signee'">Signée</t>
+                  <t t-elif="convention.statut == 'en_attente_signatures'">En attente de signatures</t>
+                  <t t-else=""><t t-esc="convention.statut"/></t>
+                </span>
+              </div>
+            </div>
+
+            <!-- Statut des 3 signatures -->
+            <div class="iit-sign-status-row">
+              <div t-attf-class="iit-sign-status-item #{convention.signature_etudiant and 'iit-sign-status-item--done' or 'iit-sign-status-item--wait'}">
+                <div class="iit-sign-status-item__dot"/>
+                <div>
+                  <div style="font-size:11px;color:#9b8fa4;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Étudiant</div>
+                  <div>
+                    <t t-if="convention.signature_etudiant">
+                      Signé le <t t-esc="convention.date_signature_etudiant.strftime('%d/%m/%Y') if convention.date_signature_etudiant else '—'"/>
+                    </t>
+                    <t t-else="">En attente</t>
+                  </div>
+                </div>
+              </div>
+              <div t-attf-class="iit-sign-status-item #{convention.signature_entreprise and 'iit-sign-status-item--done' or 'iit-sign-status-item--wait'}">
+                <div class="iit-sign-status-item__dot"/>
+                <div>
+                  <div style="font-size:11px;color:#9b8fa4;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">Entreprise</div>
+                  <div>
+                    <t t-if="convention.signature_entreprise">
+                      Signé le <t t-esc="convention.date_signature_entreprise.strftime('%d/%m/%Y') if convention.date_signature_entreprise else '—'"/>
+                    </t>
+                    <t t-else="">En attente</t>
+                  </div>
+                </div>
+              </div>
+              <div t-attf-class="iit-sign-status-item #{convention.signature_iit and 'iit-sign-status-item--done' or 'iit-sign-status-item--wait'}">
+                <div class="iit-sign-status-item__dot"/>
+                <div>
+                  <div style="font-size:11px;color:#9b8fa4;font-weight:600;text-transform:uppercase;letter-spacing:.04em;">IIT</div>
+                  <div>
+                    <t t-if="convention.signature_iit">
+                      Signé le <t t-esc="convention.date_signature_iit.strftime('%d/%m/%Y') if convention.date_signature_iit else '—'"/>
+                    </t>
+                    <t t-else="">En attente</t>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Message succès -->
+            <t t-if="success_msg">
+              <div class="iit-sign-alert iit-sign-alert--success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <t t-esc="success_msg"/>
+              </div>
+            </t>
+            <t t-if="error">
+              <div class="iit-sign-alert iit-sign-alert--error">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <t t-esc="error"/>
+              </div>
+            </t>
+
+            <!-- Bloc : déjà signé OU pad de signature -->
+            <t t-if="deja_signe">
+              <div class="iit-sign-done-card">
+                <div class="iit-sign-done-card__icon">✅</div>
+                <div class="iit-sign-done-card__title">Vous avez déjà signé cette convention</div>
+                <p class="iit-sign-done-card__sub">
+                  Signature enregistrée le
+                  <t t-if="role == 'etudiant' and convention.date_signature_etudiant">
+                    <strong><t t-esc="convention.date_signature_etudiant.strftime('%d/%m/%Y')"/></strong>
+                  </t>
+                  <t t-elif="convention.date_signature_entreprise">
+                    <strong><t t-esc="convention.date_signature_entreprise.strftime('%d/%m/%Y')"/></strong>
+                  </t>
+                </p>
+                <t t-if="role == 'etudiant' and convention.signature_etudiant">
+                  <img t-att-src="'data:image/png;base64,' + convention.signature_etudiant.decode()"
+                       alt="Votre signature"/>
+                </t>
+                <t t-elif="convention.signature_entreprise">
+                  <img t-att-src="'data:image/png;base64,' + convention.signature_entreprise.decode()"
+                       alt="Signature entreprise"/>
+                </t>
+              </div>
+            </t>
+            <t t-else="">
+              <div class="iit-sign-pad-card">
+                <h2 class="iit-sign-pad-card__title">Votre signature</h2>
+                <p class="iit-sign-pad-card__hint">
+                  Dessinez votre signature dans le cadre ci-dessous en utilisant votre souris ou votre doigt (écran tactile).
+                </p>
+
+                <form method="post"
+                      t-attf-action="#{'/iit/etudiant/convention/' + str(convention.id) + '/signer' if role == 'etudiant' else '/iit/entreprise/convention/' + str(convention.id) + '/signer'}">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                  <input type="hidden" id="iit_signature_data" name="signature_data" value=""/>
+
+                  <div class="iit-sign-canvas-wrapper">
+                    <canvas id="iit_sign_canvas"
+                            width="680" height="220"
+                            data-iit-signature-pad="1"
+                            data-input-id="iit_signature_data"
+                            data-clear-id="iit_sign_clear"/>
+                    <div class="iit-sign-canvas-placeholder" id="iit_sign_placeholder">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                      </svg>
+                      Signez ici…
+                    </div>
+                  </div>
+
+                  <div class="iit-sign-pad-actions">
+                    <button type="button" id="iit_sign_clear" class="iit-sign-btn-clear">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+                      </svg>
+                      Effacer
+                    </button>
+                    <button type="submit" id="iit_sign_submit" class="iit-sign-submit-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                      Valider ma signature
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <p style="font-size:12px;color:#9b8fa4;line-height:1.6;">
+                En signant électroniquement, vous confirmez avoir pris connaissance du contenu de cette convention de stage
+                et vous engagez à en respecter les termes. Cette signature a la même valeur juridique qu'une signature manuscrite.
+              </p>
+            </t>
+
+          </main>
+        </div>
+      </div>
+
+      <script src="/iit_gestion_stages/static/src/js/iit_signature_pad.js"/>
+      <script>
+        // Masquer le placeholder dès que l'utilisateur commence à dessiner
+        (function() {
+          document.addEventListener('DOMContentLoaded', function() {
+            var canvas = document.getElementById('iit_sign_canvas');
+            var placeholder = document.getElementById('iit_sign_placeholder');
+            if (canvas &amp;&amp; placeholder) {
+              canvas.addEventListener('mousedown', function() { placeholder.style.display = 'none'; });
+              canvas.addEventListener('touchstart', function() { placeholder.style.display = 'none'; });
+            }
+          });
+        })();
+      </script>
+    </t>
+  </template>
+
+</odoo>

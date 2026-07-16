@@ -31,6 +31,8 @@
               </t>
             </a>
           </li>
+          <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
+          <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
           <a href="/iit/etudiant/notifications" class="iit-topnav__bell" title="Notifications">
@@ -74,6 +76,7 @@
               </t>
             </a>
           </li>
+          <li><a href="/iit/enseignant/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
@@ -103,7 +106,7 @@
     <!-- ── NAV ENTREPRISE ── -->
     <t t-elif="role == 'entreprise'">
       <nav class="iit-topnav">
-        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
         <div class="iit-topnav__brand">IIT Stages</div>
         <ul class="iit-topnav__links">
           <li><a href="/iit/entreprise"              class="iit-topnav__link">Tableau de bord</a></li>
@@ -118,6 +121,7 @@
               </t>
             </a>
           </li>
+          <li><a href="/iit/entreprise/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/entreprise/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
@@ -147,7 +151,7 @@
     <!-- ── NAV ENCADREUR ── -->
     <t t-elif="role == 'encadreur'">
       <nav class="iit-topnav">
-        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
         <div class="iit-topnav__brand">IIT Stages</div>
         <ul class="iit-topnav__links">
           <li><a href="/iit/encadreur" class="iit-topnav__link">Tableau de bord</a></li>
@@ -159,6 +163,7 @@
               </t>
             </a>
           </li>
+          <li><a href="/iit/encadreur/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/encadreur/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">

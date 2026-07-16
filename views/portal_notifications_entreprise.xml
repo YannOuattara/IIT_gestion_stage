@@ -52,6 +52,7 @@
             <a href="/iit/entreprise/offres">Mes offres</a>
             <a href="/iit/entreprise/candidatures">Candidatures</a>
             <a href="/iit/entreprise/stagiaires">Stagiaires</a>
+            <a href="/iit/entreprise/messages">Messages</a>
             <a href="/iit/entreprise/notifications" class="active">Notifications</a>
             <a href="/iit/entreprise/parametres">Paramètres</a>
           </nav>

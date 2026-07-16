@@ -1,0 +1,252 @@
+/* ─────────────────────────────────────────────
+   IIT — Portail Signature Électronique
+   ───────────────────────────────────────────── */
+
+.iit-sign-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #2d2438;
+}
+
+/* En-tête */
+.iit-sign-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.iit-sign-header__icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #7c4dff, #4a2c6e);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+.iit-sign-header__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0 0 4px;
+}
+.iit-sign-header__sub {
+    font-size: 13.5px;
+    color: #7c6f8c;
+    margin: 0;
+}
+
+/* Carte info convention */
+.iit-sign-info-card {
+    background: #f7f4fb;
+    border: 1.5px solid #e4ddf0;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px 24px;
+}
+.iit-sign-info-card__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.iit-sign-info-card__label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #9b8fa4;
+}
+.iit-sign-info-card__value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d2438;
+}
+
+/* Statuts signatures */
+.iit-sign-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.iit-sign-status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid #e4ddf0;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    flex: 1;
+    min-width: 160px;
+}
+.iit-sign-status-item__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.iit-sign-status-item--done   { border-color: #bbf7d0; background: #f0fdf4; }
+.iit-sign-status-item--done   .iit-sign-status-item__dot { background: #22c55e; }
+.iit-sign-status-item--wait   { border-color: #fde68a; background: #fffbeb; }
+.iit-sign-status-item--wait   .iit-sign-status-item__dot { background: #f59e0b; }
+
+/* Zone de signature */
+.iit-sign-pad-card {
+    background: #fff;
+    border: 1.5px solid #e4ddf0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(124, 77, 255, .06);
+}
+.iit-sign-pad-card__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2d2438;
+    margin: 0 0 6px;
+}
+.iit-sign-pad-card__hint {
+    font-size: 12.5px;
+    color: #9b8fa4;
+    margin: 0 0 16px;
+}
+.iit-sign-canvas-wrapper {
+    position: relative;
+    border: 2px dashed #c4b5d9;
+    border-radius: 12px;
+    background: #fafaf9;
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+}
+.iit-sign-canvas-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.iit-sign-canvas-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: #c4b5d9;
+    font-size: 13px;
+    font-style: italic;
+    gap: 8px;
+}
+.iit-sign-pad-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.iit-sign-btn-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #f3eef8;
+    border: 1.5px solid #d8cde8;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5d3a8e;
+    cursor: pointer;
+    transition: background .12s;
+    text-decoration: none;
+}
+.iit-sign-btn-clear:hover { background: #ebe3f4; }
+
+/* Bouton soumettre */
+.iit-sign-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 28px;
+    background: linear-gradient(135deg, #7c4dff, #5d2fa8);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .15s;
+    text-decoration: none;
+}
+.iit-sign-submit-btn:hover { opacity: .9; }
+.iit-sign-submit-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Message succès / erreur */
+.iit-sign-alert {
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.iit-sign-alert--success { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #166534; }
+.iit-sign-alert--error   { background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; }
+
+/* Déjà signé */
+.iit-sign-done-card {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+.iit-sign-done-card__icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+.iit-sign-done-card__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #166534;
+    margin: 0 0 6px;
+}
+.iit-sign-done-card__sub {
+    font-size: 13px;
+    color: #4d7c5a;
+    margin: 0;
+}
+.iit-sign-done-card img {
+    display: block;
+    margin: 16px auto 0;
+    max-height: 72px;
+    max-width: 220px;
+    object-fit: contain;
+    border: 1px solid #d1fae5;
+    border-radius: 8px;
+    background: #fff;
+    padding: 6px;
+}
+
+/* Retour */
+.iit-sign-back-link {
+    font-size: 13px;
+    color: #7c4dff;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+.iit-sign-back-link:hover { text-decoration: underline; }

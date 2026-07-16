@@ -15,10 +15,17 @@
                             invisible="statut != 'brouillon'"
                         />
                         <button name="marquer_signee"
-                            string="Marquer comme signée"
+                            string="Marquer comme signée (manuel)"
                             type="object"
                             class="btn-success"
                             invisible="statut != 'en_attente_signatures'"
+                        />
+                        <button name="signer_iit"
+                            string="Confirmer la signature IIT"
+                            type="object"
+                            class="btn-primary"
+                            invisible="statut != 'en_attente_signatures' or not signature_iit"
+                            confirm="Confirmer la signature électronique IIT de cette convention ?"
                         />
                         <field name="statut" widget="statusbar"
                             statusbar_visible="brouillon,en_attente_signatures,signee"
@@ -37,10 +44,56 @@
                                 <field name="entreprise_id"/>
                                 <field name="date_creation"/>
                             </group>
-                            <group string="Signatures">
+                            <group string="Dates de signature">
                                 <field name="date_signature_etudiant"/>
                                 <field name="date_signature_entreprise"/>
                                 <field name="date_signature_iit"/>
+                            </group>
+                        </group>
+
+                        <!-- Signatures électroniques -->
+                        <group string="Signatures électroniques" invisible="statut == 'brouillon'">
+                            <group string="Signature IIT — Directeur des Études"
+                                   invisible="statut not in ['en_attente_signatures', 'signee']">
+                                <field name="signature_iit"
+                                    widget="signature"
+                                    string="Dessiner la signature IIT"
+                                    invisible="statut == 'signee' and signature_iit"
+                                />
+                                <field name="signature_iit"
+                                    widget="image"
+                                    string="Signature IIT"
+                                    readonly="1"
+                                    invisible="not signature_iit"
+                                />
+                                <field name="date_signature_iit_electronique" readonly="1"
+                                       invisible="not date_signature_iit_electronique"/>
+                            </group>
+                            <group string="Signature étudiant (portail)">
+                                <field name="signature_etudiant"
+                                    widget="image"
+                                    string="Signature étudiant"
+                                    readonly="1"
+                                    invisible="not signature_etudiant"
+                                />
+                                <div invisible="signature_etudiant" class="text-muted" style="font-size:13px;padding:8px 0;">
+                                    En attente de signature sur le portail étudiant.
+                                </div>
+                                <field name="date_signature_etudiant_electronique" readonly="1"
+                                       invisible="not date_signature_etudiant_electronique"/>
+                            </group>
+                            <group string="Signature entreprise (portail)">
+                                <field name="signature_entreprise"
+                                    widget="image"
+                                    string="Signature entreprise"
+                                    readonly="1"
+                                    invisible="not signature_entreprise"
+                                />
+                                <div invisible="signature_entreprise" class="text-muted" style="font-size:13px;padding:8px 0;">
+                                    En attente de signature sur le portail entreprise.
+                                </div>
+                                <field name="date_signature_entreprise_electronique" readonly="1"
+                                       invisible="not date_signature_entreprise_electronique"/>
                             </group>
                         </group>
                         <group string="Fichier convention">

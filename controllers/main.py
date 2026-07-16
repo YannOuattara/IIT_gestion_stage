@@ -508,6 +508,85 @@ class IitPortalController(Home):
             ('Content-Length',      len(content)),
         ])
 
+    # ─── Signature électronique convention (étudiant) ──────────
+
+    @http.route('/iit/etudiant/convention/<int:convention_id>/signer',
+                type='http', auth='user', methods=['GET', 'POST'])
+    def etudiant_signer_convention(self, convention_id, **kw):
+        import base64
+        etudiant = self._get_etudiant()
+        if not etudiant:
+            return request.redirect('/web/login')
+
+        convention = request.env['iit.convention'].sudo().browse(convention_id)
+        if not convention.exists() or convention.etudiant_id.id != etudiant.id:
+            return request.redirect('/iit/dossier')
+
+        error = None
+        success_msg = None
+        deja_signe = bool(convention.signature_etudiant)
+
+        if request.httprequest.method == 'POST' and not deja_signe:
+            sig_data = kw.get('signature_data', '').strip()
+            if not sig_data:
+                error = 'Veuillez dessiner votre signature avant de valider.'
+            else:
+                try:
+                    base64.b64decode(sig_data)
+                    convention.signer_etudiant(sig_data.encode())
+                    deja_signe = True
+                    success_msg = 'Votre signature a bien été enregistrée. Merci !'
+                except Exception:
+                    error = 'Signature invalide. Veuillez réessayer.'
+
+        return request.render('iit_gestion_stages.portal_convention_signer', {
+            'convention': convention,
+            'role': 'etudiant',
+            'deja_signe': deja_signe,
+            'error': error,
+            'success_msg': success_msg,
+        })
+
+    # ─── Signature électronique convention (entreprise) ────────
+
+    @http.route('/iit/entreprise/convention/<int:convention_id>/signer',
+                type='http', auth='user', methods=['GET', 'POST'])
+    def entreprise_signer_convention(self, convention_id, **kw):
+        import base64
+        entreprise = self._get_entreprise()
+        if not entreprise:
+            return request.redirect('/web/login')
+
+        convention = request.env['iit.convention'].sudo().browse(convention_id)
+        if not convention.exists() or convention.entreprise_id.id != entreprise.id:
+            return request.redirect('/iit/entreprise/stagiaires')
+
+        error = None
+        success_msg = None
+        deja_signe = bool(convention.signature_entreprise)
+
+        if request.httprequest.method == 'POST' and not deja_signe:
+            sig_data = kw.get('signature_data', '').strip()
+            if not sig_data:
+                error = 'Veuillez dessiner votre signature avant de valider.'
+            else:
+                try:
+                    base64.b64decode(sig_data)
+                    convention.signer_entreprise(sig_data.encode())
+                    deja_signe = True
+                    success_msg = 'Votre signature a bien été enregistrée. Merci !'
+                except Exception:
+                    error = 'Signature invalide. Veuillez réessayer.'
+
+        return request.render('iit_gestion_stages.portal_convention_signer', {
+            'convention': convention,
+            'entreprise': entreprise,
+            'role': 'entreprise',
+            'deja_signe': deja_signe,
+            'error': error,
+            'success_msg': success_msg,
+        })
+
     # ─── Téléchargement lettre / CV candidature ────────────────
 
     @http.route('/iit/candidature/<int:cand_id>/lettre/download',
@@ -1802,18 +1881,28 @@ class IitPortalController(Home):
             order='nom asc'
         )
 
+        # Conventions liées à ces stages (pour bouton signature)
+        conventions_par_stage = {}
+        if stages:
+            conventions = request.env['iit.convention'].sudo().search(
+                [('stage_id', 'in', stages.ids)]
+            )
+            for conv in conventions:
+                conventions_par_stage[conv.stage_id.id] = conv
+
         success = kw.get('success')
         error   = kw.get('error')
         if error == 'non_autorise':
             error = "Vous ne pouvez pas modifier ce stage."
 
         return request.render('iit_gestion_stages.portal_entreprise_stagiaires', {
-            'entreprise':       entreprise,
-            'nb_notifications': self._get_nb_notifications_entreprise(),
-            'stages':           stages,
-            'encadreurs':       encadreurs,
-            'success':          success,
-            'error':            error,
+            'entreprise':             entreprise,
+            'nb_notifications':       self._get_nb_notifications_entreprise(),
+            'stages':                 stages,
+            'encadreurs':             encadreurs,
+            'conventions_par_stage':  conventions_par_stage,
+            'success':                success,
+            'error':                  error,
         })
 
     @http.route('/iit/entreprise/stage/<int:stage_id>/affecter',

@@ -55,6 +55,32 @@ class IitConvention(models.Model):
         string='Nom du fichier'
     )
 
+    # ==================== SIGNATURES ÉLECTRONIQUES ====================
+    signature_etudiant = fields.Binary(
+        string='Signature étudiant',
+        attachment=True
+    )
+    date_signature_etudiant_electronique = fields.Datetime(
+        string='Date signature étudiant',
+        readonly=True
+    )
+    signature_entreprise = fields.Binary(
+        string='Signature entreprise',
+        attachment=True
+    )
+    date_signature_entreprise_electronique = fields.Datetime(
+        string='Date signature entreprise',
+        readonly=True
+    )
+    signature_iit = fields.Binary(
+        string='Signature IIT (Directeur des Études)',
+        attachment=True
+    )
+    date_signature_iit_electronique = fields.Datetime(
+        string='Date signature IIT',
+        readonly=True
+    )
+
     # ==================== RELATIONS ====================
     stage_id = fields.Many2one(
         'iit.stage',
@@ -98,3 +124,44 @@ class IitConvention(models.Model):
             'statut': 'signee',
             'date_signature_iit': fields.Date.today(),
         })
+
+    def signer_etudiant(self, signature_data):
+        """Enregistre la signature électronique de l'étudiant."""
+        self.ensure_one()
+        self.write({
+            'signature_etudiant': signature_data,
+            'date_signature_etudiant_electronique': fields.Datetime.now(),
+            'date_signature_etudiant': fields.Date.today(),
+        })
+        self._verifier_signatures_completes()
+
+    def signer_entreprise(self, signature_data):
+        """Enregistre la signature électronique de l'entreprise."""
+        self.ensure_one()
+        self.write({
+            'signature_entreprise': signature_data,
+            'date_signature_entreprise_electronique': fields.Datetime.now(),
+            'date_signature_entreprise': fields.Date.today(),
+        })
+        self._verifier_signatures_completes()
+
+    def signer_iit(self, signature_data=None):
+        """Enregistre la signature électronique de l'IIT (back-office ou portail admin).
+        Appelable depuis un bouton back-office (sans arg) ou depuis le portail (avec signature_data).
+        """
+        self.ensure_one()
+        vals = {
+            'date_signature_iit_electronique': fields.Datetime.now(),
+            'date_signature_iit': fields.Date.today(),
+        }
+        if signature_data is not None:
+            vals['signature_iit'] = signature_data
+        self.write(vals)
+        self._verifier_signatures_completes()
+
+    def _verifier_signatures_completes(self):
+        """Passe automatiquement la convention à 'signee' quand les 3 parties ont signé."""
+        self.ensure_one()
+        if self.signature_etudiant and self.signature_entreprise and self.signature_iit:
+            if self.statut != 'signee':
+                self.statut = 'signee'

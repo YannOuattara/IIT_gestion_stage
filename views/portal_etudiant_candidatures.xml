@@ -22,11 +22,30 @@
             <li><a href="/iit/etudiant"              class="iit-topnav__link">Tableau de bord</a></li>
             <li><a href="/iit/offres"                class="iit-topnav__link">Offres de stage</a></li>
             <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link iit-topnav__link--active">Mes candidatures</a></li>
+            <li><a href="/iit/etudiant/demandes"     class="iit-topnav__link">Demandes de stage</a></li>
             <li><a href="/iit/dossier"               class="iit-topnav__link">Mon dossier</a></li>
             <li><a href="/iit/rapport/deposer"       class="iit-topnav__link">Mes rapports</a></li>
-            <li><a href="/iit/etudiant/parametres"   class="iit-topnav__link">Paramètres</a></li>
+            <li>
+              <a href="/iit/etudiant/messages" class="iit-topnav__link">
+                Messages
+                <t t-if="nb_messages_non_lus">
+                  <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+                </t>
+              </a>
+            </li>
+            <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
+            <li><a href="/iit/etudiant/parametres"    class="iit-topnav__link">Paramètres</a></li>
           </ul>
           <div class="iit-topnav__right">
+            <a href="/iit/etudiant/notifications" class="iit-topnav__bell" aria-label="Notifications" title="Notifications" style="position:relative;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
             <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3"/>

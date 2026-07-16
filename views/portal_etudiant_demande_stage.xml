@@ -20,14 +20,39 @@
           </div>
           <div class="iit-topnav__brand">IIT Stages</div>
           <ul class="iit-topnav__links">
-            <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
-            <li><a href="/iit/offres" class="iit-topnav__link">Offres de stage</a></li>
-            <li><a href="/iit/etudiant/candidatures" class="iit-topnav__link">Mes candidatures</a></li>
-            <li><a href="/iit/etudiant/demandes" class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
-            <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
-            <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
+            <li><a href="/iit/etudiant"               class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"                 class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures"  class="iit-topnav__link">Mes candidatures</a></li>
+            <li><a href="/iit/etudiant/demandes"      class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
+            <li><a href="/iit/dossier"                class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer"        class="iit-topnav__link">Mes rapports</a></li>
+            <li>
+              <a href="/iit/etudiant/messages" class="iit-topnav__link">
+                Messages
+                <t t-if="nb_messages_non_lus">
+                  <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+                </t>
+              </a>
+            </li>
+            <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
+            <li><a href="/iit/etudiant/parametres"    class="iit-topnav__link">Paramètres</a></li>
           </ul>
           <div class="iit-topnav__right">
+            <a href="/iit/etudiant/notifications" class="iit-topnav__bell" aria-label="Notifications" title="Notifications" style="position:relative;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
             <div class="iit-topnav__user" id="iitUserDropdownTrigger">
               <div class="iit-topnav__avatar">
                 <t t-esc="request.env.user.name[:2].upper()"/>
@@ -36,8 +61,18 @@
                 <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
                 <span class="iit-topnav__user-role">Étudiant</span>
               </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
               <div class="iit-dropdown" id="iitUserDropdown">
-                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
               </div>
             </div>
           </div>
@@ -188,25 +223,64 @@
       <t t-set="additional_title">IIT Stages — Demande de stage</t>
 
       <div class="iit-wrapper">
-        <!-- NAV (identique) -->
+        <!-- NAV -->
         <nav class="iit-topnav">
           <div class="iit-topnav__logo">
             <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
           </div>
           <div class="iit-topnav__brand">IIT Stages</div>
           <ul class="iit-topnav__links">
-            <li><a href="/iit/etudiant" class="iit-topnav__link">Tableau de bord</a></li>
-            <li><a href="/iit/etudiant/demandes" class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
-            <li><a href="/iit/dossier" class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/etudiant"               class="iit-topnav__link">Tableau de bord</a></li>
+            <li><a href="/iit/offres"                 class="iit-topnav__link">Offres de stage</a></li>
+            <li><a href="/iit/etudiant/candidatures"  class="iit-topnav__link">Mes candidatures</a></li>
+            <li><a href="/iit/etudiant/demandes"      class="iit-topnav__link iit-topnav__link--active">Demandes de stage</a></li>
+            <li><a href="/iit/dossier"                class="iit-topnav__link">Mon dossier</a></li>
+            <li><a href="/iit/rapport/deposer"        class="iit-topnav__link">Mes rapports</a></li>
+            <li>
+              <a href="/iit/etudiant/messages" class="iit-topnav__link">
+                Messages
+                <t t-if="nb_messages_non_lus">
+                  <span class="iit-topnav__msg-badge"><t t-esc="nb_messages_non_lus"/></span>
+                </t>
+              </a>
+            </li>
+            <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
+            <li><a href="/iit/etudiant/parametres"    class="iit-topnav__link">Paramètres</a></li>
           </ul>
           <div class="iit-topnav__right">
+            <a href="/iit/etudiant/notifications" class="iit-topnav__bell" aria-label="Notifications" title="Notifications" style="position:relative;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
+                <path d="M10 21a2 2 0 0 0 4 0"/>
+              </svg>
+              <t t-if="nb_notifications">
+                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
+              </t>
+            </a>
+            <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+              </svg>
+            </a>
             <div class="iit-topnav__user" id="iitUserDropdownTrigger">
               <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
               <div class="iit-topnav__user-info">
                 <span class="iit-topnav__username"><t t-esc="request.env.user.name"/></span>
+                <span class="iit-topnav__user-role">Étudiant</span>
               </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
               <div class="iit-dropdown" id="iitUserDropdown">
-                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">Déconnexion</a>
+                <a href="/web/session/logout" class="iit-dropdown__item iit-dropdown__item--danger">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  Déconnexion
+                </a>
               </div>
             </div>
           </div>
