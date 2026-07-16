@@ -133,6 +133,12 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
             </a>
+            <a href="/iit/entreprise/messages" class="iit-side-btn" title="Messages">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+              <t t-if="nb_messages_non_lus"><span class="iit-side-badge"><t t-esc="nb_messages_non_lus"/></span></t>
+            </a>
             <a href="/iit/entreprise/parametres" class="iit-side-btn active" title="Paramètres">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3"/>

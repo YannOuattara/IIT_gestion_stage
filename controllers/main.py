@@ -239,9 +239,10 @@ class IitPortalController(Home):
                 success = True
 
         return request.render('iit_gestion_stages.portal_etudiant_parametres', {
-            'etudiant': etudiant,
-            'success':  success,
-            'error':    error,
+            'etudiant':            etudiant,
+            'success':             success,
+            'error':               error,
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     # ─── Mes candidatures ──────────────────────────────────────
@@ -259,8 +260,9 @@ class IitPortalController(Home):
         )
 
         return request.render('iit_gestion_stages.portal_etudiant_candidatures', {
-            'etudiant':      etudiant,
-            'candidatures':  candidatures,
+            'etudiant':            etudiant,
+            'candidatures':        candidatures,
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     # ─── Offres de stage ───────────────────────────────────────
@@ -312,14 +314,15 @@ class IitPortalController(Home):
                 ('statut', 'in', ['planifie', 'en_cours']),
             ], limit=1))
         return request.render('iit_gestion_stages.portal_offres', {
-            'offres':        offres,
-            'pager':         pager,
-            'search':        search,
-            'domaine':       domaine,
-            'duree':         duree,
-            'statut':        statut,
-            'etudiant':      etudiant,
-            'a_stage_actif': a_stage_actif,
+            'offres':              offres,
+            'pager':               pager,
+            'search':              search,
+            'domaine':             domaine,
+            'duree':               duree,
+            'statut':              statut,
+            'etudiant':            etudiant,
+            'a_stage_actif':       a_stage_actif,
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(request.env.user.id) if not request.env.user._is_public() else 0,
         })
 
     @http.route('/iit/offres/<int:offre_id>/postuler',
@@ -487,6 +490,7 @@ class IitPortalController(Home):
             'total_etapes':          total_etapes,
             'pct_progression':       pct_progression,
             'progression':           progression,
+            'nb_messages_non_lus':   self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     # Téléchargement document
@@ -693,6 +697,7 @@ class IitPortalController(Home):
             return request.redirect('/web/login')
 
         stage = self._get_stage_actif(etudiant)
+        nb_messages_non_lus = self._get_nb_messages_non_lus(request.env.user.id)
 
         # Calcul jours restants avant fin de stage
         jours_restants = self._jours_restants(
@@ -708,24 +713,26 @@ class IitPortalController(Home):
             if not titre or not resume:
                 return request.render(
                     'iit_gestion_stages.portal_depot_rapport', {
-                        'stage':          stage,
-                        'jours_restants': jours_restants,
-                        'etudiant':       etudiant,
-                        'error': 'Le titre et le résumé sont obligatoires.',
-                        'values': kw,
-                        'success': False,
+                        'stage':               stage,
+                        'jours_restants':      jours_restants,
+                        'etudiant':            etudiant,
+                        'error':               'Le titre et le résumé sont obligatoires.',
+                        'values':              kw,
+                        'success':             False,
+                        'nb_messages_non_lus': nb_messages_non_lus,
                     }
                 )
 
             if not stage:
                 return request.render(
                     'iit_gestion_stages.portal_depot_rapport', {
-                        'stage':          stage,
-                        'jours_restants': jours_restants,
-                        'etudiant':       etudiant,
-                        'error': "Aucun stage actif trouvé pour votre compte.",
-                        'values': kw,
-                        'success': False,
+                        'stage':               stage,
+                        'jours_restants':      jours_restants,
+                        'etudiant':            etudiant,
+                        'error':               "Aucun stage actif trouvé pour votre compte.",
+                        'values':              kw,
+                        'success':             False,
+                        'nb_messages_non_lus': nb_messages_non_lus,
                     }
                 )
 
@@ -745,12 +752,13 @@ class IitPortalController(Home):
                 if len(contenu) > 10 * 1024 * 1024:
                     return request.render(
                         'iit_gestion_stages.portal_depot_rapport', {
-                            'stage':          stage,
-                            'jours_restants': jours_restants,
-                            'etudiant':       etudiant,
-                            'error': 'Le fichier dépasse la taille maximale autorisée (10 Mo).',
-                            'values': kw,
-                            'success': False,
+                            'stage':               stage,
+                            'jours_restants':      jours_restants,
+                            'etudiant':            etudiant,
+                            'error':               'Le fichier dépasse la taille maximale autorisée (10 Mo).',
+                            'values':              kw,
+                            'success':             False,
+                            'nb_messages_non_lus': nb_messages_non_lus,
                         }
                     )
                 vals['fichier_memoire'] = base64.b64encode(contenu)
@@ -758,12 +766,13 @@ class IitPortalController(Home):
             else:
                 return request.render(
                     'iit_gestion_stages.portal_depot_rapport', {
-                        'stage':          stage,
-                        'jours_restants': jours_restants,
-                        'etudiant':       etudiant,
-                        'error': 'Veuillez joindre le fichier de votre rapport.',
-                        'values': kw,
-                        'success': False,
+                        'stage':               stage,
+                        'jours_restants':      jours_restants,
+                        'etudiant':            etudiant,
+                        'error':               'Veuillez joindre le fichier de votre rapport.',
+                        'values':              kw,
+                        'success':             False,
+                        'nb_messages_non_lus': nb_messages_non_lus,
                     }
                 )
 
@@ -781,21 +790,23 @@ class IitPortalController(Home):
 
             return request.render(
                 'iit_gestion_stages.portal_depot_rapport', {
-                    'stage':          stage,
-                    'jours_restants': jours_restants,
-                    'etudiant':       etudiant,
-                    'success':        True,
-                    'values':         {},
+                    'stage':               stage,
+                    'jours_restants':      jours_restants,
+                    'etudiant':            etudiant,
+                    'success':             True,
+                    'values':              {},
+                    'nb_messages_non_lus': nb_messages_non_lus,
                 }
             )
 
         return request.render('iit_gestion_stages.portal_depot_rapport', {
-            'stage':          stage,
-            'jours_restants': jours_restants,
-            'etudiant':       etudiant,
-            'success':        False,
-            'error':          None,
-            'values':         {},
+            'stage':               stage,
+            'jours_restants':      jours_restants,
+            'etudiant':            etudiant,
+            'success':             False,
+            'error':               None,
+            'values':              {},
+            'nb_messages_non_lus': nb_messages_non_lus,
         })
 
     # ─── Demandes de stage ─────────────────────────────────────
@@ -812,9 +823,10 @@ class IitPortalController(Home):
             order='date_lettre desc'
         )
         return request.render('iit_gestion_stages.portal_etudiant_demandes_list', {
-            'etudiant': etudiant,
-            'demandes': demandes,
-            'success_msg': kw.get('success_msg', ''),
+            'etudiant':            etudiant,
+            'demandes':            demandes,
+            'success_msg':         kw.get('success_msg', ''),
+            'nb_messages_non_lus': self._get_nb_messages_non_lus(request.env.user.id),
         })
 
     @http.route('/iit/etudiant/demande/nouveau', type='http', auth='user',
@@ -2486,6 +2498,7 @@ class IitPortalController(Home):
         return request.render('iit_gestion_stages.portal_messagerie_liste', {
             'role':                 role,
             'conversations':        self._get_conversations_pour(uid),
+            'destinataires':        self._get_destinataires_pour(role),
             'nb_messages_non_lus':  self._get_nb_messages_non_lus(uid),
             'nb_notifications':     self._get_nb_notifications(),
         })
@@ -2549,6 +2562,8 @@ class IitPortalController(Home):
         return request.render('iit_gestion_stages.portal_messagerie_detail', {
             'role':                role,
             'conversation':        conv,
+            'conversations':       self._get_conversations_pour(uid),
+            'destinataires':       self._get_destinataires_pour(role),
             'nb_messages_non_lus': self._get_nb_messages_non_lus(uid),
             'nb_notifications':    self._get_nb_notifications(),
         })

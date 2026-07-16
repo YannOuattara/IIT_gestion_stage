@@ -62,6 +62,12 @@
                             <rect x="13" y="13" width="8" height="8" rx="1.5"/>
                         </svg>
                     </a>
+                    <a href="/iit/encadreur/messages" class="iit-side-btn" title="Messages">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                        <t t-if="nb_messages_non_lus"><span class="iit-side-badge"><t t-esc="nb_messages_non_lus"/></span></t>
+                    </a>
                     <a href="#" class="iit-side-btn iit-side-notif" title="Notifications">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>

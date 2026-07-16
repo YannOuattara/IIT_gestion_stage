@@ -1,42 +1,155 @@
 /* ══════════════════════════════════════════════════════
    IIT STAGES — Messagerie portail
-   Utilisé par tous les rôles (étudiant, enseignant,
-   entreprise, encadreur)
+   Design split-panel : liste à gauche, chat à droite
+   Palette : violet/purple IIT (#7c4dff, #2d1b69, #f5f1ff)
 ══════════════════════════════════════════════════════ */
 
-/* ── Liste des conversations ── */
-.iit-msg-list {
+/* ── Layout applicatif split ── */
+.iit-msg-app {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;       /* étire dans .iit-body (qui fait align-items: flex-start) */
+  min-height: calc(100vh - 64px); /* fallback hauteur si parent ne s'étire pas */
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ══════════════════════════════════════════════════════
+   PANNEAU GAUCHE — liste des conversations
+══════════════════════════════════════════════════════ */
+.iit-msg-panel-list {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f5f2fb;
+  border-right: 1px solid #e4daf4;
+  overflow: hidden;
+}
+
+/* En-tête "Conversations" + bouton + */
+.iit-msg-panel-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 18px 12px;
+  flex-shrink: 0;
+}
+
+.iit-msg-panel-list__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2d1b69;
+  margin: 0;
+}
+
+.iit-msg-new-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #7c4dff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background .15s, transform .15s;
+}
+
+.iit-msg-new-btn:hover {
+  background: #6a3de0;
+  transform: scale(1.08);
+  text-decoration: none;
+}
+
+/* Barre de recherche */
+.iit-msg-panel-list__search {
+  position: relative;
+  padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+
+.iit-msg-search-input {
+  width: 100%;
+  border: 1px solid #e0d8f0;
+  border-radius: 20px;
+  padding: 8px 14px 8px 34px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+  color: #2d1b69;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.iit-msg-search-input:focus {
+  border-color: #7c4dff;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
+}
+
+.iit-msg-search-input::placeholder {
+  color: #b0a0cc;
+}
+
+/* Liste des conversations */
+.iit-conv-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
+  flex: 1;
 }
 
-.iit-msg-item {
+.iit-conv-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.iit-conv-list::-webkit-scrollbar-thumb {
+  background: #d0c8e8;
+  border-radius: 2px;
+}
+
+/* Item de conversation */
+.iit-conv-item {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 14px 16px;
-  border-bottom: 1px solid #f0ecf4;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
   text-decoration: none;
   color: inherit;
-  transition: background .15s;
+  border-left: 3px solid transparent;
+  transition: background .12s;
+  cursor: pointer;
 }
 
-.iit-msg-item:hover {
-  background: #faf8fd;
+.iit-conv-item:hover {
+  background: #ede8f8;
   text-decoration: none;
 }
 
-.iit-msg-item--unread {
-  background: #f5f1ff;
+.iit-conv-item--active {
+  background: #ebe3ff;
+  border-left-color: #7c4dff;
 }
 
-.iit-msg-avatar {
-  width: 40px;
-  height: 40px;
+.iit-conv-item--active:hover {
+  background: #e3d9ff;
+}
+
+.iit-conv-item--unread {
+  background: #f0ecfa;
+}
+
+/* Avatar de la conv */
+.iit-conv-item__avatar {
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #e0d8ec;
-  color: #5a4a6e;
+  background: #c8b8e8;
+  color: #4a3a6e;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,68 +158,74 @@
   flex-shrink: 0;
 }
 
-.iit-msg-avatar--admin  { background: #1a5276; color: #fff; }
-.iit-msg-avatar--other  { background: #7c4dff; color: #fff; }
+.iit-conv-item__avatar--unread {
+  background: #7c4dff;
+  color: #fff;
+}
 
-.iit-msg-info {
+.iit-conv-item--active .iit-conv-item__avatar {
+  background: #7c4dff;
+  color: #fff;
+}
+
+/* Corps de la conv */
+.iit-conv-item__body {
   flex: 1;
   min-width: 0;
 }
 
-.iit-msg-header {
+.iit-conv-item__top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 3px;
 }
 
-.iit-msg-subject {
+.iit-conv-item__name {
+  font-size: 13px;
   font-weight: 600;
-  font-size: 14px;
   color: #2d1b69;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  flex: 1;
 }
 
-.iit-msg-subject--unread {
-  color: #7c4dff;
+.iit-conv-item--unread .iit-conv-item__name,
+.iit-conv-item--active .iit-conv-item__name {
+  color: #5c2de8;
 }
 
-.iit-msg-date {
+.iit-conv-item__time {
   font-size: 11px;
   color: #9b8ab0;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.iit-msg-preview {
+.iit-conv-item__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.iit-conv-item__preview {
   font-size: 12px;
   color: #7a6a96;
-  margin-top: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  flex: 1;
 }
 
-.iit-msg-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.iit-msg-participants {
-  font-size: 11px;
-  color: #b0a0cc;
-}
-
-.iit-msg-unread-badge {
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 10px;
-  background: #7c4dff;
+.iit-conv-item__badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e53935;
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -116,59 +235,173 @@
   flex-shrink: 0;
 }
 
-.iit-msg-empty {
-  padding: 48px;
+.iit-conv-empty {
+  padding: 24px;
   text-align: center;
   color: #9b8ab0;
+  font-size: 13px;
+}
+
+/* ══════════════════════════════════════════════════════
+   PANNEAU DROIT — chat
+══════════════════════════════════════════════════════ */
+.iit-msg-panel-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* État vide (page liste) */
+.iit-msg-panel-chat--empty {
+  align-items: center;
+  justify-content: center;
+}
+
+.iit-msg-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #b0a0cc;
   font-size: 14px;
+  text-align: center;
 }
 
-/* ── Fil de discussion (chat) ── */
-.iit-chat-header {
-  padding: 16px 20px;
+.iit-msg-empty-state p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── En-tête du chat ── */
+.iit-msg-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
   border-bottom: 1px solid #f0ecf4;
+  background: #fff;
+  flex-shrink: 0;
 }
 
-.iit-chat-header__subject {
-  font-size: 17px;
+.iit-msg-chat-header__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #7c4dff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.iit-msg-chat-header__dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #fff;
+}
+
+.iit-msg-chat-header__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iit-msg-chat-header__name {
+  font-size: 14px;
   font-weight: 700;
   color: #2d1b69;
-  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.iit-chat-header__meta {
+.iit-msg-chat-header__subject {
   font-size: 12px;
   color: #9b8ab0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.iit-msg-chat-header__status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.iit-msg-chat-header__status--closed {
+  background: #f5f5f5;
+  color: #888;
+}
+
+/* ── Notice conversation fermée ── */
 .iit-chat-closed-notice {
-  margin: 12px 20px;
+  margin: 10px 20px;
   padding: 10px 14px;
   background: #fff8e6;
   border: 1px solid #ffe0a0;
   border-radius: 8px;
   font-size: 13px;
   color: #856404;
+  flex-shrink: 0;
 }
 
+/* ── Fil des messages ── */
 .iit-chat-thread {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   padding: 20px;
-  min-height: 240px;
-  max-height: 520px;
   overflow-y: auto;
+  flex: 1;
 }
 
+.iit-chat-thread::-webkit-scrollbar {
+  width: 4px;
+}
+
+.iit-chat-thread::-webkit-scrollbar-thumb {
+  background: #d0c8e8;
+  border-radius: 2px;
+}
+
+.iit-chat-thread__empty {
+  text-align: center;
+  color: #9b8ab0;
+  font-size: 13px;
+  padding: 24px;
+  margin: auto;
+}
+
+/* Message */
 .iit-chat-msg {
   display: flex;
   gap: 10px;
   align-items: flex-end;
+  max-width: 80%;
 }
 
 .iit-chat-msg--mine {
   flex-direction: row-reverse;
+  align-self: flex-end;
 }
 
 .iit-chat-msg__avatar {
@@ -191,13 +424,15 @@
 }
 
 .iit-chat-msg__body {
-  max-width: 68%;
+  display: flex;
+  flex-direction: column;
 }
 
 .iit-chat-msg__meta {
   font-size: 10px;
   color: #9b8ab0;
   margin-bottom: 4px;
+  padding: 0 4px;
 }
 
 .iit-chat-msg--mine .iit-chat-msg__meta {
@@ -206,9 +441,8 @@
 
 .iit-chat-msg__bubble {
   padding: 10px 14px;
-  border-radius: 16px;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.55;
   word-break: break-word;
   background: #f0ecf4;
   color: #2d1b69;
@@ -221,64 +455,74 @@
   border-radius: 16px 16px 4px 16px;
 }
 
-/* ── Formulaire de réponse ── */
+/* ── Formulaire de réponse inline ── */
 .iit-chat-reply {
   display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 14px 20px;
+  padding: 12px 16px;
   background: #faf8fd;
   border-top: 1px solid #e8e0f0;
-  border-radius: 0 0 12px 12px;
+  flex-shrink: 0;
 }
 
-.iit-chat-reply textarea {
+.iit-chat-reply__input {
   flex: 1;
-  border: 1px solid #d8cef0;
-  border-radius: 8px;
-  padding: 10px 14px;
+  border: 1px solid #e0d8f0;
+  border-radius: 24px;
+  padding: 10px 18px;
   font-size: 13px;
   font-family: inherit;
-  resize: none;
   outline: none;
+  background: #fff;
   color: #2d1b69;
-  height: 80px;
   transition: border-color .15s, box-shadow .15s;
 }
 
-.iit-chat-reply textarea:focus {
+.iit-chat-reply__input:focus {
   border-color: #7c4dff;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, .12);
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
 }
 
-.iit-chat-reply textarea::placeholder {
+.iit-chat-reply__input::placeholder {
   color: #b0a0cc;
 }
 
-.iit-chat-reply__btn {
+.iit-chat-reply__send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: #7c4dff;
   color: #fff;
   border: none;
-  border-radius: 8px;
-  padding: 0 20px;
-  font-size: 13px;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  align-self: flex-end;
-  height: 40px;
-  transition: background .15s;
-  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background .15s, transform .1s;
 }
 
-.iit-chat-reply__btn:hover {
+.iit-chat-reply__send:hover {
   background: #6a3de0;
+  transform: scale(1.06);
 }
 
-/* ── Formulaire nouvelle conversation ── */
+.iit-chat-reply--closed {
+  justify-content: center;
+  color: #9b8ab0;
+  font-size: 13px;
+}
+
+/* ══════════════════════════════════════════════════════
+   PAGE "NOUVELLE CONVERSATION"
+══════════════════════════════════════════════════════ */
 .iit-new-conv {
   background: #fff;
   border: 1px solid #e8e0f0;
   border-radius: 12px;
   padding: 28px;
+  max-width: 640px;
 }
 
 .iit-new-conv .iit-form-group {
@@ -325,7 +569,7 @@
   cursor: pointer;
 }
 
-/* ── Badge messagerie dans le nav ── */
+/* ── Badge messagerie dans la topnav ── */
 .iit-topnav__msg-badge {
   display: inline-flex;
   align-items: center;
@@ -340,4 +584,204 @@
   border-radius: 8px;
   margin-left: 4px;
   vertical-align: middle;
+}
+
+/* ══════════════════════════════════════════════════════
+   DROPDOWN — Nouvelle conversation
+══════════════════════════════════════════════════════ */
+
+.iit-msg-panel-list__header {
+  position: relative;
+}
+
+.iit-new-conv-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(44, 27, 105, .18), 0 2px 8px rgba(0,0,0,.08);
+  padding: 20px;
+  animation: iitDropIn .18s ease;
+}
+
+.iit-new-conv-dropdown--open {
+  display: block;
+}
+
+@keyframes iitDropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.iit-new-conv-dropdown__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.iit-new-conv-dropdown__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2d1b69;
+}
+
+.iit-new-conv-dropdown__close {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: #f0ecf4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #7a6a96;
+  transition: background .12s;
+  flex-shrink: 0;
+}
+
+.iit-new-conv-dropdown__close:hover {
+  background: #e0d8f0;
+}
+
+.iit-new-conv-dropdown__form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.iit-new-conv-dropdown__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.iit-new-conv-dropdown__field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7a6a96;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.iit-new-conv-dropdown__field input,
+.iit-new-conv-dropdown__field select,
+.iit-new-conv-dropdown__field textarea {
+  border: 1px solid #e4daf4;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #2d1b69;
+  background: #faf8fd;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.iit-new-conv-dropdown__field input:focus,
+.iit-new-conv-dropdown__field select:focus,
+.iit-new-conv-dropdown__field textarea:focus {
+  border-color: #7c4dff;
+  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
+  background: #fff;
+}
+
+.iit-new-conv-dropdown__field textarea {
+  height: 80px;
+  resize: none;
+}
+
+.iit-new-conv-dropdown__select-wrap {
+  position: relative;
+}
+
+.iit-new-conv-dropdown__select-wrap select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 32px;
+}
+
+.iit-new-conv-dropdown__select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #9b8ab0;
+  pointer-events: none;
+}
+
+.iit-new-conv-dropdown__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.iit-new-conv-dropdown__cancel {
+  padding: 8px 16px;
+  border: 1px solid #e4daf4;
+  border-radius: 8px;
+  background: #fff;
+  color: #7a6a96;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .12s;
+}
+
+.iit-new-conv-dropdown__cancel:hover {
+  background: #f5f2fb;
+}
+
+.iit-new-conv-dropdown__submit {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #7c4dff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.iit-new-conv-dropdown__submit:hover {
+  background: #6a3de0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .iit-msg-panel-list {
+    width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iit-msg-app {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .iit-msg-panel-list {
+    width: 100%;
+    height: 240px;
+    border-right: none;
+    border-bottom: 1px solid #e4daf4;
+  }
+
+  .iit-msg-panel-chat {
+    height: calc(100vh - 240px - 64px);
+  }
 }

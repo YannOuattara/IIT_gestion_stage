@@ -156,6 +156,11 @@
                 <polyline points="10 9 9 9 8 9"/>
               </svg>
             </a>
+            <a href="/iit/etudiant/messages" t-attf-class="iit-sidebar__item#{' iit-sidebar__item--badge' if nb_messages_non_lus else ''}" t-att-data-badge="nb_messages_non_lus" title="Messages">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </a>
             <a href="/iit/etudiant/parametres" class="iit-sidebar__item" title="Paramètres">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
