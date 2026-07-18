@@ -15,7 +15,7 @@
                     <div class="iit-sidebar-logo-wrap">
                         <div class="iit-sidebar-logo-box">
                             <img
-                                src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+                                src="/iit_gestion_stages/static/src/img/logo_iit.png"
                                 alt="IIT"
                                 class="iit-sidebar-logo-img"
                                 onerror="this.style.display='none'"

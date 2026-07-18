@@ -76,31 +76,17 @@
 
 /* Logo */
 .iit-logo-box {
-    background: rgba(255,255,255,0.95);
-    border-radius: 16px;
-    padding: 18px 24px;
     margin-bottom: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
 }
 
 .iit-logo-img {
     height: 64px;
     width: auto;
     display: block;
-}
-
-.iit-logo-fallback {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 80px;
-    height: 64px;
-    color: var(--iit-primary);
-    font-weight: 700;
-    font-size: 22px;
+    object-fit: contain;
 }
 
 /* Nom de l'app */

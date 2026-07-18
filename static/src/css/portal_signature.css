@@ -20,7 +20,7 @@
 .iit-sign-header__icon {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, #7c4dff, #4a2c6e);
+    background: linear-gradient(135deg, #714B67, #5e3d57);
     border-radius: 14px;
     display: flex;
     align-items: center;
@@ -176,7 +176,7 @@
     align-items: center;
     gap: 8px;
     padding: 11px 28px;
-    background: linear-gradient(135deg, #7c4dff, #5d2fa8);
+    background: linear-gradient(135deg, #714B67, #5e3d57);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -242,7 +242,7 @@
 /* Retour */
 .iit-sign-back-link {
     font-size: 13px;
-    color: #7c4dff;
+    color: #714B67;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -250,3 +250,6 @@
     margin-bottom: 20px;
 }
 .iit-sign-back-link:hover { text-decoration: underline; }
+
+/* Dropdown notifs — caché définitivement (cloche supprimée) */
+#iitNotifDropdown { display: none !important; }

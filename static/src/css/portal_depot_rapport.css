@@ -5,27 +5,6 @@
 
 @import url('/iit_gestion_stages/static/src/css/portal_etudiant_dashboard.css');
 
-:root {
-  --iit-primary:       #714B67;
-  --iit-primary-dark:  #5e3d57;
-  --iit-primary-light: #f3edf1;
-  --iit-orange:        #f0a843;
-  --iit-orange-dark:   #c07a1a;
-  --iit-orange-light:  #fff4e5;
-  --iit-green:         #2e7d5e;
-  --iit-green-light:   #e8f7ef;
-  --iit-blue:          #1a56c4;
-  --iit-blue-light:    #e8f0fe;
-  --iit-red:           #dc2626;
-  --iit-red-light:     #fee2e2;
-  --iit-bg:            #f4f2f6;
-  --iit-white:         #ffffff;
-  --iit-border:        #e8e2ec;
-  --iit-text:          #1a1625;
-  --iit-text-mid:      #3d3444;
-  --iit-text-muted:    #9b8fa4;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 ::-webkit-scrollbar       { width: 5px; }
@@ -893,3 +872,5 @@
   padding-top: 4px;
   padding-bottom: 8px;
 }
+/* Dropdown notifs — caché définitivement (cloche supprimée) */
+#iitNotifDropdown { display: none !important; }

@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════
    IIT STAGES — Messagerie portail
    Design split-panel : liste à gauche, chat à droite
-   Palette : violet/purple IIT (#7c4dff, #2d1b69, #f5f1ff)
+   Palette : violet/purple IIT (#714B67, #1a1625, #f3edf1)
 ══════════════════════════════════════════════════════ */
 
 /* ── Layout applicatif split ── */
@@ -23,8 +23,8 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  background: #f5f2fb;
-  border-right: 1px solid #e4daf4;
+  background: #f3edf1;
+  border-right: 1px solid #e8e2ec;
   overflow: hidden;
 }
 
@@ -40,7 +40,7 @@
 .iit-msg-panel-list__title {
   font-size: 17px;
   font-weight: 700;
-  color: #2d1b69;
+  color: #1a1625;
   margin: 0;
 }
 
@@ -48,7 +48,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   display: flex;
   align-items: center;
@@ -59,7 +59,7 @@
 }
 
 .iit-msg-new-btn:hover {
-  background: #6a3de0;
+  background: #5e3d57;
   transform: scale(1.08);
   text-decoration: none;
 }
@@ -73,25 +73,25 @@
 
 .iit-msg-search-input {
   width: 100%;
-  border: 1px solid #e0d8f0;
+  border: 1px solid #e8e2ec;
   border-radius: 20px;
   padding: 8px 14px 8px 34px;
   font-size: 13px;
   font-family: inherit;
   outline: none;
   background: #fff;
-  color: #2d1b69;
+  color: #1a1625;
   box-sizing: border-box;
   transition: border-color .15s, box-shadow .15s;
 }
 
 .iit-msg-search-input:focus {
-  border-color: #7c4dff;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
+  border-color: #714B67;
+  box-shadow: 0 0 0 2px rgba(113,75,103,.1);
 }
 
 .iit-msg-search-input::placeholder {
-  color: #b0a0cc;
+  color: #9b8fa4;
 }
 
 /* Liste des conversations */
@@ -126,17 +126,17 @@
 }
 
 .iit-conv-item:hover {
-  background: #ede8f8;
+  background: #f0ecf4;
   text-decoration: none;
 }
 
 .iit-conv-item--active {
-  background: #ebe3ff;
-  border-left-color: #7c4dff;
+  background: #f3edf1;
+  border-left-color: #714B67;
 }
 
 .iit-conv-item--active:hover {
-  background: #e3d9ff;
+  background: #ede8f1;
 }
 
 .iit-conv-item--unread {
@@ -148,8 +148,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #c8b8e8;
-  color: #4a3a6e;
+  background: #d4c8d0;
+  color: #3d3444;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,12 +159,12 @@
 }
 
 .iit-conv-item__avatar--unread {
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
 }
 
 .iit-conv-item--active .iit-conv-item__avatar {
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
 }
 
@@ -185,7 +185,7 @@
 .iit-conv-item__name {
   font-size: 13px;
   font-weight: 600;
-  color: #2d1b69;
+  color: #1a1625;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -194,12 +194,12 @@
 
 .iit-conv-item--unread .iit-conv-item__name,
 .iit-conv-item--active .iit-conv-item__name {
-  color: #5c2de8;
+  color: #5e3d57;
 }
 
 .iit-conv-item__time {
   font-size: 11px;
-  color: #9b8ab0;
+  color: #9b8fa4;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -213,7 +213,7 @@
 
 .iit-conv-item__preview {
   font-size: 12px;
-  color: #7a6a96;
+  color: #9b8fa4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -238,7 +238,7 @@
 .iit-conv-empty {
   padding: 24px;
   text-align: center;
-  color: #9b8ab0;
+  color: #9b8fa4;
   font-size: 13px;
 }
 
@@ -264,7 +264,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  color: #b0a0cc;
+  color: #9b8fa4;
   font-size: 14px;
   text-align: center;
 }
@@ -289,7 +289,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   display: flex;
   align-items: center;
@@ -322,7 +322,7 @@
 .iit-msg-chat-header__name {
   font-size: 14px;
   font-weight: 700;
-  color: #2d1b69;
+  color: #1a1625;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -330,7 +330,7 @@
 
 .iit-msg-chat-header__subject {
   font-size: 12px;
-  color: #9b8ab0;
+  color: #9b8fa4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -385,7 +385,7 @@
 
 .iit-chat-thread__empty {
   text-align: center;
-  color: #9b8ab0;
+  color: #9b8fa4;
   font-size: 13px;
   padding: 24px;
   margin: auto;
@@ -409,7 +409,7 @@
   height: 34px;
   border-radius: 50%;
   background: #e0d8ec;
-  color: #5a4a6e;
+  color: #3d3444;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -419,7 +419,7 @@
 }
 
 .iit-chat-msg--mine .iit-chat-msg__avatar {
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
 }
 
@@ -430,7 +430,7 @@
 
 .iit-chat-msg__meta {
   font-size: 10px;
-  color: #9b8ab0;
+  color: #9b8fa4;
   margin-bottom: 4px;
   padding: 0 4px;
 }
@@ -445,12 +445,12 @@
   line-height: 1.55;
   word-break: break-word;
   background: #f0ecf4;
-  color: #2d1b69;
+  color: #1a1625;
   border-radius: 16px 16px 16px 4px;
 }
 
 .iit-chat-msg--mine .iit-chat-msg__bubble {
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   border-radius: 16px 16px 4px 16px;
 }
@@ -461,38 +461,38 @@
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  background: #faf8fd;
+  background: #faf8fb;
   border-top: 1px solid #e8e0f0;
   flex-shrink: 0;
 }
 
 .iit-chat-reply__input {
   flex: 1;
-  border: 1px solid #e0d8f0;
+  border: 1px solid #e8e2ec;
   border-radius: 24px;
   padding: 10px 18px;
   font-size: 13px;
   font-family: inherit;
   outline: none;
   background: #fff;
-  color: #2d1b69;
+  color: #1a1625;
   transition: border-color .15s, box-shadow .15s;
 }
 
 .iit-chat-reply__input:focus {
-  border-color: #7c4dff;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
+  border-color: #714B67;
+  box-shadow: 0 0 0 2px rgba(113,75,103,.1);
 }
 
 .iit-chat-reply__input::placeholder {
-  color: #b0a0cc;
+  color: #9b8fa4;
 }
 
 .iit-chat-reply__send {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   border: none;
   display: flex;
@@ -504,13 +504,13 @@
 }
 
 .iit-chat-reply__send:hover {
-  background: #6a3de0;
+  background: #5e3d57;
   transform: scale(1.06);
 }
 
 .iit-chat-reply--closed {
   justify-content: center;
-  color: #9b8ab0;
+  color: #9b8fa4;
   font-size: 13px;
 }
 
@@ -532,7 +532,7 @@
 .iit-new-conv label {
   font-size: 13px;
   font-weight: 600;
-  color: #5a4a6e;
+  color: #3d3444;
   display: block;
   margin-bottom: 6px;
 }
@@ -541,13 +541,13 @@
 .iit-new-conv select,
 .iit-new-conv textarea {
   width: 100%;
-  border: 1px solid #d8cef0;
+  border: 1px solid #e8e2ec;
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
   font-family: inherit;
   outline: none;
-  color: #2d1b69;
+  color: #1a1625;
   box-sizing: border-box;
   transition: border-color .15s, box-shadow .15s;
 }
@@ -555,8 +555,8 @@
 .iit-new-conv input:focus,
 .iit-new-conv select:focus,
 .iit-new-conv textarea:focus {
-  border-color: #7c4dff;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, .12);
+  border-color: #714B67;
+  box-shadow: 0 0 0 2px rgba(113,75,103,.12);
 }
 
 .iit-new-conv textarea {
@@ -577,7 +577,7 @@
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   font-size: 9px;
   font-weight: 700;
@@ -603,7 +603,7 @@
   z-index: 200;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 8px 32px rgba(44, 27, 105, .18), 0 2px 8px rgba(0,0,0,.08);
+  box-shadow: 0 8px 32px rgba(113,75,103,.18), 0 2px 8px rgba(0,0,0,.08);
   padding: 20px;
   animation: iitDropIn .18s ease;
 }
@@ -627,7 +627,7 @@
 .iit-new-conv-dropdown__title {
   font-size: 15px;
   font-weight: 700;
-  color: #2d1b69;
+  color: #1a1625;
 }
 
 .iit-new-conv-dropdown__close {
@@ -640,13 +640,13 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #7a6a96;
+  color: #9b8fa4;
   transition: background .12s;
   flex-shrink: 0;
 }
 
 .iit-new-conv-dropdown__close:hover {
-  background: #e0d8f0;
+  background: #e8e2ec;
 }
 
 .iit-new-conv-dropdown__form {
@@ -664,7 +664,7 @@
 .iit-new-conv-dropdown__field label {
   font-size: 11px;
   font-weight: 600;
-  color: #7a6a96;
+  color: #9b8fa4;
   text-transform: uppercase;
   letter-spacing: .04em;
 }
@@ -672,13 +672,13 @@
 .iit-new-conv-dropdown__field input,
 .iit-new-conv-dropdown__field select,
 .iit-new-conv-dropdown__field textarea {
-  border: 1px solid #e4daf4;
+  border: 1px solid #e8e2ec;
   border-radius: 10px;
   padding: 9px 12px;
   font-size: 13px;
   font-family: inherit;
-  color: #2d1b69;
-  background: #faf8fd;
+  color: #1a1625;
+  background: #faf8fb;
   outline: none;
   width: 100%;
   box-sizing: border-box;
@@ -688,8 +688,8 @@
 .iit-new-conv-dropdown__field input:focus,
 .iit-new-conv-dropdown__field select:focus,
 .iit-new-conv-dropdown__field textarea:focus {
-  border-color: #7c4dff;
-  box-shadow: 0 0 0 2px rgba(124, 77, 255, .1);
+  border-color: #714B67;
+  box-shadow: 0 0 0 2px rgba(113,75,103,.1);
   background: #fff;
 }
 
@@ -718,7 +718,7 @@
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid #9b8ab0;
+  border-top: 5px solid #9b8fa4;
   pointer-events: none;
 }
 
@@ -731,10 +731,10 @@
 
 .iit-new-conv-dropdown__cancel {
   padding: 8px 16px;
-  border: 1px solid #e4daf4;
+  border: 1px solid #e8e2ec;
   border-radius: 8px;
   background: #fff;
-  color: #7a6a96;
+  color: #9b8fa4;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -742,14 +742,14 @@
 }
 
 .iit-new-conv-dropdown__cancel:hover {
-  background: #f5f2fb;
+  background: #f3edf1;
 }
 
 .iit-new-conv-dropdown__submit {
   padding: 8px 20px;
   border: none;
   border-radius: 8px;
-  background: #7c4dff;
+  background: #714B67;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -758,7 +758,7 @@
 }
 
 .iit-new-conv-dropdown__submit:hover {
-  background: #6a3de0;
+  background: #5e3d57;
 }
 
 /* ── Responsive ── */
@@ -778,10 +778,13 @@
     width: 100%;
     height: 240px;
     border-right: none;
-    border-bottom: 1px solid #e4daf4;
+    border-bottom: 1px solid #e8e2ec;
   }
 
   .iit-msg-panel-chat {
     height: calc(100vh - 240px - 64px);
   }
 }
+
+/* Dropdown notifs — caché définitivement (cloche supprimée) */
+#iitNotifDropdown { display: none !important; }

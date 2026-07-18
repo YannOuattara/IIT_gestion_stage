@@ -14,7 +14,7 @@
         ═══════════════════════════════════════ -->
         <nav class="iit-topnav">
           <div class="iit-topnav__logo">
-            <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+            <img src="/iit_gestion_stages/static/src/img/logo_iit.png"
                  alt="IIT" class="iit-topnav__logo-img"/>
           </div>
           <div class="iit-topnav__brand">IIT Stages</div>
@@ -33,19 +33,9 @@
                 </t>
               </a>
             </li>
-            <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
             <li><a href="/iit/etudiant/parametres"    class="iit-topnav__link">Paramètres</a></li>
           </ul>
           <div class="iit-topnav__right">
-            <a href="/iit/etudiant/notifications" class="iit-topnav__bell" aria-label="Notifications" title="Notifications" style="position:relative;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                <path d="M10 21a2 2 0 0 0 4 0"/>
-              </svg>
-              <t t-if="nb_notifications">
-                <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
-              </t>
-            </a>
             <a href="/iit/etudiant/parametres" class="iit-topnav__bell" aria-label="Paramètres" title="Paramètres">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3"/>

@@ -12,7 +12,7 @@
     <t t-if="role == 'etudiant'">
       <nav class="iit-topnav">
         <div class="iit-topnav__logo">
-          <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png"
+          <img src="/iit_gestion_stages/static/src/img/logo_iit.png"
                alt="IIT" class="iit-topnav__logo-img"/>
         </div>
         <div class="iit-topnav__brand">IIT Stages</div>
@@ -31,19 +31,9 @@
               </t>
             </a>
           </li>
-          <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
-          <a href="/iit/etudiant/notifications" class="iit-topnav__bell" title="Notifications">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-              <path d="M10 21a2 2 0 0 0 4 0"/>
-            </svg>
-            <t t-if="nb_notifications">
-              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
-            </t>
-          </a>
           <div class="iit-topnav__user" id="iitUserDropdownTrigger">
             <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
             <div class="iit-topnav__user-info">
@@ -61,7 +51,7 @@
     <!-- ── NAV ENSEIGNANT ── -->
     <t t-elif="role == 'enseignant'">
       <nav class="iit-topnav">
-        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">iS</div></div>
+        <div class="iit-topnav__logo"><img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="Logo IIT" class="iit-topnav__logo-img"/></div>
         <div class="iit-topnav__brand">IIT Stages</div>
         <ul class="iit-topnav__links">
           <li><a href="/iit/enseignant"             class="iit-topnav__link">Tableau de bord</a></li>
@@ -76,19 +66,9 @@
               </t>
             </a>
           </li>
-          <li><a href="/iit/enseignant/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/enseignant/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
-          <a href="/iit/enseignant/notifications" class="iit-topnav__bell" title="Notifications">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-              <path d="M10 21a2 2 0 0 0 4 0"/>
-            </svg>
-            <t t-if="nb_notifications">
-              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
-            </t>
-          </a>
           <div class="iit-topnav__user" id="iitUserDropdownTrigger">
             <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
             <div class="iit-topnav__user-info">
@@ -106,7 +86,7 @@
     <!-- ── NAV ENTREPRISE ── -->
     <t t-elif="role == 'entreprise'">
       <nav class="iit-topnav">
-        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
+        <div class="iit-topnav__logo"><img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="Logo IIT" class="iit-topnav__logo-img"/></div>
         <div class="iit-topnav__brand">IIT Stages</div>
         <ul class="iit-topnav__links">
           <li><a href="/iit/entreprise"              class="iit-topnav__link">Tableau de bord</a></li>
@@ -121,19 +101,9 @@
               </t>
             </a>
           </li>
-          <li><a href="/iit/entreprise/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/entreprise/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
-          <a href="/iit/entreprise/notifications" class="iit-topnav__bell" title="Notifications">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-              <path d="M10 21a2 2 0 0 0 4 0"/>
-            </svg>
-            <t t-if="nb_notifications">
-              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
-            </t>
-          </a>
           <div class="iit-topnav__user" id="iitUserDropdownTrigger">
             <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
             <div class="iit-topnav__user-info">
@@ -151,7 +121,7 @@
     <!-- ── NAV ENCADREUR ── -->
     <t t-elif="role == 'encadreur'">
       <nav class="iit-topnav">
-        <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
+        <div class="iit-topnav__logo"><img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="Logo IIT" class="iit-topnav__logo-img"/></div>
         <div class="iit-topnav__brand">IIT Stages</div>
         <ul class="iit-topnav__links">
           <li><a href="/iit/encadreur" class="iit-topnav__link">Tableau de bord</a></li>
@@ -163,19 +133,9 @@
               </t>
             </a>
           </li>
-          <li><a href="/iit/encadreur/notifications" class="iit-topnav__link">Notifications</a></li>
           <li><a href="/iit/encadreur/parametres" class="iit-topnav__link">Paramètres</a></li>
         </ul>
         <div class="iit-topnav__right">
-          <a href="/iit/encadreur/notifications" class="iit-topnav__bell" title="Notifications">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-              <path d="M10 21a2 2 0 0 0 4 0"/>
-            </svg>
-            <t t-if="nb_notifications">
-              <span class="iit-topnav__notif-badge"><t t-esc="nb_notifications"/></span>
-            </t>
-          </a>
           <div class="iit-topnav__user" id="iitUserDropdownTrigger">
             <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
             <div class="iit-topnav__user-info">
@@ -300,12 +260,6 @@
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                 </svg>
               </a>
-              <a href="/iit/enseignant/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
-                </svg>
-              </a>
               <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3"/>
@@ -370,12 +324,6 @@
               <a href="/iit/encadreur/messages" t-attf-class="iit-sidebar__item iit-sidebar__item--active#{' iit-sidebar__item--badge' if nb_messages_non_lus else ''}" t-att-data-badge="nb_messages_non_lus" title="Messages">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                </svg>
-              </a>
-              <a href="/iit/encadreur/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
                 </svg>
               </a>
               <a href="/iit/encadreur/parametres" class="iit-sidebar__item" title="Paramètres">
@@ -646,12 +594,6 @@
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                 </svg>
               </a>
-              <a href="/iit/enseignant/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
-                </svg>
-              </a>
               <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3"/>
@@ -716,12 +658,6 @@
               <a href="/iit/encadreur/messages" t-attf-class="iit-sidebar__item iit-sidebar__item--active#{' iit-sidebar__item--badge' if nb_messages_non_lus else ''}" t-att-data-badge="nb_messages_non_lus" title="Messages">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                </svg>
-              </a>
-              <a href="/iit/encadreur/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
                 </svg>
               </a>
               <a href="/iit/encadreur/parametres" class="iit-sidebar__item" title="Paramètres">
@@ -1070,12 +1006,6 @@
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                 </svg>
               </a>
-              <a href="/iit/enseignant/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
-                </svg>
-              </a>
               <a href="/iit/enseignant/parametres" class="iit-sidebar__item" title="Paramètres">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="3"/>
@@ -1140,12 +1070,6 @@
               <a href="/iit/encadreur/messages" t-attf-class="iit-sidebar__item iit-sidebar__item--active#{' iit-sidebar__item--badge' if nb_messages_non_lus else ''}" t-att-data-badge="nb_messages_non_lus" title="Messages">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-                </svg>
-              </a>
-              <a href="/iit/encadreur/notifications" class="iit-sidebar__item" title="Notifications">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
                 </svg>
               </a>
               <a href="/iit/encadreur/parametres" class="iit-sidebar__item" title="Paramètres">

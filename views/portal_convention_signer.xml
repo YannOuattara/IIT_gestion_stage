@@ -19,7 +19,7 @@
         <t t-if="role == 'etudiant'">
           <nav class="iit-topnav">
             <div class="iit-topnav__logo">
-              <img src="https://www.iit.ci/wp-content/uploads/2021/03/logo-iit.png" alt="IIT" class="iit-topnav__logo-img"/>
+              <img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="IIT" class="iit-topnav__logo-img"/>
             </div>
             <div class="iit-topnav__brand">IIT Stages</div>
             <ul class="iit-topnav__links">
@@ -30,16 +30,9 @@
               <li><a href="/iit/dossier" class="iit-topnav__link iit-topnav__link--active">Mon dossier</a></li>
               <li><a href="/iit/rapport/deposer" class="iit-topnav__link">Mes rapports</a></li>
               <li><a href="/iit/etudiant/messages" class="iit-topnav__link">Messages</a></li>
-              <li><a href="/iit/etudiant/notifications" class="iit-topnav__link">Notifications</a></li>
               <li><a href="/iit/etudiant/parametres" class="iit-topnav__link">Paramètres</a></li>
             </ul>
             <div class="iit-topnav__right">
-              <a href="/iit/etudiant/notifications" class="iit-topnav__bell" title="Notifications">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
-                </svg>
-              </a>
               <div class="iit-topnav__user" id="iitUserDropdownTrigger">
                 <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
                 <div class="iit-topnav__user-info">
@@ -55,7 +48,7 @@
         </t>
         <t t-else="">
           <nav class="iit-topnav">
-            <div class="iit-topnav__logo"><div class="iit-topnav__logo-inner">IIT</div></div>
+            <div class="iit-topnav__logo"><img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="Logo IIT" class="iit-topnav__logo-img"/></div>
             <div class="iit-topnav__brand">IIT Stages</div>
             <ul class="iit-topnav__links">
               <li><a href="/iit/entreprise" class="iit-topnav__link">Tableau de bord</a></li>
@@ -63,16 +56,9 @@
               <li><a href="/iit/entreprise/candidatures" class="iit-topnav__link">Candidatures</a></li>
               <li><a href="/iit/entreprise/stagiaires" class="iit-topnav__link iit-topnav__link--active">Stagiaires</a></li>
               <li><a href="/iit/entreprise/messages" class="iit-topnav__link">Messages</a></li>
-              <li><a href="/iit/entreprise/notifications" class="iit-topnav__link">Notifications</a></li>
               <li><a href="/iit/entreprise/parametres" class="iit-topnav__link">Paramètres</a></li>
             </ul>
             <div class="iit-topnav__right">
-              <a href="/iit/entreprise/notifications" class="iit-topnav__bell" title="Notifications">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                  <path d="M10 21a2 2 0 0 0 4 0"/>
-                </svg>
-              </a>
               <div class="iit-topnav__user" id="iitUserDropdownTrigger">
                 <div class="iit-topnav__avatar"><t t-esc="request.env.user.name[:2].upper()"/></div>
                 <div class="iit-topnav__user-info">

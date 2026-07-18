@@ -22,6 +22,9 @@
   --iit-text:          #1a1625;
   --iit-text-mid:      #3d3444;
   --iit-text-muted:    #9b8fa4;
+  --iit-shadow:        0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(113,75,103,0.06);
+  --iit-border-light:  #f0ecf4;
+  --iit-row-hover:     #faf8fb;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -39,7 +42,7 @@
   display: flex; flex-direction: column;
   height: 100vh; overflow: hidden;
   background: var(--iit-bg);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 .iit-body { display: flex; flex: 1; overflow: hidden; }
 
@@ -50,7 +53,7 @@
   height: 56px; background: var(--iit-primary);
   display: flex; align-items: center;
   padding: 0 20px 0 0;
-  position: relative; z-index: 100;
+  position: sticky; top: 0; z-index: 100;
   box-shadow: 0 1px 0 rgba(0,0,0,0.12); flex-shrink: 0;
 }
 .iit-topnav__logo {
@@ -61,10 +64,7 @@
 }
 .iit-topnav__logo-inner {
   width: 34px; height: 34px; border-radius: 8px;
-  background: rgba(255,255,255,0.14);
-  border: 1.5px solid rgba(255,255,255,0.3);
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-weight: 700; font-size: 13px; letter-spacing: -0.3px;
+  object-fit: contain; padding: 2px;
 }
 .iit-topnav__brand {
   padding: 0 20px 0 14px;
@@ -278,7 +278,7 @@
   width: 100%; height: 38px;
   border: 1px solid #e0dce6; border-radius: 8px;
   padding: 0 14px 0 36px; font-size: 13px;
-  font-family: 'Inter', sans-serif; color: var(--iit-text);
+  font-family: 'Inter', system-ui, sans-serif; color: var(--iit-text);
   background: var(--iit-white); outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -318,7 +318,7 @@
   border-radius: 6px; padding: 4px 10px;
   border: none; cursor: pointer; font-weight: 600;
   text-decoration: none; transition: all 0.15s; flex-shrink: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 .iit-btn-voir:hover { background: var(--iit-primary-dark); color: #fff; }
 
@@ -351,7 +351,7 @@
   font-size: 11.5px; border-radius: 6px;
   padding: 5px 12px; border: none; cursor: pointer;
   font-weight: 600; transition: all 0.15s;
-  text-decoration: none; font-family: 'Inter', sans-serif;
+  text-decoration: none; font-family: 'Inter', system-ui, sans-serif;
   display: inline-flex; align-items: center;
 }
 .iit-btn-sm--primary { background: var(--iit-primary-light); color: var(--iit-primary); }
@@ -422,3 +422,5 @@
 .iit-empty { text-align: center; font-size: 13px; color: var(--iit-text-muted); padding: 24px 0; }
 
 .iit-footer { text-align: center; font-size: 11px; color: #c4bac8; padding-top: 4px; }
+/* Dropdown notifs — caché définitivement (cloche supprimée) */
+#iitNotifDropdown { display: none !important; }

@@ -10,22 +10,15 @@
             <!-- Topnav -->
             <header class="iit-topnav">
                 <div class="iit-logo-block">
-                    <div class="iit-logo-mark">IIT</div>
+                    <img src="/iit_gestion_stages/static/src/img/logo_iit.png" alt="Logo IIT" class="iit-logo-mark"/>
                 </div>
                 <div class="iit-brand-title">IIT Stages</div>
                 <nav class="iit-nav-links">
                     <a href="/iit/encadreur">Tableau de bord</a>
                     <a href="/iit/encadreur/messages">Messages</a>
-                    <a href="/iit/encadreur/notifications">Notifications</a>
                     <a href="/iit/encadreur/parametres">Paramètres</a>
                 </nav>
                 <div class="iit-nav-right">
-                    <a href="/iit/encadreur/notifications" class="iit-bell" title="Notifications" style="text-decoration:none;display:flex;align-items:center;position:relative;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                            <path d="M10 21a2 2 0 0 0 4 0"/>
-                        </svg>
-                    </a>
                     <div class="iit-corp-tile" id="iitUserDropdownTrigger">
                         <div class="iit-corp-init">
                             <t t-esc="encadreur.initiales if encadreur else 'EE'"/>
@@ -67,12 +60,6 @@
                             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                         </svg>
                         <t t-if="nb_messages_non_lus"><span class="iit-side-badge"><t t-esc="nb_messages_non_lus"/></span></t>
-                    </a>
-                    <a href="#" class="iit-side-btn iit-side-notif" title="Notifications">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 8a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/>
-                            <path d="M10 21a2 2 0 0 0 4 0"/>
-                        </svg>
                     </a>
                     <a href="/iit/encadreur/parametres" class="iit-side-btn" title="Paramètres">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

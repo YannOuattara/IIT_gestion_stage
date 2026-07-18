@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+import json
 from odoo import http
 from odoo.http import request
 from odoo.addons.web.controllers.home import Home
@@ -2303,6 +2304,27 @@ class IitPortalController(Home):
     # ═══════════════════════════════════════════════════════════
     #  NOTIFICATIONS — ROUTES COMMUNES
     # ═══════════════════════════════════════════════════════════
+
+    @http.route('/iit/notifications/data', type='http', auth='user', methods=['GET'], csrf=False)
+    def notifications_data_json(self, **kw):
+        """Retourne les notifications de l'utilisateur en JSON (pour le dropdown)."""
+        uid = request.env.user.id
+        notifs = request.env['iit.notification'].sudo().search(
+            [('destinataire_id', '=', uid)],
+            order='date_creation desc', limit=15
+        )
+        result = []
+        for n in notifs:
+            result.append({
+                'id': n.id,
+                'titre': n.titre or '',
+                'message': n.message or '',
+                'type': n.type_notification or 'info',
+                'date': n.date_creation.strftime('%d/%m à %H:%M') if n.date_creation else '',
+                'est_lue': n.est_lue,
+            })
+        headers = [('Content-Type', 'application/json')]
+        return request.make_response(json.dumps({'notifications': result}), headers=headers)
 
     @http.route('/iit/notifications/<int:notif_id>/lire', type='http', auth='user', methods=['POST'])
     def notification_marquer_lue(self, notif_id, redirect_url='/', **kw):
